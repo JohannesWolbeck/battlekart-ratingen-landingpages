@@ -49,3 +49,20 @@ abgeschrieben.
 - Strukturdaten: `<script type="application/ld+json">` in der Quelle bleibt beim Bauen erhalten (Fragen der Seite).
 
 Stand: 19.11.2026
+
+## Über uns, Impressum, Datenschutz, Bewertungen (seit 30.11.2026)
+
+| Adresse | Quelle |
+|---|---|
+| `/ueber-uns/` | `_inhalt/ueber-uns.html` (Betreiber, Team, Halle, Bewertungen, Kontakt; nur im Fuß verlinkt, Kopfzeile bleibt wie battlekart.com) |
+| `/impressum/` | `_inhalt/impressum.html` (Betreiber Mindoortainment GmbH; vor Livegang vom Kunden bestätigen lassen) |
+| `/datenschutz/` | `_inhalt/datenschutz.html` (Entwurf nach Stand der Technik; vor Livegang rechtlich prüfen lassen) |
+
+- Bewertungsblock: `<bk-vertrauen [stimmen="team|freunde"] [ohne-betreiber] [hell]></bk-vertrauen>` im Inhalt setzt
+  `_geruest/vertrauen.html` ein. Sterne, Anzahl und Zitate stehen in `_geruest/stimmen.json` (wörtlich aus dem
+  Google-Profil, Kürzungen mit […]); `<bk-sterne></bk-sterne>` und `<bk-anzahl></bk-anzahl>` geben die Werte einzeln aus.
+  Neue Zahl: stimmen.json ändern, alle Seiten neu bauen.
+- Impressum, Datenschutz und AGB im Fuß aller Seiten (auch /gutschein/ und /ga/) zeigen auf die eigenen Seiten bzw. die AGB von battlekart.com.
+- `pruefen.mjs` verlangt auf /impressum/ und /datenschutz/ keinen Buchungsknopf.
+
+Stand: 30.11.2026

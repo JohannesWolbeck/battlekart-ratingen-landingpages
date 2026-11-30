@@ -61,7 +61,9 @@ if (robots.some((t) => /noindex/i.test(t.attr.content || '')))
 /* ---------- Buchungslink + Telefon (nur im Inhalt, Header und Buchungsleiste haben sie immer) ---------- */
 const links = tags(inhalt, 'a');
 /* Die Gutschein-Seite führt zum Gutscheinkauf statt zur Buchung: dort zählt der Knopf mit class="js-gift" */
-if (!links.some((t) => /(^|\s)js-(book|gift)(\s|$)/.test(t.attr.class || '') && t.attr.href))
+/* Impressum und Datenschutz brauchen keinen Buchungsknopf (Rechtsseiten, seit 30.11.2026) */
+const RECHTSSEITE = /^\/(impressum|datenschutz)\/$/.test(pfad);
+if (!RECHTSSEITE && !links.some((t) => /(^|\s)js-(book|gift)(\s|$)/.test(t.attr.class || '') && t.attr.href))
   fehler.push('Im Inhalt fehlt ein Buchungsknopf. Mindestens ein Link braucht class="js-book" und die Buchungsadresse, z. B. <a class="btn btn--book js-book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen</a>.');
 
 for (const t of links) {

@@ -46,7 +46,12 @@
     "addressLocality": "Ratingen",
     "addressCountry": "DE"
   },
-  "geo": { "@type": "GeoCoordinates", "latitude": 51.305046, "longitude": 6.836556 }
+  "geo": { "@type": "GeoCoordinates", "latitude": 51.305046, "longitude": 6.836556 },
+  "sameAs": [
+    "https://www.battlekart.com/de/duesseldorf-ratingen",
+    "https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE"
+  ],
+  "parentOrganization": { "@type": "Organization", "name": "Mindoortainment GmbH", "url": "https://battlekart-ratingen.de/ueber-uns/" }
 }
 </script>
 
@@ -77,7 +82,7 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
 </svg>
 
-<!-- ================= HEADER: Menü wie auf battlekart.com, alle Punkte führen dorthin (Ben, 19.11.2026). Die Ads-Seiten unter /ga/ bleiben ohne Menü. ================= -->
+<!-- ================= HEADER: Menü wie auf battlekart.com, alle Punkte führen dorthin (Ben, 19.11.2026). »Über uns« (eigene Seite seit 30.11.2026) steht nur im Fuß. Die Ads-Seiten unter /ga/ bleiben ohne Menü. ================= -->
 <header class="header" id="header">
   <div class="wrap">
     <a class="brand" href="https://www.battlekart.com/de/duesseldorf-ratingen" aria-label="BattleKart Düsseldorf-Ratingen auf battlekart.com">
@@ -211,8 +216,24 @@
   </div>
 </section>
 
+<section class="section vertrauen" aria-labelledby="vertrauen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="vertrauen-title">5,0 Sterne bei Google.</h2>
+      <p class="lead">77 Bewertungen, drei davon:</p>
+    </div>
+    <div class="stimmen">
+      <blockquote class="card stimme"><p>„Endlich gibt's in Ratingen mal was Cooles! Kart fahren aber next Level! Das hat eine riesen Spaß gemacht! Verschiedene Spiele gibt's zur Auswahl und auch für Anfänger geeignet!“</p><footer>Olivia K., Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Selten soviel Spaß gehabt und die Leute vor Ort sind total nett und erklären alles super! Unbedingt einen Ausflug wert!“</p><footer>Christina O., Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Die Anlage ist brandneu, supermodern und wirklich toll gestaltet. Neben der Kartstrecke gibt es zum Beispiel auch Airhockey und einen Kicker […]. Parkplätze sind kostenlos direkt vor der Halle.“</p><footer>Alexander, Oktober 2026</footer></blockquote>
+    </div>
+    <p class="vertrauen__fuss"><a class="js-track" data-cta="vertrauen_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener">Alle Bewertungen bei Google lesen</a></p>
+    <p class="vertrauen__betreiber">BattleKart Düsseldorf-Ratingen ist ein Center der belgischen Marke BattleKart. Betrieben wird es von der Mindoortainment GmbH, die in Minden auch die Spielewelt Mindocino und den Trampolinpark MegaBounce führt. <a href="/ueber-uns/">Wer hinter der Halle steht</a></p>
+  </div>
+</section>
 
-<section class="section" aria-labelledby="ort-title">
+
+<section class="section section--alt" aria-labelledby="ort-title">
   <div class="wrap">
     <div class="section__head">
       <h2 id="ort-title">In Ratingen, östlich des Rheins.</h2>
@@ -220,7 +241,7 @@
     <div class="onsite">
       <div class="text">
         <p>BattleKart Düsseldorf-Ratingen liegt in Ratingen, nordöstlich von Düsseldorf. Aus Düsseldorf, Duisburg, Mülheim und Essen kommt ihr an, ohne den Rhein zu überqueren.</p>
-        <p>Die Halle wurde im Oktober 2026 eröffnet. Karts und Technik sind entsprechend neu.</p>
+        <p>Die Halle wurde im Oktober 2026 eröffnet. Karts und Technik sind entsprechend neu. Direkt vor der Halle gibt es kostenlose Parkplätze.</p>
         <p>Alles zum Center, zu Preisen und Öffnungszeiten steht bei <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen</a> auf battlekart.com.</p>
       </div>
       <div class="card map-card">
@@ -238,7 +259,7 @@
 </section>
 
 
-<section class="section section--alt" aria-labelledby="faq-title">
+<section class="section" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section__head section__head--center">
       <h2 id="faq-title">Häufige Fragen zum JGA</h2>
@@ -290,7 +311,7 @@
 </section>
 
 
-<section class="section" aria-labelledby="mehr-title">
+<section class="section section--alt" aria-labelledby="mehr-title">
   <div class="wrap">
     <div class="section__head">
       <h2 id="mehr-title">Auch für</h2>
@@ -352,11 +373,13 @@
       <a href="/teamevent/">Teamevent</a>
       <a href="/geburtstag/">Geburtstag</a>
       <a href="/gutschein/">Gutschein</a>
+      <a href="/ueber-uns/">Über uns</a>
     </nav>
-    <!-- Impressum, AGB und Datenschutz verweisen auf battlekart.com (Bens Vorgabe 20.10.2026). -->
+    <!-- Seit 30.11.2026 eigenes Impressum und eigener Datenschutz (Betreiber Mindoortainment GmbH), AGB der Buchung bleiben bei battlekart.com. -->
     <nav aria-label="Rechtliches">
-      <a href="https://www.battlekart.com/de/terms" target="_blank" rel="noopener">Impressum &amp; AGB</a>
-      <a href="https://www.battlekart.com/de/privacy-policy" target="_blank" rel="noopener">Datenschutz</a>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+      <a href="https://www.battlekart.com/de/terms" target="_blank" rel="noopener">AGB</a>
       <a href="#" data-consent-open>Cookie-Einstellungen</a>
       <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen auf battlekart.com</a>
     </nav>
@@ -491,7 +514,7 @@
 <script src="/js/posthog-seo.js"></script>
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
-  <p>Dürfen wir mit PostHog (EU-Server, ohne Cookies) auswerten, wie diese Seite genutzt wird? <a href="https://www.battlekart.com/de/privacy-policy" target="_blank" rel="noopener">Mehr</a></p>
+  <p>Dürfen wir mit PostHog (EU-Server, ohne Cookies) auswerten, wie diese Seite genutzt wird? <a href="/datenschutz/#posthog">Mehr</a></p>
   <div class="consent__btns">
     <button type="button" data-consent="denied">Ablehnen</button>
     <button type="button" data-consent="granted">Akzeptieren</button>

@@ -125,7 +125,29 @@ if (!/^\/(?:[a-z0-9-]+\/)*$/.test(pfad)) abbruch('--pfad muss mit / beginnen und
 const werte = { TITEL: escapeHtml(titel), BESCHREIBUNG: escapeHtml(beschreibung), PFAD: pfad };
 /* Erst die Kopf-Platzhalter, zuletzt der Inhalt: Platzhalter in Tamys Text bleiben stehen und fallen in pruefen.mjs auf */
 let seite = fs.readFileSync(GERUEST, 'utf8').replace(/\{\{(TITEL|BESCHREIBUNG|PFAD)\}\}/g, (_, k) => werte[k]);
-seite = seite.replace('{{INHALT}}', () => inhalt);
+seite = seite.replace('{{INHALT}}', () => mitVertrauen(inhalt));
+
+/* Bewertungsblock (seit 30.11.2026): <bk-vertrauen [stimmen="team"] [ohne-betreiber] [hell]></bk-vertrauen> im Inhalt
+   wird durch _geruest/vertrauen.html ersetzt, Zahlen und Zitate aus _geruest/stimmen.json. */
+function mitVertrauen(html) {
+  /* <bk-sterne></bk-sterne> und <bk-anzahl></bk-anzahl>: Google-Wert und Zahl der Bewertungen aus stimmen.json */
+  const g = JSON.parse(fs.readFileSync(path.join(path.dirname(GERUEST), 'stimmen.json'), 'utf8'));
+  html = html.replace(/<bk-sterne><\/bk-sterne>/g, g.sterne).replace(/<bk-anzahl><\/bk-anzahl>/g, String(g.anzahl));
+  return html.replace(/<bk-vertrauen([^>]*)>\s*(?:<\/bk-vertrauen>)?/gi, (_, attr) => {
+    const d = JSON.parse(fs.readFileSync(path.join(path.dirname(GERUEST), 'stimmen.json'), 'utf8'));
+    const satz = (attr.match(/stimmen=["']([a-z]+)["']/) || [])[1] || 'standard';
+    if (!d.saetze[satz]) abbruch(`<bk-vertrauen stimmen="${satz}">: diesen Satz gibt es in stimmen.json nicht`);
+    const stimmen = d.saetze[satz].map((k) => {
+      const z = d.zitate[k];
+      return `      <blockquote class="card stimme"><p>„${escapeHtml(z.text)}“</p><footer>${escapeHtml(z.name)}, ${escapeHtml(z.monat)}</footer></blockquote>`;
+    }).join('\n');
+    const betreiber = /ohne-betreiber/.test(attr) ? '' : `    <p class="vertrauen__betreiber">${d.betreiber}</p>`;
+    const vorlage = ohneKommentare(fs.readFileSync(path.join(path.dirname(GERUEST), 'vertrauen.html'), 'utf8')).trim();
+    const klasse = /\bhell\b/.test(attr) ? 'section vertrauen' : 'section section--alt vertrauen';
+    const werte = { STERNE: d.sterne, ANZAHL: String(d.anzahl), STIMMEN: stimmen, BETREIBER: betreiber, KLASSE: klasse };
+    return vorlage.replace(/\{\{(STERNE|ANZAHL|STIMMEN|BETREIBER|KLASSE)\}\}/g, (__, k) => werte[k]);
+  });
+}
 
 const ziel = path.join(WURZEL, slug, 'index.html');
 fs.mkdirSync(path.dirname(ziel), { recursive: true });
