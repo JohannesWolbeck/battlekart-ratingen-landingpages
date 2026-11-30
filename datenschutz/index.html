@@ -79,6 +79,7 @@
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 1-4 0v-4l2-5h18l2 5v4a2 2 0 1 1-4 0"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
 </svg>
 
@@ -290,6 +291,45 @@
   if (!txt) return;
   if (a) a.textContent = txt;
   if (b) { b.textContent = txt.replace(' · ', '') + ' · '; b.style.fontWeight = '800'; }
+})();
+</script>
+
+<script>
+/* ---------- Video im Seitenkopf (<div class="kopf__video" data-video="…">, seit 30.11.2026) ----------
+   Wie auf den Ads-Seiten: lädt nur, wenn das Gerät es verträgt (kein Datensparmodus, kein 2G, keine reduzierte Bewegung).
+   Breite Bildschirme starten sofort, schmale nach dem ersten Scrollen; der Knopf startet immer, Tippen pausiert. */
+(function () {
+  var box = document.querySelector('.kopf__video[data-video]');
+  if (!box) return;
+  var c = navigator.connection || {};
+  var sparen = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn = box.querySelector('.clip-play'), v = null;
+  function abspielen() {
+    if (v) { if (v.paused) v.play().catch(function () {}); return; }
+    var img = box.querySelector('img'), bild = box.querySelector('picture') || img;
+    v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; if (img) v.poster = img.currentSrc || img.src;
+    var breit = !matchMedia('(max-width: 720px)').matches && box.getAttribute('data-video-breit');
+    v.src = breit || box.getAttribute('data-video');
+    v.addEventListener('canplay', function () { if (bild) bild.replaceWith(v); v.play().catch(function () {}); }, { once: true });
+    var symbol = btn && btn.querySelector('use');
+    v.addEventListener('playing', function () { box.classList.add('is-playing'); if (btn) btn.setAttribute('aria-label', 'Video pausieren'); if (symbol) symbol.setAttribute('href', '#i-pause'); });
+    v.addEventListener('pause', function () { box.classList.remove('is-playing'); if (btn) btn.setAttribute('aria-label', 'Video abspielen'); if (symbol) symbol.setAttribute('href', '#i-play'); });
+    v.load();
+  }
+  /* Knopf schaltet um: Tastatur-Nutzer können das laufende Video so auch anhalten */
+  if (btn) btn.addEventListener('click', function (e) { e.stopPropagation(); if (v && !v.paused) v.pause(); else abspielen(); });
+  box.addEventListener('click', function () { if (v && !v.paused) v.pause(); });
+  if (sparen) return;
+  if (!matchMedia('(max-width: 720px)').matches) { abspielen(); return; }
+  function onScroll() {
+    if (window.scrollY < 40) return;
+    window.removeEventListener('scroll', onScroll);
+    abspielen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
 </script>
 

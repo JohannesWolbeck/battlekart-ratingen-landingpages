@@ -396,3 +396,26 @@ h1, h2 { text-wrap: balance; }
 .recht p, .recht li { line-height: 1.6; }
 .recht a { color: var(--text); }
 @media (max-width: 900px) { .stimmen { grid-template-columns: 1fr; } }
+
+/* ---------- Video im Seitenkopf (Über uns, seit 30.11.2026), wie auf den Ads-Seiten, aber unter dem Text ---------- */
+.kopf--video .kopf__video { grid-column: 1 / -1; }
+.kopf .facts--kopf { grid-column: auto; margin: 0; grid-template-columns: repeat(2, 1fr); align-self: center; }
+.kopf .facts--kopf li:last-child { grid-column: auto; }
+.facts--kopf li { padding: 22px 20px; }
+.facts--kopf b { font-size: 1.9rem; }
+.facts--kopf span { font-size: .9rem; }
+.kopf__video { position: relative; aspect-ratio: 1280 / 468; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line-strong), 0 12px 30px rgba(0,0,0,.45); }
+.kopf__video img, .kopf__video video { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 0; }
+.clip-play {
+  position: absolute; left: 50%; top: 50%; z-index: 1; width: 78px; height: 78px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; overflow: hidden; isolation: isolate; cursor: pointer; color: #fff;
+  background: linear-gradient(180deg, #FF8A3D 0%, var(--orange) 52%, #CC4510 100%);
+  box-shadow: 0 0 0 4px rgba(255, 194, 26, .4), 0 14px 34px -6px rgba(234, 88, 26, .9), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(0, 0, 0, .24);
+  transform: translate(-50%, -50%); transition: opacity .25s ease, transform .25s ease;
+}
+.clip-play svg { width: 34px; height: 34px; margin-left: 5px; filter: drop-shadow(0 2px 0 rgba(120, 30, 0, .45)); }
+.clip-play:active { transform: translate(-50%, -50%) scale(.94); }
+.kopf__video.is-playing .clip-play { opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.8); }
+.kopf__video.is-playing .clip-play:focus-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.kopf__video picture { display: block; width: 100%; height: 100%; }
+@media (max-width: 720px) { .kopf__video { aspect-ratio: 16 / 9; } }

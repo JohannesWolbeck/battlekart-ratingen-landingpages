@@ -10,15 +10,15 @@
   Kopf, Header, Footer, Buchungsleiste, Tracking und Einwilligung kommen immer von hier, aus Tamys Datei nur der Inhalt.
   Tracking und Einwilligung sind aus index.html übernommen (Stand 28.10.2026): Änderungen dort hier nachziehen.
 -->
-<title>Über uns: Betreiber und Team der Kart-Halle in Ratingen</title>
-<meta name="description" content="Wer BattleKart Düsseldorf-Ratingen betreibt: die Mindoortainment GmbH aus Minden. Die Halle, das Team vor Ort, Bewertungen und Kontakt.">
+<title>Über uns: neu in Ratingen seit Oktober 2026 | BattleKart</title>
+<meta name="description" content="Seit dem 16. Oktober 2026 neu in Ratingen: wer BattleKart Düsseldorf-Ratingen betreibt, was euch in der Halle erwartet und was Gäste sagen.">
 <!-- Unterseiten sollen in die Google-Suche (anders als die Ads-Landingpage index.html mit noindex). -->
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://battlekart-ratingen.de/ueber-uns/">
 <meta name="theme-color" content="#0D0A18">
 <link rel="icon" type="image/png" href="/img/logo-bk.png">
-<meta property="og:title" content="Über uns: Betreiber und Team der Kart-Halle in Ratingen">
-<meta property="og:description" content="Wer BattleKart Düsseldorf-Ratingen betreibt: die Mindoortainment GmbH aus Minden. Die Halle, das Team vor Ort, Bewertungen und Kontakt.">
+<meta property="og:title" content="Über uns: neu in Ratingen seit Oktober 2026 | BattleKart">
+<meta property="og:description" content="Seit dem 16. Oktober 2026 neu in Ratingen: wer BattleKart Düsseldorf-Ratingen betreibt, was euch in der Halle erwartet und was Gäste sagen.">
 <meta property="og:url" content="https://battlekart-ratingen.de/ueber-uns/">
 <meta property="og:image" content="https://battlekart-ratingen.de/img/battlekart-strecke.webp">
 <meta property="og:locale" content="de_DE">
@@ -79,6 +79,7 @@
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 1-4 0v-4l2-5h18l2 5v4a2 2 0 1 1-4 0"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
 </svg>
 
@@ -109,18 +110,31 @@
 
 <!-- ================= INHALT (aus Tamys Datei, ohne Skripte, Header und Footer) ================= -->
 <main id="top">
-<section class="kopf" aria-labelledby="kopf-title">
+<section class="kopf kopf--video" aria-labelledby="kopf-title">
   <div class="wrap">
     <div>
-      <h1 id="kopf-title">Über uns: <span class="hl">wer hinter der Halle in Ratingen steht.</span></h1>
-      <p class="lead">BattleKart Düsseldorf-Ratingen hat am 16. Oktober 2026 eröffnet. Betrieben wird die Halle von der Mindoortainment GmbH aus Minden, Geschäftsführer ist Sven Mußmann.</p>
+      <h1 id="kopf-title">Über uns: <span class="hl">neu in Ratingen seit Oktober 2026.</span></h1>
+      <p class="lead">Am 16. Oktober 2026 hat BattleKart Düsseldorf-Ratingen an der Halskestraße eröffnet. Seitdem fahren hier Freundesgruppen, Familien und ganze Firmenteams mit echten Elektro-Karts durch eine Spielwelt, die auf den Hallenboden projiziert wird.</p>
+      <p class="lead">Betrieben wird die Halle von der Mindoortainment GmbH aus Minden, Geschäftsführer ist Sven Mußmann.</p>
       <div class="kopf__cta" id="hero-cta">
         <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
         <a class="js-track" data-cta="kopf_kontakt" href="#kontakt">Kontakt</a>
       </div>
-      <a class="rating js-track" data-cta="kopf_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><b>5,0</b> bei Google, 77 Bewertungen</span></a>
     </div>
-    <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts fahren über die projizierte Strecke" width="1200" height="800" fetchpriority="high">
+    <ul class="facts facts--kopf" aria-label="Seit der Eröffnung">
+      <li><b>6</b><span>Spielmodi, bis zu 3 pro Buchung</span></li>
+      <li><b>5,0 ★</b><span>bei Google, 77 Bewertungen</span></li>
+      <li><b>3</b><span>Freizeit-Standorte des Betreibers</span></li>
+      <li><b>Gratis</b><span>Parken direkt vor der Halle</span></li>
+    </ul>
+    
+    <div class="kopf__video" data-video="/img/hero-ratingen-mobil.mp4" data-video-breit="/img/hero-ratingen.mp4">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/img/hero-ratingen-mobil.webp" width="640" height="360">
+        <img src="/img/hero-ratingen-breit.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="1280" height="468">
+      </picture>
+      <button type="button" class="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -132,7 +146,7 @@
     </div>
     <div class="onsite">
       <div class="text">
-        <p>Die Mindoortainment GmbH betreibt in Minden unter einem Dach die Indoor-Spielewelt <a href="https://www.mindocino.de/" target="_blank" rel="noopener">Mindocino</a> für Kinder und den Trampolinpark MegaBounce. Die Kart-Halle in Ratingen ist ihr erster Standort außerhalb von Minden.</p>
+        <p>Zuhause ist die Firma in Minden. Dort betreibt sie unter einem Dach die Indoor-Spielewelt <a href="https://www.mindocino.de/" target="_blank" rel="noopener">Mindocino</a> für Kinder und den Trampolinpark MegaBounce. Die Kart-Halle in Ratingen ist ihr erster Standort außerhalb von Minden.</p>
         <p>BattleKart selbst kommt aus Belgien. Die Spiele, die Karts und die Buchung stellt BattleKart, Halle, Team und Service vor Ort gehören zu uns. Deshalb bucht ihr auf battlekart.com, und deshalb findet ihr dort auch Preise und Öffnungszeiten.</p>
         <p>Vor jeder Fahrt erklärt das Team die Karts und die Spiele. Wer zum ersten Mal fährt, braucht keine Erfahrung, und wer Fragen hat, bekommt eine Antwort an der Strecke. In vielen Google-Bewertungen wird das Team eigens gelobt.</p>
       </div>
@@ -148,10 +162,6 @@
         <li>
           <svg><use href="#i-trophy"/></svg>
           <div><h3>Airhockey, Kicker und Arcade</h3><p>Für die Zeit vor und nach dem Rennen.</p></div>
-        </li>
-        <li>
-          <svg><use href="#i-car"/></svg>
-          <div><h3>Parken vor der Tür</h3><p>Kostenlose Parkplätze direkt vor der Halle.</p></div>
         </li>
       </ul>
     </div>
@@ -353,6 +363,45 @@
   if (!txt) return;
   if (a) a.textContent = txt;
   if (b) { b.textContent = txt.replace(' · ', '') + ' · '; b.style.fontWeight = '800'; }
+})();
+</script>
+
+<script>
+/* ---------- Video im Seitenkopf (<div class="kopf__video" data-video="…">, seit 30.11.2026) ----------
+   Wie auf den Ads-Seiten: lädt nur, wenn das Gerät es verträgt (kein Datensparmodus, kein 2G, keine reduzierte Bewegung).
+   Breite Bildschirme starten sofort, schmale nach dem ersten Scrollen; der Knopf startet immer, Tippen pausiert. */
+(function () {
+  var box = document.querySelector('.kopf__video[data-video]');
+  if (!box) return;
+  var c = navigator.connection || {};
+  var sparen = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn = box.querySelector('.clip-play'), v = null;
+  function abspielen() {
+    if (v) { if (v.paused) v.play().catch(function () {}); return; }
+    var img = box.querySelector('img'), bild = box.querySelector('picture') || img;
+    v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; if (img) v.poster = img.currentSrc || img.src;
+    var breit = !matchMedia('(max-width: 720px)').matches && box.getAttribute('data-video-breit');
+    v.src = breit || box.getAttribute('data-video');
+    v.addEventListener('canplay', function () { if (bild) bild.replaceWith(v); v.play().catch(function () {}); }, { once: true });
+    var symbol = btn && btn.querySelector('use');
+    v.addEventListener('playing', function () { box.classList.add('is-playing'); if (btn) btn.setAttribute('aria-label', 'Video pausieren'); if (symbol) symbol.setAttribute('href', '#i-pause'); });
+    v.addEventListener('pause', function () { box.classList.remove('is-playing'); if (btn) btn.setAttribute('aria-label', 'Video abspielen'); if (symbol) symbol.setAttribute('href', '#i-play'); });
+    v.load();
+  }
+  /* Knopf schaltet um: Tastatur-Nutzer können das laufende Video so auch anhalten */
+  if (btn) btn.addEventListener('click', function (e) { e.stopPropagation(); if (v && !v.paused) v.pause(); else abspielen(); });
+  box.addEventListener('click', function () { if (v && !v.paused) v.pause(); });
+  if (sparen) return;
+  if (!matchMedia('(max-width: 720px)').matches) { abspielen(); return; }
+  function onScroll() {
+    if (window.scrollY < 40) return;
+    window.removeEventListener('scroll', onScroll);
+    abspielen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
 </script>
 
