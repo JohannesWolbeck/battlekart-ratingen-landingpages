@@ -430,3 +430,34 @@ h1, h2 { text-wrap: balance; }
 .steckbrief__fuss a { color: var(--text); }
 .spalte__titel { font-size: 1.5rem; margin: 0 0 14px; }
 @media (max-width: 520px) { .steckbrief dl { grid-template-columns: 1fr; gap: 2px; } .steckbrief dd { margin-bottom: 10px; } }
+
+/* ---------- Startseite: Abschnitt je Anlass (seit 30.11.2026) ---------- */
+.kopf .sprung { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sprung a { padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.sprung a:hover { background: rgba(255,255,255,.12); }
+.anlass { scroll-margin-top: calc(var(--header-h) + 8px); }
+.anlass .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.anlass--umgekehrt .anlass__text { order: 2; }
+.anlass h2 { margin-top: 0; }
+.anlass__bild { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.punkte { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; }
+.punkte li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; color: var(--muted); line-height: 1.55; }
+.punkte li strong { color: var(--text); }
+.punkte svg { width: 20px; height: 20px; margin-top: 3px; color: var(--green-hi); }
+.anlass__link { display: inline-flex; margin-top: 24px; }
+.gutschein-band { padding: 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.gutschein-band h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
+.gutschein-band p { margin: 0; color: var(--muted); max-width: 640px; }
+@media (max-width: 900px) {
+  .anlass .wrap { grid-template-columns: minmax(0, 1fr); }
+  .anlass--umgekehrt .anlass__text { order: 0; }
+}
+.anlass a.link { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; color: var(--orange-hi); align-items: center; gap: 6px; }
+.anlass a.link:hover { text-decoration: underline; }
+.anlass a.link svg { width: 16px; height: 16px; }
+/* Handy: Sprungleiste direkt unter dem Text, vor Bild und Fakten, damit jeder seinen Anlass im ersten Bildschirm sieht */
+@media (max-width: 900px) {
+  .kopf--start .sprung { order: 1; margin-top: 0; }
+  .kopf--start .wrap > img { order: 2; }
+  .kopf--start .facts { order: 3; }
+}
