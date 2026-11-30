@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  GERÜST FÜR UNTERSEITEN (/<slug>/index.html) – nicht von Hand kopieren, sondern bauen lassen:
+    node werkzeuge/bauen.mjs --slug <slug> --quelle <tamys-datei.html>
+  Platzhalter in doppelten geschweiften Klammern: TITEL, BESCHREIBUNG, PFAD (z. B. /gutschein/), INHALT.
+  Kopf, Header, Footer, Buchungsleiste, Tracking und Einwilligung kommen immer von hier, aus Tamys Datei nur der Inhalt.
+  Tracking und Einwilligung sind aus index.html übernommen (Stand 28.10.2026): Änderungen dort hier nachziehen.
+-->
+<title>Gruppen-Events bei Düsseldorf: JGA, Teamevent | BattleKart</title>
+<meta name="description" content="BattleKart Düsseldorf-Ratingen für Gruppen: JGA, Teamevent, Weihnachtsfeier und Geburtstag im E-Kart, bis 12 Fahrer pro Rennen. 5,0 Sterne bei Google.">
+<!-- Unterseiten sollen in die Google-Suche (anders als die Ads-Landingpage index.html mit noindex). -->
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://battlekart-ratingen.de/">
+<meta name="theme-color" content="#0D0A18">
+<link rel="icon" type="image/png" href="/img/logo-bk.png">
+<meta property="og:title" content="Gruppen-Events bei Düsseldorf: JGA, Teamevent | BattleKart">
+<meta property="og:description" content="BattleKart Düsseldorf-Ratingen für Gruppen: JGA, Teamevent, Weihnachtsfeier und Geburtstag im E-Kart, bis 12 Fahrer pro Rennen. 5,0 Sterne bei Google.">
+<meta property="og:url" content="https://battlekart-ratingen.de/">
+<meta property="og:image" content="https://battlekart-ratingen.de/img/battlekart-strecke.webp">
+<meta property="og:locale" content="de_DE">
+
+<!-- Schriften lokal (DSGVO), Grobold steckt eingebettet in /css/seite.css -->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!-- ================= MESSUNG (seit 30.11.2026) =================
+  SEO-Seite: kein Google-Ads-Tag. Bereich »seo« steht fest, der Kanal kommt aus /js/kanal.js.
+  Eigener Zähler (ohne Cookies) läuft immer, PostHog erst nach »Akzeptieren«. -->
+<script src="/js/kanal.js" data-bereich="seo"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EntertainmentBusiness",
+  "name": "BattleKart Düsseldorf-Ratingen",
+  "image": "https://battlekart-ratingen.de/img/battlekart-strecke.webp",
+  "url": "https://www.battlekart.com/de/duesseldorf-ratingen",
+  "email": "info@duesseldorf-ratingen.battlekart.com",
+  "telephone": "+49 2102 445500",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Halskestraße 18",
+    "postalCode": "40880",
+    "addressLocality": "Ratingen",
+    "addressCountry": "DE"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 51.305046, "longitude": 6.836556 },
+  "sameAs": [
+    "https://www.battlekart.com/de/duesseldorf-ratingen",
+    "https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE"
+  ],
+  "parentOrganization": { "@type": "Organization", "name": "Mindoortainment GmbH", "url": "https://battlekart-ratingen.de/ueber-uns/" }
+}
+</script>
+
+<!-- Gemeinsames CSS (Kopie aus index.html ohne Hero, Video und Preisrechner). Tamys <style> steht im Inhalt und gewinnt bei Gleichstand. -->
+<link rel="stylesheet" href="/css/seite.css">
+<!-- Menü (Kopfzeile wie battlekart.com, Fuß mit den eigenen Seiten), auch von /gutschein/ geladen -->
+<link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+
+<!-- SVG-Icons (wie index.html, nutzbar im Inhalt: <svg><use href="#i-cal"/></svg>) -->
+<!-- SVG-Icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-kart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3 14l2-5h6l2 3h5l3 2M11 9V6h3"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM6 2v3M10 2v3M14 2v3"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 1-4 0v-4l2-5h18l2 5v4a2 2 0 1 1-4 0"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+</svg>
+
+<!-- ================= HEADER (Ben, 30.11.2026): Logo zur eigenen Startseite (Gruppen & Anlässe), Menü mit den eigenen Seiten, »Preise & Zeiten« und »Jetzt buchen« zu battlekart.com. bauen.mjs markiert die aktuelle Seite mit aria-current. Die Ads-Seiten unter /ga/ bleiben ohne Menü. ================= -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="BattleKart Düsseldorf-Ratingen, Startseite">
+      <img src="/img/logo-bk.png" alt="BattleKart" width="64" height="48">
+      <span>Düsseldorf-<br>Ratingen</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="/jga/">JGA</a>
+      <a href="/teamevent/">Teamevent</a>
+      <a href="/geburtstag/">Geburtstag</a>
+      <a href="/gutschein/">Gutschein</a>
+      <a href="/ueber-uns/">Über uns</a>
+      <a class="nav__extern" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise &amp; Zeiten</a>
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone js-track" data-cta="header_phone" href="tel:+492102445500" aria-label="Anrufen: 02102 445500">
+        <svg><use href="#i-phone"/></svg><span class="txt">02102&nbsp;445500</span>
+      </a>
+      <a class="btn btn--sm btn--book js-book js-track" data-cta="header_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="nav" aria-expanded="false">Menü</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= INHALT (aus Tamys Datei, ohne Skripte, Header und Footer) ================= -->
+<main id="top">
+<section class="kopf" aria-labelledby="kopf-title">
+  <div class="wrap">
+    <div>
+      <h1 id="kopf-title">Gruppen-Events bei Düsseldorf: <span class="hl">das Videospiel, in dem ihr selbst fahrt.</span></h1>
+      <p class="lead">JGA, Teamevent, Weihnachtsfeier oder Geburtstag: Bei BattleKart Düsseldorf-Ratingen fahrt ihr echte Elektro-Karts durch eine Spielwelt, die auf den Hallenboden projiziert wird. Ohne Führerschein und ohne Vorkenntnisse.</p>
+      <div class="kopf__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+        <a class="js-track" data-cta="kopf_anlaesse" href="#anlaesse-title">Anlass wählen</a>
+      </div>
+      <a class="rating js-track" data-cta="kopf_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><b>5,0</b> bei Google, 77 Bewertungen</span></a>
+    </div>
+    <img src="/img/battlepool.webp" alt="Fahrer im E-Kart auf der projizierten Spielfläche, im Hintergrund weitere Karts und Arcade-Wände" width="1200" height="800" fetchpriority="high">
+    <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
+      <li><b>Bis 12</b><span>Fahrer pro Rennen</span></li>
+      <li><b>100+</b><span>Teilnehmer auf Anfrage</span></li>
+      <li><b>15 Min.</b><span>pro Spiel inkl. Ein- und Ausstieg</span></li>
+      <li><b>ab 1,45 m</b><span>Körpergröße, kein Mindestalter</span></li>
+      <li><b>0</b><span>Führerschein oder Erfahrung nötig</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="anlaesse-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="anlaesse-title">Wofür Gruppen zu uns kommen.</h2>
+    </div>
+    <div class="occasions">
+      <article class="card occ">
+        <h3>JGA</h3>
+        <p>Braut oder Bräutigam gegen den Rest. Mit Tipps, wie ihr den Tag in Düsseldorf weiterfeiert.</p>
+        <a class="link" href="/jga/">JGA planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Teamevent</h3>
+        <p>Firmenevent, Betriebsausflug oder Weihnachtsfeier, vom kleinen Team bis über 100 Teilnehmer.</p>
+        <a class="link" href="/teamevent/">Teamevent planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Geburtstag</h3>
+        <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi.</p>
+        <a class="link" href="/geburtstag/">Geburtstag feiern <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Gutschein</h3>
+        <p>Ein Rennen verschenken. Betrag frei wählbar, sofort als PDF per E-Mail.</p>
+        <a class="link" href="/gutschein/">Gutschein verschenken <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="spiele-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="spiele-title">Sechs Spiele, drei pro Buchung.</h2>
+      <p class="lead">Pro Buchung wählt ihr bis zu drei Spielmodi. Drei, die Gruppen besonders oft fahren:</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <h3>BattleRace</h3>
+        <p>Rennen mit Raketen, Nitro und Ölflecken.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <h3>BattleFoot</h3>
+        <p>Fußball mit Karts, Team gegen Team.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <h3>BattleVirus</h3>
+        <p>Alle gegen das Virus. Nur als Team zu stoppen.</p>
+      </article>
+    </div>
+    <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich. Alle <a href="https://www.battlekart.com/de/duesseldorf-ratingen#gamemodes">Spielmodi</a> stehen auf battlekart.com.</span></p>
+  </div>
+</section>
+
+<section class="section section--alt vertrauen" aria-labelledby="vertrauen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="vertrauen-title">5,0 Sterne bei Google.</h2>
+      <p class="lead">77 Bewertungen, drei davon:</p>
+    </div>
+    <div class="stimmen">
+      <blockquote class="card stimme"><p>„Selten soviel Spaß gehabt und die Leute vor Ort sind total nett und erklären alles super! Unbedingt einen Ausflug wert!“</p><footer>Christina O., Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Die Anlage ist brandneu, supermodern und wirklich toll gestaltet. Neben der Kartstrecke gibt es zum Beispiel auch Airhockey und einen Kicker […]. Parkplätze sind kostenlos direkt vor der Halle.“</p><footer>Alexander, Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Wir waren als Team gestern bei Battle Kart Ratingen und wir haben ein super Event geboten bekommen. […] Das Personal ist unschlagbar und haben den Abend perfekt gemacht.“</p><footer>Sonja B., November 2026</footer></blockquote>
+    </div>
+    <p class="vertrauen__fuss"><a class="js-track" data-cta="vertrauen_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener">Alle Bewertungen bei Google lesen</a></p>
+    <p class="vertrauen__betreiber">BattleKart Düsseldorf-Ratingen ist ein Center der belgischen Marke BattleKart. Betrieben wird es von der Mindoortainment GmbH, die in Minden auch die Spielewelt Mindocino und den Trampolinpark MegaBounce führt. <a href="/ueber-uns/">Wer hinter der Halle steht</a></p>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="ort-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ort-title">In Ratingen, östlich des Rheins.</h2>
+    </div>
+    <div class="onsite">
+      <div class="text">
+        <p>BattleKart Düsseldorf-Ratingen liegt in Ratingen, rund fünf Kilometer östlich des Düsseldorfer Flughafens. Aus Düsseldorf, Duisburg, Mülheim und Essen kommt ihr an, ohne den Rhein zu überqueren. Direkt vor der Halle gibt es kostenlose Parkplätze.</p>
+        <p>Preise und Öffnungszeiten stehen bei <a href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">BattleKart Düsseldorf-Ratingen</a> auf battlekart.com, dort wird auch gebucht. Für große Gruppen und Firmen gibt es das <a href="https://survey.battlekart.com/de/formulier-b2b/?center=duesseldorf-ratingen&amp;countrycode=DEU" target="_blank" rel="noopener">Anfrageformular</a>.</p>
+      </div>
+      <div class="card map-card">
+        <address>
+          <b>BattleKart Düsseldorf-Ratingen</b>
+          Halskestraße 18<br>40880 Ratingen
+        </address>
+        <p class="meta">Fragen? <a class="js-track" data-cta="ort_phone" href="tel:+492102445500">02102&nbsp;445500</a> oder <a href="mailto:info@duesseldorf-ratingen.battlekart.com">E-Mail</a></p>
+        <div class="row">
+          <a class="btn btn--ghost js-track" data-cta="ort_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section final" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 id="final-title">Wer zuerst bucht, <span class="hl">wählt die Spiele.</span></h2>
+    <p class="lead">Datum, Uhrzeit und Spielmodi legt ihr selbst fest. Für Gruppen und am Wochenende lohnt es sich, früh zu buchen.</p>
+    <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <p>BattleKart Düsseldorf-Ratingen, Halskestraße 18, 40880 Ratingen</p>
+    <nav class="footer__anlaesse" aria-label="Anlässe">
+      <a href="/jga/">JGA</a>
+      <a href="/teamevent/">Teamevent</a>
+      <a href="/geburtstag/">Geburtstag</a>
+      <a href="/gutschein/">Gutschein</a>
+      <a href="/ueber-uns/">Über uns</a>
+    </nav>
+    <!-- Seit 30.11.2026 eigenes Impressum und eigener Datenschutz (Betreiber Mindoortainment GmbH), AGB der Buchung bleiben bei battlekart.com. -->
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+      <a href="https://www.battlekart.com/de/terms" target="_blank" rel="noopener">AGB</a>
+      <a href="#" data-consent-open>Cookie-Einstellungen</a>
+      <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen auf battlekart.com</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ================= MOBILE BUCHUNGSLEISTE ================= -->
+<div class="bookbar" id="bookbar">
+  <a class="icon-btn js-track" data-cta="bar_phone" href="tel:+492102445500" aria-label="Anrufen"><svg><use href="#i-phone"/></svg></a>
+  <a class="icon-btn js-track" data-cta="bar_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener" aria-label="Route planen"><svg><use href="#i-pin"/></svg></a>
+  <a class="btn btn--book js-book js-track" data-cta="bar_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+</div>
+
+<script>
+/* =========================================================
+   BattleKart Düsseldorf-Ratingen – Unterseiten
+   Wie index.html: Klick-IDs an Buchungslinks, dataLayer, eigener Zähler mit Bereich/Kanal (ohne Google-Ads-Tag),
+   Header + Buchungsleiste, Öffnungszeiten. Bewusst NICHT: Preisrechner, Preis-Tabs,
+   Anlass-Varianten (?anlass=), Hero-Video, Event-Hinweis.
+   Der Inhalt kommt frei von Tamy, deshalb prüft jeder Teil, ob seine Elemente da sind.
+   ========================================================= */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var seite = location.pathname;   // z. B. "/gutschein/"
+
+  /* ---------- Google-Ads-Klick-IDs & UTMs an die Buchungsseite weiterreichen ---------- */
+  var KEEP = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var pass = KEEP.filter(function (k) { return q.get(k); });
+  if (pass.length) {
+    document.querySelectorAll('a.js-book').forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        pass.forEach(function (k) { u.searchParams.set(k, q.get(k)); });
+        a.href = u.toString();
+      } catch (e) {}
+    });
+  }
+
+  /* ---------- Klick-Events in den dataLayer (welcher Knopf, welche Seite) ---------- */
+  window.dataLayer = window.dataLayer || [];
+  document.querySelectorAll('.js-track').forEach(function (a) {
+    a.addEventListener('click', function () {
+      window.dataLayer.push({ event: 'lp_cta_click', lp_cta: a.dataset.cta || '', lp_seite: seite });
+    });
+  });
+
+
+  /* ---------- Eigener Zähler ohne Cookies (Dashboard reports.plaseo.de/battlekart) ----------
+     Wie index.html: speichert nichts im Browser, schickt keine Klick-ID, der Server legt nur Summen je Tag ab.
+     SEITE: Die Annahmestelle (reports.plaseo.de/eingang/klick) hat kein Feld für die Seite. Sie unterscheidet
+     nur über »anlass« (leer = Startseite, sonst die ?anlass=-Variante der Anzeige). Unterseiten schicken deshalb
+     ihren Pfad als anlass, z. B. "/gutschein/", und landen so nicht in den Zahlen der Startseite. */
+  var ZAEHLER = 'https://reports.plaseo.de/eingang/klick';
+  function quelle() {
+    if (q.get('utm_source')) return q.get('utm_source');
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) return 'google';
+    var r = document.referrer;
+    if (!r) return 'direkt';
+    try { r = new URL(r).hostname; } catch (e) { return 'verweis'; }
+    if (/(^|\.)google\./.test(r)) return 'google-suche';
+    if (/instagram|facebook|tiktok/.test(r)) return 'social';
+    if (/battlekart\.com$/.test(r)) return 'battlekart.com';
+    return r === location.hostname ? 'intern' : 'verweis';
+  }
+  var herkunft = quelle();
+  /* Echtheit: automatisierte Browser zählen nicht. Jede Aktion zählt höchstens einmal je Seitenaufruf. */
+  var robot = navigator.webdriver === true, schonGezaehlt = {};
+  var M = window.BK_MESSUNG || {};   /* aus /js/kanal.js */
+  function zaehle(art, cta) {
+    if (robot || schonGezaehlt[art]) return;
+    schonGezaehlt[art] = true;
+    try {
+      var d = JSON.stringify({ art: art, cta: cta || '', quelle: herkunft, kampagne: q.get('utm_campaign') || '',
+        gruppe: q.get('utm_content') || '', keyword: q.get('utm_term') || '', anlass: seite,
+        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0,
+        bereich: M.bereich, seite: M.seite, kanal: M.kanal });
+      if (navigator.sendBeacon) navigator.sendBeacon(ZAEHLER, new Blob([d], { type: 'text/plain' }));
+      else fetch(ZAEHLER, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+    } catch (e) {}
+  }
+  zaehle('besuch');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !e.isTrusted) return;
+    var href = a.getAttribute('href') || '', art = null;
+    if (a.classList.contains('js-book')) art = 'buchen';
+    else if (href.indexOf('tel:') === 0) art = 'anruf';
+    else if (href.indexOf('formulier-b2b') > -1) art = 'anfrage';
+    else if (href.indexOf('google.com/maps') > -1) art = 'route';
+    else if (href.indexOf('giftcards') > -1) art = 'gutschein';
+    else if (href.indexOf('mailto:') === 0) art = 'mail';
+    if (art) zaehle(art, a.dataset.cta);
+  });
+
+  /* ---------- Menü auf schmalen Bildschirmen auf- und zuklappen ---------- */
+  var navToggle = $('nav-toggle'), kopf = $('header');
+  if (navToggle && kopf) navToggle.addEventListener('click', function () {
+    navToggle.setAttribute('aria-expanded', String(kopf.classList.toggle('nav-open')));
+  });
+
+  /* ---------- Header + mobile Buchungsleiste ---------- */
+  /* Ohne Hero erscheint die Leiste nach einer halben Bildschirmhöhe. Hat der Inhalt einen #hero-cta
+     (wie die Startseite), erscheint sie wie dort, sobald diese Buttons aus dem Bild gescrollt sind. */
+  var header = $('header'), bar = $('bookbar'), heroCta = $('hero-cta');
+  function onScroll() {
+    if (header) header.classList.toggle('is-solid', window.scrollY > 24);
+    if (bar) bar.classList.toggle('is-visible', heroCta ? heroCta.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight * 0.5);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ---------- Öffnungszeiten: "Heute geöffnet bis …" (Uhrzeit Europe/Berlin) ----------
+   Füllt im Inhalt <span id="today-open"></span> bzw. <span id="hero-open"></span>, wenn vorhanden (wie index.html). */
+(function () {
+  // 0 = Sonntag … 6 = Samstag: [öffnet, schließt] in Stunden (Google-Profil, Stand 16.10.2026)
+  var OPEN = { 0: [10, 21], 1: [10, 21], 2: [10, 21], 3: [10, 21], 4: [10, 21], 5: [15, 22], 6: [10, 22] };
+  var a = document.getElementById('hero-open'), b = document.getElementById('today-open');
+  if (!a && !b) return;
+  var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+  var o = OPEN[now.getDay()], h = now.getHours() + now.getMinutes() / 60, txt = '';
+  if (o && h >= o[0] && h < o[1]) txt = 'Heute geöffnet bis ' + o[1] + ' Uhr · ';
+  else if (o && h < o[0]) txt = 'Heute ab ' + o[0] + ' Uhr geöffnet · ';
+  if (!txt) return;
+  if (a) a.textContent = txt;
+  if (b) { b.textContent = txt.replace(' · ', '') + ' · '; b.style.fontWeight = '800'; }
+})();
+</script>
+
+<script src="/js/posthog-seo.js"></script>
+<!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
+  <p>Dürfen wir mit PostHog (EU-Server, ohne Cookies) auswerten, wie diese Seite genutzt wird? <a href="/datenschutz/#posthog">Mehr</a></p>
+  <div class="consent__btns">
+    <button type="button" data-consent="denied">Ablehnen</button>
+    <button type="button" data-consent="granted">Akzeptieren</button>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('consent');
+  if (!box) return;
+  var ph = window.bkPostHog;
+  if (ph && ph.needsChoice()) box.hidden = false;
+  box.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-consent');
+      if (ph) ph.choose(v);
+      box.hidden = true;
+    });
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); box.hidden = false; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -126,6 +126,8 @@ const werte = { TITEL: escapeHtml(titel), BESCHREIBUNG: escapeHtml(beschreibung)
 /* Erst die Kopf-Platzhalter, zuletzt der Inhalt: Platzhalter in Tamys Text bleiben stehen und fallen in pruefen.mjs auf */
 let seite = fs.readFileSync(GERUEST, 'utf8').replace(/\{\{(TITEL|BESCHREIBUNG|PFAD)\}\}/g, (_, k) => werte[k]);
 seite = seite.replace('{{INHALT}}', () => mitVertrauen(inhalt));
+/* Menüpunkt der aktuellen Seite markieren (nur im Hauptmenü) */
+seite = seite.replace(/(<nav class="nav"[\s\S]*?<\/nav>)/, (nav) => nav.replace(`<a href="${pfad}">`, `<a href="${pfad}" aria-current="page">`));
 
 /* Bewertungsblock (seit 30.11.2026): <bk-vertrauen [stimmen="team"] [ohne-betreiber] [hell]></bk-vertrauen> im Inhalt
    wird durch _geruest/vertrauen.html ersetzt, Zahlen und Zitate aus _geruest/stimmen.json. */

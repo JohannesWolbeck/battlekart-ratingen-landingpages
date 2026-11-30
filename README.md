@@ -28,7 +28,7 @@ Seiten für Anlässe und Geschenke, jede führt zum Buchen oder Gutscheinkauf au
 »Kartbahn Düsseldorf«, »BattleKart Düsseldorf« oder Kart-Preise. Preise und Öffnungszeiten werden verlinkt, nicht
 abgeschrieben.
 
-**Keine eigene Startseite (Ben, 19.11.2026).** Alles, was eine Startseite wäre, geht zu battlekart.com:
+**Keine eigene Startseite (Ben, 19.11.2026; abgelöst am 30.11.2026, siehe »Startseite und Menü« unten).** Alles, was eine Startseite wäre, geht zu battlekart.com:
 - `/` leitet auf `https://www.battlekart.com/de/duesseldorf-ratingen` um (`vercel.json`, vorläufige Weiterleitung).
   Ausnahme: Kommt der Aufruf mit `anlass`, `gclid`, `gbraid`, `wbraid` oder `utm_source`, wird weiter die Ads-Seite
   `/ga/kart/` ausgeliefert, damit Anzeigen mit der alten Zieladresse `/?anlass=…` weiterlaufen. Sobald alle Anzeigen
@@ -64,5 +64,19 @@ Stand: 19.11.2026
   Neue Zahl: stimmen.json ändern, alle Seiten neu bauen.
 - Impressum, Datenschutz und AGB im Fuß aller Seiten (auch /gutschein/ und /ga/) zeigen auf die eigenen Seiten bzw. die AGB von battlekart.com.
 - `pruefen.mjs` verlangt auf /impressum/ und /datenschutz/ keinen Buchungsknopf.
+
+Stand: 30.11.2026
+
+## Startseite und Menü (seit 30.11.2026 abends, ersetzt »Keine eigene Startseite« vom 19.11.)
+
+Ben, 30.11.2026: Die Domain bekommt eine Startseite für Gruppen und Anlässe, das Menü führt auf die eigenen Seiten.
+
+- `/` zeigt per Rewrite `start/index.html` (Quelle `_inhalt/start.html`, bauen mit `--slug start --pfad /`, prüfen mit
+  `node werkzeuge/pruefen.mjs start/index.html --pfad /`). Thema: Gruppen und Anlässe, keine Begriffe der Sperrliste.
+- Aufrufe von `/` mit `anlass`, `gclid`, `gbraid`, `wbraid` oder `utm_source` bekommen weiter die Ads-Seite `/ga/kart/`
+  (noindex im HTML). Die Weiterleitung von `/` auf battlekart.com gibt es nicht mehr.
+- Kopfzeile: Logo → `/`, Menü JGA, Teamevent, Geburtstag, Gutschein, Über uns, »Preise & Zeiten« (battlekart.com),
+  Telefon, »Jetzt buchen« (battlekart.com). bauen.mjs setzt `aria-current="page"` auf den Menüpunkt der Seite.
+  /gutschein/ hat dieselbe Kopfzeile von Hand.
 
 Stand: 30.11.2026
