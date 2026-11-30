@@ -16,38 +16,10 @@
 <meta property="og:image" content="https://battlekart-ratingen.de/img/battlekart-strecke.webp">
 <meta property="og:locale" content="de_DE">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<!-- ================= EINWILLIGUNG + GOOGLE-ADS-TAG =================
-  Google Consent Mode v2: Standard ist "abgelehnt". Der Google-Tag (gtag.js) wird erst nach Klick auf
-  "Akzeptieren" geladen, vorher geht keine Anfrage an Google.
-  Konto 771-480-0041 "Battlekart Ratingen", Google-Tag AW-18486708769.
-  ANPASSEN: Conversion-Labels aus Google Ads eintragen (Ziele → Conversions → Aktion → Tag einrichten →
-  "send_to: 'AW-18486708769/XXXX'", nur den Teil hinter dem Schrägstrich). Leeres Label = diese Conversion wird nicht gesendet.
-    buchen  = Klick auf einen "Jetzt buchen"-Knopf (alle a.js-book)
-    anruf   = Klick auf eine Telefonnummer (alle tel:-Links)
-    anfrage = Klick auf "Angebot anfragen" (Firmenformular von BattleKart) -->
-<script>
-  window.BK_ADS = { id: 'AW-18486708769', buchen: 'rdIgCPrr-qIdEKGUk-9E', anruf: '-xwJCMr59aIdEKGUk-9E', anfrage: '67EsCKnR-KIdEKGUk-9E',
-    gutschein: 'nGZUCNegzrkdEKGUk-9E' /* wie /ga/gutscheine/: Conversion »LP Klick Gutschein kaufen« */ };
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
-  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
-  window.bkLoadTag = function () {
-    if (window.bkTagLoaded) return;
-    window.bkTagLoaded = true;
-    var s = document.createElement('script'); s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(BK_ADS.id);
-    document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', BK_ADS.id);
-  };
-  (function () {
-    var c = null; try { c = localStorage.getItem('bk_consent'); } catch (e) {}
-    if (c === 'granted') {
-      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-      bkLoadTag();
-    }
-  })();
-</script>
+<!-- ================= MESSUNG (seit 30.11.2026) =================
+  SEO-Seite: kein Google-Ads-Tag. Bereich »seo« steht fest, der Kanal kommt aus /js/kanal.js.
+  Eigener Zähler (ohne Cookies) läuft immer, PostHog erst nach »Akzeptieren«. -->
+<script src="/js/kanal.js" data-bereich="seo"></script>
 <link rel="preload" as="image" href="/img/battlekart-strecke.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
@@ -1143,16 +1115,6 @@ var key = null, v = null; /* SEO-Seite: keine Anzeigen-Varianten */
     });
   });
 
-  /* ---------- Google-Ads-Conversions (nur mit Einwilligung und eingetragenem Label, siehe BK_ADS oben) ---------- */
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !window.bkTagLoaded) return;
-    var href = a.getAttribute('href'), art = null;
-    if (a.classList.contains('js-gift')) art = 'gutschein';
-    else if (href.indexOf('tel:') === 0) art = 'anruf';
-    if (!art || !BK_ADS[art]) return;
-    gtag('event', 'conversion', { send_to: BK_ADS.id + '/' + BK_ADS[art], transport_type: 'beacon' });
-  });
 
   /* ---------- Eigener Zähler ohne Cookies (Dashboard reports.plaseo.de/battlekart), wie Hauptseite ----------
      anlass = 'seo-gutschein', damit die Seite im Dashboard getrennt auftaucht. */
@@ -1170,13 +1132,15 @@ var key = null, v = null; /* SEO-Seite: keine Anzeigen-Varianten */
   }
   var herkunft = quelle(), seite = 'seo-gutschein';
   var robot = navigator.webdriver === true, schonGezaehlt = {};
+  var M = window.BK_MESSUNG || {};   /* aus /js/kanal.js */
   function zaehle(art, cta) {
     if (robot || schonGezaehlt[art]) return;
     schonGezaehlt[art] = true;
     try {
       var d = JSON.stringify({ art: art, cta: cta || '', quelle: herkunft, kampagne: q.get('utm_campaign') || '',
         gruppe: q.get('utm_content') || '', keyword: q.get('utm_term') || '', anlass: seite,
-        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0 });
+        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0,
+        bereich: M.bereich, seite: M.seite, kanal: M.kanal });
       if (navigator.sendBeacon) navigator.sendBeacon(ZAEHLER, new Blob([d], { type: 'text/plain' }));
       else fetch(ZAEHLER, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
     } catch (e) {}
@@ -1219,9 +1183,10 @@ var key = null, v = null; /* SEO-Seite: keine Anzeigen-Varianten */
 })();
 </script>
 
+<script src="/js/posthog-seo.js"></script>
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
-  <p>Dürfen wir mit Cookies von Google messen, ob unsere Anzeigen zu Buchungen führen? <a href="https://www.battlekart.com/de/privacy-policy" target="_blank" rel="noopener">Mehr</a></p>
+  <p>Dürfen wir mit PostHog (EU-Server, ohne Cookies) auswerten, wie diese Seite genutzt wird? <a href="https://www.battlekart.com/de/privacy-policy" target="_blank" rel="noopener">Mehr</a></p>
   <div class="consent__btns">
     <button type="button" data-consent="denied">Ablehnen</button>
     <button type="button" data-consent="granted">Akzeptieren</button>
@@ -1230,14 +1195,12 @@ var key = null, v = null; /* SEO-Seite: keine Anzeigen-Varianten */
 <script>
 (function () {
   var box = document.getElementById('consent');
-  var saved = null; try { saved = localStorage.getItem('bk_consent'); } catch (e) {}
-  if (!saved) box.hidden = false;
+  var ph = window.bkPostHog;
+  if (ph && ph.needsChoice()) box.hidden = false;
   box.querySelectorAll('[data-consent]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-consent');
-      try { localStorage.setItem('bk_consent', v); } catch (e) {}
-      gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
-      if (v === 'granted') bkLoadTag();
+      if (ph) ph.choose(v);
       box.hidden = true;
     });
   });
