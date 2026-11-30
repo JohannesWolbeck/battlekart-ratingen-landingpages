@@ -460,8 +460,6 @@ h1, h2 { text-wrap: balance; }
    Startseite ausgebaut (30.11.2026): Video im Kopf, mitlaufende Anlass-Leiste, Gruppenplaner, Spielmodi-Wähler,
    »Zwischen den Rennen«. Bewegung nur, wo sie etwas zeigt oder bedient wird; bei reduzierter Bewegung aus.
    ========================================================= */
-.kopf--start .wrap { grid-template-columns: 1fr 1.05fr; }
-.kopf--start .kopf__video { aspect-ratio: 16 / 9; }
 .anlass__zitat { margin: 20px 0 0; padding: 0 0 0 16px; border-left: 3px solid var(--orange); color: var(--text); font-style: normal; }
 .anlass__zitat span { display: block; margin-top: 4px; color: var(--muted); font-size: .9rem; }
 
@@ -473,7 +471,6 @@ h1, h2 { text-wrap: balance; }
 .anlass-leiste a[aria-current="true"] { color: #fff; background: var(--orange); }
 .anlass-leiste__planer { margin-left: auto; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text) !important; }
 .anlaesse .anlass { scroll-margin-top: calc(var(--header-h) + 64px); }
-.kopf--start .sprung { display: none; }
 
 /* Gruppenplaner */
 .planer { scroll-margin-top: calc(var(--header-h) + 64px); }
@@ -535,9 +532,6 @@ h1, h2 { text-wrap: balance; }
 
 @media (max-width: 1100px) { .zwischen { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 900px) {
-  .kopf--start .wrap { grid-template-columns: minmax(0, 1fr); }
-  .kopf--start .sprung { display: flex; order: 1; }
-  .kopf--start .kopf__video { order: 2; }
   .anlass-leiste { display: none; }
   .planer__box, .modus { grid-template-columns: minmax(0, 1fr); }
   .planer__ergebnis { grid-template-columns: 1fr 1fr; }
@@ -547,4 +541,52 @@ h1, h2 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   .modi--js .modus { animation: none; }
   .planer__balken span, .anlass-leiste a, .modi__auswahl button, .planer__spiele span { transition: none; }
+}
+
+/* =========================================================
+   Hero der Startseite: 1:1 von /ga/kart/ übernommen (Ben, 30.11.2026: »Hero bitte wie bei den Kart Ads bauen«).
+   Werte unverändert aus ga/kart/index.html, nur auf die Startseite beschränkt. Skript »Hero-Video« im Gerüst.
+   ========================================================= */
+/* Video läuft wie auf /ga/kart/ bis an die Oberkante hinter die Kopfzeile: Abstand der Unterseiten hier aufheben */
+main:has(> .hero:first-child) { padding-top: 0; }
+.hero { position: relative; isolation: isolate; min-height: min(88svh, 780px); display: flex; align-items: center; padding: calc(var(--header-h) + 40px) 0 56px; overflow: hidden; }
+.hero__media { position: absolute; inset: 0; z-index: -2; }
+.hero__media img, .hero__media video { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(13,10,24,.92) 0%, rgba(13,10,24,.7) 38%, rgba(13,10,24,.15) 70%, rgba(13,10,24,.25) 100%),
+    linear-gradient(180deg, rgba(13,10,24,.55) 0%, rgba(13,10,24,0) 22%, rgba(13,10,24,0) 60%, var(--bg) 100%);
+}
+.hero__content { max-width: 620px; }
+.hero h1 { margin-top: 18px; font-size: clamp(2.6rem, 6vw, 4.6rem); text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+.hero h1 .hl { display: block; text-shadow: none; }
+.hero__sub { margin-top: 18px; font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: #E4E1EF; max-width: 590px; }
+.hero__cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.hero__meta { margin-top: 18px; font-size: 1.05rem; color: #E4E1EF; }
+.hero__meta span { white-space: nowrap; }
+.hero__meta b { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: #fff; margin-right: 4px; }
+.hero__link { color: #fff; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.4); }
+.hero__link:hover { text-decoration-color: #fff; }
+.hero__hint { margin-top: 12px; font-size: .85rem; color: var(--muted); }
+.factbar { position: relative; z-index: 1; margin-top: -8px; padding: 0 0 8px; }
+.factbar .facts { margin: 0; justify-content: center; }
+.factbar .sprung { display: none; }
+.hero-clip { display: none; }
+.hero-clip.is-playing .clip-play { opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.8); }
+@media (max-width: 720px) {
+  .hero { min-height: auto; padding-top: calc(var(--header-h) + 26px); padding-bottom: 40px; }
+  .hero::before { background: linear-gradient(180deg, rgba(13,10,24,.3) 0%, rgba(13,10,24,.5) 30%, rgba(13,10,24,.88) 62%, var(--bg) 100%); }
+  .eyebrow { font-size: .72rem; letter-spacing: .04em; padding: 6px 12px 6px 9px; }
+  .hero h1 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+  .hero__cta .btn { width: 100%; }
+  .hero__cta { gap: 12px; }
+  .hero__link { margin: 0 auto; }
+  .hero__hint { text-align: center; }
+  .factbar .facts li { padding: 10px 12px; }
+  .factbar { margin-top: 0; }
+  .factbar .sprung { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .hero-clip { display: block; padding: 0 0 14px; }
+  .hero-clip__frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line-strong), 0 12px 30px rgba(0,0,0,.45); }
+  .hero-clip__frame img, .hero-clip__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
 }

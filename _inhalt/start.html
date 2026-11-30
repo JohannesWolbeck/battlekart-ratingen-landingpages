@@ -6,26 +6,54 @@
      Startseite für Gruppen und Anlässe (Ben, 30.11.2026). Suchbegriffe: gruppenaktivitäten / indoor aktivitäten düsseldorf,
      geburtstag feiern düsseldorf, aktivitäten mit freunden. Keine Begriffe der Sperrliste (Kartbahn + Ort, Preise, in der Nähe).
      Aufbau nach den Fragen der Suchenden: Passt das zu uns? → ein Abschnitt je Anlass mit Link zur Detailseite → allgemeine Gruppenfragen. -->
-<section class="kopf kopf--start" aria-labelledby="kopf-title">
+<!-- ================= HERO wie /ga/kart/ (Ben, 30.11.2026: »Hero bitte wie bei den Kart Ads bauen«) =================
+     1:1 übernommen: Video vollflächig hinter dem Text (Desktop), Handy: Bild als Hintergrund und Video als eigener Block
+     darunter, Faktenleiste. Nur der Text ist angepasst: keine Preise und kein »Kartbahn« (Sperrliste der Startseite).
+     Skript »Hero-Video« im Gerüst. -->
+<section class="hero" aria-labelledby="kopf-title">
+  <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
+    <img src="/img/battlekart-strecke.webp" alt="Spieler in E-Karts fahren über die projizierte, neonfarbene Spielstrecke bei BattleKart" width="1200" height="800" fetchpriority="high">
+  </div>
   <div class="wrap">
-    <div>
-      <h1 id="kopf-title">Gruppen-Events bei Düsseldorf: <span class="hl">das Videospiel, in dem ihr selbst fahrt.</span></h1>
-      <p class="lead">Ob JGA, Teamevent, Weihnachtsfeier, Geburtstag oder einfach mit Freunden: Bei BattleKart Düsseldorf-Ratingen fahrt ihr indoor mit echten Elektro-Karts durch eine Spielwelt, die auf den Hallenboden projiziert wird. Ohne Führerschein und ohne Vorkenntnisse.</p>
-      <div class="kopf__cta" id="hero-cta">
-        <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
-        <a class="js-track" data-cta="kopf_planer" href="#planer">Gruppe planen</a>
+    <div class="hero__content">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span>Gruppen-Events · Ratingen bei Düsseldorf</span></p>
+      <h1 id="kopf-title"><span>Das Videospiel für Gruppen,</span> <span class="hl">in dem ihr selbst fahrt!</span></h1>
+      <p class="hero__sub">JGA, Teamevent, Weihnachtsfeier oder Geburtstag bei Düsseldorf: echte Elektro-Karts in einer virtuellen Spielwelt. Kein Bildschirm, ihr fahrt mittendrin.</p>
+
+      <p class="hero__meta"><b>Bis 12</b> <span>Fahrer pro Rennen</span> · <span>15 Min.</span> · <span>100+ auf Anfrage</span></p>
+
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">
+          <svg><use href="#i-cal"/></svg>Jetzt buchen
+        </a>
+        <a class="hero__link js-track" data-cta="hero_planer" href="#planer">Gruppe planen</a>
       </div>
-      <a class="rating js-track" data-cta="kopf_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><b><bk-sterne></bk-sterne></b> bei Google, <bk-anzahl></bk-anzahl> Bewertungen</span></a>
+      <p class="hero__hint"><span id="hero-open"></span>Düsseldorf-Ratingen ist in der Buchung vorausgewählt.</p>
     </div>
-    <!-- Video wie auf den Ads-Seiten und Über uns (Skript im Gerüst), neben dem Text statt dahinter -->
-    <div class="kopf__video" data-video="/img/hero-ratingen-mobil.mp4" data-video-breit="/img/hero-ratingen.mp4">
-      <picture>
-        <source media="(max-width: 720px)" srcset="/img/hero-ratingen-mobil.webp" width="640" height="360">
-        <img src="/img/hero-ratingen-breit.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="1280" height="468">
-      </picture>
-      <button type="button" class="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+  </div>
+</section>
+
+<!-- ================= HERO-VIDEO HANDY (nur bis 720 px Breite), wie /ga/kart/ ================= -->
+<div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
+  <div class="wrap">
+    <div class="hero-clip__frame">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="640" height="360" loading="lazy" decoding="async">
+      <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
     </div>
-    <!-- Handy: Anlässe direkt im ersten Bildschirm (die mitlaufende Leiste gibt es nur auf breiten Bildschirmen) -->
+  </div>
+</div>
+
+<!-- ================= FAKTEN-LEISTE ================= -->
+<div class="factbar">
+  <div class="wrap">
+    <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
+      <li><b><bk-sterne></bk-sterne> ★</b><span>bei Google, <bk-anzahl></bk-anzahl> Bewertungen</span></li>
+      <li><b>15 Min.</b><span>pro Spiel inkl. Ein- und Ausstieg</span></li>
+      <li><b>ab 1,45 m</b><span>Körpergröße, kein Mindestalter</span></li>
+      <li><b>0</b><span>Führerschein oder Erfahrung nötig</span></li>
+      <li><b>E-Karts</b><span>kein Helm, sicheres Fahren</span></li>
+    </ul>
+    <!-- Handy: Anlässe direkt unter den Fakten (die mitlaufende Leiste gibt es nur auf breiten Bildschirmen) -->
     <nav class="sprung" aria-label="Anlass wählen">
       <a href="#jga">JGA</a>
       <a href="#teamevent">Teamevent</a>
@@ -34,7 +62,7 @@
       <a href="#freunde">Freunde und Vereine</a>
     </nav>
   </div>
-</section>
+</div>
 
 <!-- ================= ANLÄSSE mit mitlaufender Leiste (Desktop), aktiver Abschnitt markiert (Skript im Gerüst) ================= -->
 <div class="anlaesse">

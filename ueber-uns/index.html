@@ -494,8 +494,9 @@
         ? 'Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.'
         : (gruppen > 1 ? 'Wer gerade nicht fährt, schaut hinter der Glasfront zu oder spielt Airhockey und Kicker.' : 'Mit zwei oder drei Spielen kommt jeder Modus einmal dran.');
       var gross = p > 36;
-      $('planer-book').classList.toggle('btn--book', !gross); $('planer-book').classList.toggle('btn--ghost', gross); $('planer-book').classList.toggle('ist-haupt', !gross);
-      $('planer-anfrage').classList.toggle('btn--book', gross); $('planer-anfrage').classList.toggle('btn--ghost', !gross); $('planer-anfrage').classList.toggle('ist-haupt', gross);
+      /* Ein Hauptknopf, daneben ein schlichter Link (wie im Seitenkopf): bis 36 Personen Buchen, darüber Anfrage */
+      $('planer-book').className = 'js-book js-track ' + (gross ? 'planer__link' : 'btn btn--book ist-haupt');
+      $('planer-anfrage').className = 'js-track ' + (gross ? 'btn btn--book ist-haupt' : 'planer__link');
     }
     personen.addEventListener('input', rechnen);
     document.querySelectorAll('input[name="planer-spiele"]').forEach(function (r) { r.addEventListener('change', rechnen); });
@@ -525,6 +526,54 @@
     modi.classList.add('modi--js');
     zeige(tabs[0]);
   }
+})();
+</script>
+
+<script>
+/* ---------- Hero-Video der Startseite, 1:1 wie /ga/kart/: lädt nur, wenn das Gerät es verträgt.
+   Desktop: Hintergrund im Hero, startet sofort. Handy: eigener Block unter dem Hero mit Play-Knopf;
+   startet nach einem kleinen Scroll von selbst oder sofort per Knopf, Tippen aufs laufende Video pausiert. ---------- */
+(function () {
+  var hero = document.getElementById('hero-media'), clip = document.getElementById('hero-clip');
+  if (!hero && !clip) return;
+  var c = navigator.connection || {};
+  var sparen = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start(box, src) {
+    var img = box.querySelector('img'), v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; if (img) v.poster = img.currentSrc || img.src;
+    v.src = src;
+    v.addEventListener('canplay', function () { if (img) img.replaceWith(v); else box.insertBefore(v, box.firstChild); v.play().catch(function () {}); }, { once: true });
+    v.load();
+    return v;
+  }
+  if (!matchMedia('(max-width: 720px)').matches) {
+    var hsrc = hero && hero.getAttribute('data-video');
+    if (hero && hsrc && !sparen) start(hero, hsrc);
+    return;
+  }
+  if (!clip) return;
+  var frame = clip.querySelector('.hero-clip__frame'), btn = document.getElementById('clip-play');
+  var src = clip.getAttribute('data-video'), v = null;
+  function abspielen() {
+    if (!v) {
+      v = start(frame, src);
+      v.addEventListener('playing', function () { clip.classList.add('is-playing'); btn.setAttribute('aria-label', 'Video pausieren'); });
+      v.addEventListener('pause', function () { clip.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Video abspielen'); });
+    } else if (v.paused) {
+      v.play().catch(function () {});
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); if (v && !v.paused) v.pause(); else abspielen(); });
+  frame.addEventListener('click', function () { if (v && !v.paused) v.pause(); });
+  if (sparen) return;
+  function onScroll() {
+    if (window.scrollY < 40) return;
+    window.removeEventListener('scroll', onScroll);
+    abspielen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
 </script>
 

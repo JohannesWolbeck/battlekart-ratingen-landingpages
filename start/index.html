@@ -110,25 +110,49 @@
 
 <!-- ================= INHALT (aus Tamys Datei, ohne Skripte, Header und Footer) ================= -->
 <main id="top">
-<section class="kopf kopf--start" aria-labelledby="kopf-title">
+<section class="hero" aria-labelledby="kopf-title">
+  <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
+    <img src="/img/battlekart-strecke.webp" alt="Spieler in E-Karts fahren über die projizierte, neonfarbene Spielstrecke bei BattleKart" width="1200" height="800" fetchpriority="high">
+  </div>
   <div class="wrap">
-    <div>
-      <h1 id="kopf-title">Gruppen-Events bei Düsseldorf: <span class="hl">das Videospiel, in dem ihr selbst fahrt.</span></h1>
-      <p class="lead">Ob JGA, Teamevent, Weihnachtsfeier, Geburtstag oder einfach mit Freunden: Bei BattleKart Düsseldorf-Ratingen fahrt ihr indoor mit echten Elektro-Karts durch eine Spielwelt, die auf den Hallenboden projiziert wird. Ohne Führerschein und ohne Vorkenntnisse.</p>
-      <div class="kopf__cta" id="hero-cta">
-        <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
-        <a class="js-track" data-cta="kopf_planer" href="#planer">Gruppe planen</a>
+    <div class="hero__content">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span>Gruppen-Events · Ratingen bei Düsseldorf</span></p>
+      <h1 id="kopf-title"><span>Das Videospiel für Gruppen,</span> <span class="hl">in dem ihr selbst fahrt!</span></h1>
+      <p class="hero__sub">JGA, Teamevent, Weihnachtsfeier oder Geburtstag bei Düsseldorf: echte Elektro-Karts in einer virtuellen Spielwelt. Kein Bildschirm, ihr fahrt mittendrin.</p>
+
+      <p class="hero__meta"><b>Bis 12</b> <span>Fahrer pro Rennen</span> · <span>15 Min.</span> · <span>100+ auf Anfrage</span></p>
+
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">
+          <svg><use href="#i-cal"/></svg>Jetzt buchen
+        </a>
+        <a class="hero__link js-track" data-cta="hero_planer" href="#planer">Gruppe planen</a>
       </div>
-      <a class="rating js-track" data-cta="kopf_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><b>5,0</b> bei Google, 77 Bewertungen</span></a>
+      <p class="hero__hint"><span id="hero-open"></span>Düsseldorf-Ratingen ist in der Buchung vorausgewählt.</p>
     </div>
-    
-    <div class="kopf__video" data-video="/img/hero-ratingen-mobil.mp4" data-video-breit="/img/hero-ratingen.mp4">
-      <picture>
-        <source media="(max-width: 720px)" srcset="/img/hero-ratingen-mobil.webp" width="640" height="360">
-        <img src="/img/hero-ratingen-breit.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="1280" height="468">
-      </picture>
-      <button type="button" class="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+  </div>
+</section>
+
+
+<div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
+  <div class="wrap">
+    <div class="hero-clip__frame">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="640" height="360" loading="lazy" decoding="async">
+      <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
     </div>
+  </div>
+</div>
+
+
+<div class="factbar">
+  <div class="wrap">
+    <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
+      <li><b>5,0 ★</b><span>bei Google, 77 Bewertungen</span></li>
+      <li><b>15 Min.</b><span>pro Spiel inkl. Ein- und Ausstieg</span></li>
+      <li><b>ab 1,45 m</b><span>Körpergröße, kein Mindestalter</span></li>
+      <li><b>0</b><span>Führerschein oder Erfahrung nötig</span></li>
+      <li><b>E-Karts</b><span>kein Helm, sicheres Fahren</span></li>
+    </ul>
     
     <nav class="sprung" aria-label="Anlass wählen">
       <a href="#jga">JGA</a>
@@ -138,7 +162,7 @@
       <a href="#freunde">Freunde und Vereine</a>
     </nav>
   </div>
-</section>
+</div>
 
 
 <div class="anlaesse">
@@ -715,6 +739,54 @@
     modi.classList.add('modi--js');
     zeige(tabs[0]);
   }
+})();
+</script>
+
+<script>
+/* ---------- Hero-Video der Startseite, 1:1 wie /ga/kart/: lädt nur, wenn das Gerät es verträgt.
+   Desktop: Hintergrund im Hero, startet sofort. Handy: eigener Block unter dem Hero mit Play-Knopf;
+   startet nach einem kleinen Scroll von selbst oder sofort per Knopf, Tippen aufs laufende Video pausiert. ---------- */
+(function () {
+  var hero = document.getElementById('hero-media'), clip = document.getElementById('hero-clip');
+  if (!hero && !clip) return;
+  var c = navigator.connection || {};
+  var sparen = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start(box, src) {
+    var img = box.querySelector('img'), v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; if (img) v.poster = img.currentSrc || img.src;
+    v.src = src;
+    v.addEventListener('canplay', function () { if (img) img.replaceWith(v); else box.insertBefore(v, box.firstChild); v.play().catch(function () {}); }, { once: true });
+    v.load();
+    return v;
+  }
+  if (!matchMedia('(max-width: 720px)').matches) {
+    var hsrc = hero && hero.getAttribute('data-video');
+    if (hero && hsrc && !sparen) start(hero, hsrc);
+    return;
+  }
+  if (!clip) return;
+  var frame = clip.querySelector('.hero-clip__frame'), btn = document.getElementById('clip-play');
+  var src = clip.getAttribute('data-video'), v = null;
+  function abspielen() {
+    if (!v) {
+      v = start(frame, src);
+      v.addEventListener('playing', function () { clip.classList.add('is-playing'); btn.setAttribute('aria-label', 'Video pausieren'); });
+      v.addEventListener('pause', function () { clip.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Video abspielen'); });
+    } else if (v.paused) {
+      v.play().catch(function () {});
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); if (v && !v.paused) v.pause(); else abspielen(); });
+  frame.addEventListener('click', function () { if (v && !v.paused) v.pause(); });
+  if (sparen) return;
+  function onScroll() {
+    if (window.scrollY < 40) return;
+    window.removeEventListener('scroll', onScroll);
+    abspielen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
 </script>
 
