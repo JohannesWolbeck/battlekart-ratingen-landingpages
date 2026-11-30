@@ -80,3 +80,12 @@ Ben, 30.11.2026: Die Domain bekommt eine Startseite für Gruppen und Anlässe, d
   /gutschein/ hat dieselbe Kopfzeile von Hand.
 
 Stand: 30.11.2026
+
+## Startseite ausgebaut (30.11.2026)
+
+Bausteine (Skripte im Gerüst, jedes prüft, ob seine Elemente da sind; ohne JavaScript bleibt alles lesbar):
+- `.kopf__video[data-video][data-video-breit]`: Video im Seitenkopf (Start, Über uns), lädt nur bei passender Verbindung.
+- `.anlass-leiste`: mitlaufende Leiste der Anlässe (nur Desktop), markiert den Abschnitt im Bild (`aria-current`).
+- `#planer`: Gruppenplaner, rechnet nur mit festen Angaben (bis 12 pro Rennen, 15 Min. pro Spiel), keine Preise.
+- `#modi`: Spielmodi-Wähler (Tabs), die sechs Spiele in Ratingen laut battlekart.com.
+Bewegung nur, wo sie etwas zeigt oder bedient wird; keine Einblend-Effekte (Bens Gestaltungsregeln); bei reduzierter Bewegung aus.

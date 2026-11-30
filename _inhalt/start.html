@@ -13,28 +13,41 @@
       <p class="lead">Ob JGA, Teamevent, Weihnachtsfeier, Geburtstag oder einfach mit Freunden: Bei BattleKart Düsseldorf-Ratingen fahrt ihr indoor mit echten Elektro-Karts durch eine Spielwelt, die auf den Hallenboden projiziert wird. Ohne Führerschein und ohne Vorkenntnisse.</p>
       <div class="kopf__cta" id="hero-cta">
         <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
-        <a class="js-track" data-cta="kopf_anfrage" href="https://survey.battlekart.com/de/formulier-b2b/?center=duesseldorf-ratingen&amp;countrycode=DEU" target="_blank" rel="noopener">Angebot für große Gruppen</a>
+        <a class="js-track" data-cta="kopf_planer" href="#planer">Gruppe planen</a>
       </div>
       <a class="rating js-track" data-cta="kopf_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><b><bk-sterne></bk-sterne></b> bei Google, <bk-anzahl></bk-anzahl> Bewertungen</span></a>
     </div>
-    <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts fahren über die projizierte Strecke" width="1200" height="800" fetchpriority="high">
+    <!-- Video wie auf den Ads-Seiten und Über uns (Skript im Gerüst), neben dem Text statt dahinter -->
+    <div class="kopf__video" data-video="/img/hero-ratingen-mobil.mp4" data-video-breit="/img/hero-ratingen.mp4">
+      <picture>
+        <source media="(max-width: 720px)" srcset="/img/hero-ratingen-mobil.webp" width="640" height="360">
+        <img src="/img/hero-ratingen-breit.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="1280" height="468">
+      </picture>
+      <button type="button" class="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+    <!-- Handy: Anlässe direkt im ersten Bildschirm (die mitlaufende Leiste gibt es nur auf breiten Bildschirmen) -->
     <nav class="sprung" aria-label="Anlass wählen">
       <a href="#jga">JGA</a>
       <a href="#teamevent">Teamevent</a>
       <a href="#weihnachtsfeier">Weihnachtsfeier</a>
       <a href="#geburtstag">Geburtstag</a>
       <a href="#freunde">Freunde und Vereine</a>
-      <a href="#gutschein">Gutschein</a>
     </nav>
-    <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
-      <li><b>Bis 12</b><span>Fahrer pro Rennen</span></li>
-      <li><b>100+</b><span>Teilnehmer auf Anfrage</span></li>
-      <li><b>15 Min.</b><span>pro Spiel inkl. Ein- und Ausstieg</span></li>
-      <li><b>ab 1,45 m</b><span>Körpergröße, kein Mindestalter</span></li>
-      <li><b>0</b><span>Führerschein oder Erfahrung nötig</span></li>
-    </ul>
   </div>
 </section>
+
+<!-- ================= ANLÄSSE mit mitlaufender Leiste (Desktop), aktiver Abschnitt markiert (Skript im Gerüst) ================= -->
+<div class="anlaesse">
+<nav class="anlass-leiste" aria-label="Anlässe">
+  <div class="wrap">
+    <a href="#jga">JGA</a>
+    <a href="#teamevent">Teamevent</a>
+    <a href="#weihnachtsfeier">Weihnachtsfeier</a>
+    <a href="#geburtstag">Geburtstag</a>
+    <a href="#freunde">Freunde und Vereine</a>
+    <a class="anlass-leiste__planer" href="#planer">Gruppe planen</a>
+  </div>
+</nav>
 
 <!-- ================= JGA ================= -->
 <section class="section section--alt anlass" id="jga" aria-labelledby="jga-title">
@@ -62,6 +75,7 @@
         <li><svg><use href="#i-check"/></svg><span><strong>Können alle mitmachen?</strong> Kein Führerschein, keine Vorkenntnisse, körperlich nicht anstrengend. Wer nicht fahren möchte, schaut hinter der Glasfront zu.</span></li>
         <li><svg><use href="#i-check"/></svg><span><strong>Teambuilding statt Rennen?</strong> In BattleFoot und BattleVirus gewinnt nur, wer sich abspricht.</span></li>
       </ul>
+      <blockquote class="anlass__zitat">»Sehr zu empfehlen als Team-, Mannschafts- oder Firmenevent.« <span>Steffen F., Google-Bewertung</span></blockquote>
       <a class="link anlass__link" href="/teamevent/">Alles zum Teamevent <svg><use href="#i-arrow"/></svg></a>
     </div>
     <img class="anlass__bild" src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
@@ -111,14 +125,143 @@
         <li><svg><use href="#i-check"/></svg><span><strong>Team gegen Team?</strong> In BattleFoot spielt ihr Fußball mit Karts, in BattleRace fährt jeder für sich.</span></li>
         <li><svg><use href="#i-check"/></svg><span><strong>Lohnt sich eine Revanche?</strong> Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.</span></li>
       </ul>
+      <blockquote class="anlass__zitat">»Kart fahren aber next Level! […] auch für Anfänger geeignet!« <span>Olivia K., Google-Bewertung</span></blockquote>
       <a class="btn btn--book js-book js-track anlass__link" data-cta="freunde_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
     </div>
     <img class="anlass__bild" src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
   </div>
 </section>
 
+</div>
+
+<!-- ================= GRUPPENPLANER =================
+     Rechnet nur mit festen Angaben: bis 12 Fahrer pro Rennen, 15 Minuten pro Spiel inkl. Ein- und Ausstieg.
+     Keine Preise. Ohne JavaScript steht die Faustregel als Text da. Skript im Gerüst (#planer). -->
+<section class="section planer" id="planer" aria-labelledby="planer-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="planer-title">Wie viel Zeit braucht eure Gruppe?</h2>
+      <p class="lead">Stellt ein, wie viele ihr seid und wie viele Spiele jeder fahren soll. Faustregel: bis 12 fahren in einem Rennen, ein Spiel dauert 15 Minuten.</p>
+    </div>
+    <div class="planer__box card">
+      <div class="planer__eingabe">
+        <label class="planer__feld" for="planer-personen">
+          <span>Personen</span>
+          <output id="planer-personen-wert" for="planer-personen">12</output>
+        </label>
+        <input type="range" id="planer-personen" min="2" max="120" value="12" step="1">
+        <fieldset class="planer__spiele">
+          <legend>Spiele pro Person</legend>
+          <label><input type="radio" name="planer-spiele" value="1"><span>1</span></label>
+          <label><input type="radio" name="planer-spiele" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="planer-spiele" value="3"><span>3</span></label>
+        </fieldset>
+      </div>
+      <div class="planer__ergebnis" aria-live="polite">
+        <div class="planer__wert"><b id="planer-gruppen">1</b><span id="planer-gruppen-text">Gruppe à bis zu 12 Fahrer</span></div>
+        <div class="planer__wert"><b id="planer-fahrzeit">30 Min.</b><span>Spielzeit für jeden</span></div>
+        <div class="planer__wert"><b id="planer-gesamt">30 Min.</b><span>Rennen insgesamt, plus Ankommen und Einweisung</span></div>
+        <div class="planer__balken" aria-hidden="true"><span id="planer-balken"></span></div>
+        <p class="planer__hinweis" id="planer-hinweis">Fahrt ihr zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.</p>
+        <div class="planer__cta">
+          <a class="btn btn--book js-book js-track" data-cta="planer_book" id="planer-book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+          <a class="btn btn--ghost js-track" data-cta="planer_anfrage" id="planer-anfrage" href="https://survey.battlekart.com/de/formulier-b2b/?center=duesseldorf-ratingen&amp;countrycode=DEU" target="_blank" rel="noopener">Angebot anfragen</a>
+        </div>
+      </div>
+    </div>
+    <p class="planer__fuss">Richtwert. Die genaue Aufteilung legt ihr in der Buchung oder im Angebot fest. Ab 10 Personen gilt der Gruppenpreis.</p>
+  </div>
+</section>
+
+<!-- ================= SPIELMODI =================
+     Die sechs Spiele in Ratingen laut battlekart.com/de/duesseldorf-ratingen. Beschreibungen nach den Spielseiten von battlekart.com.
+     Ohne JavaScript stehen alle sechs untereinander, mit JavaScript als Auswahl (Skript im Gerüst, #modi). -->
+<section class="section section--alt modi" id="modi" aria-labelledby="modi-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="modi-title">Sechs Spiele, drei pro Buchung.</h2>
+      <p class="lead">Manche fahrt ihr jeder gegen jeden, andere nur als Team.</p>
+    </div>
+    <div class="modi__auswahl" role="tablist" aria-label="Spielmodi">
+      <button type="button" role="tab" id="tab-race" aria-controls="modus-race" aria-selected="true">BattleRace</button>
+      <button type="button" role="tab" id="tab-color" aria-controls="modus-color" aria-selected="false">BattleColor</button>
+      <button type="button" role="tab" id="tab-foot" aria-controls="modus-foot" aria-selected="false">BattleFoot</button>
+      <button type="button" role="tab" id="tab-virus" aria-controls="modus-virus" aria-selected="false">BattleVirus</button>
+      <button type="button" role="tab" id="tab-pool" aria-controls="modus-pool" aria-selected="false">BattlePool</button>
+      <button type="button" role="tab" id="tab-snake" aria-controls="modus-snake" aria-selected="false">BattleSnake</button>
+    </div>
+    <div class="modi__buehne">
+      <article class="modus" id="modus-race" role="tabpanel" aria-labelledby="tab-race">
+        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="modus__text">
+          <h3>BattleRace</h3>
+          <p class="modus__art">Jeder gegen jeden</p>
+          <p>Das Rennen mit Items: Raketen, Nitro und Ölflecken entscheiden mit, wer vorn liegt. Der Klassiker für JGA und Geburtstag.</p>
+        </div>
+      </article>
+      <article class="modus" id="modus-color" role="tabpanel" aria-labelledby="tab-color">
+        <img src="/img/battlecolor.webp" alt="BattleColor: Spieler färbt mit dem Kart Felder auf dem Boden ein" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="modus__text">
+          <h3>BattleColor</h3>
+          <p class="modus__art">Team gegen Team</p>
+          <p>Die Strecke wird zur Tanzfläche. Jedes Feld nimmt die Farbe des Karts an, das darüber fährt. Wenn die Musik endet, gewinnt das Team mit den meisten Feldern.</p>
+        </div>
+      </article>
+      <article class="modus" id="modus-foot" role="tabpanel" aria-labelledby="tab-foot">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="modus__text">
+          <h3>BattleFoot</h3>
+          <p class="modus__art">Team gegen Team</p>
+          <p>Fußball mit Karts. Der Ball prallt von allen Seiten des Karts ab, mit Nitro wird der Schuss richtig schnell. Wer mehr Tore schießt, gewinnt.</p>
+        </div>
+      </article>
+      <article class="modus" id="modus-virus" role="tabpanel" aria-labelledby="tab-virus">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <div class="modus__text">
+          <h3>BattleVirus</h3>
+          <p class="modus__art">Alle zusammen</p>
+          <p>Alle gegen das Virus. Die einen greifen mit Raketen an, die anderen heilen infizierte Mitspieler. Nur wer sich abspricht, gewinnt. Ideal fürs Teamevent.</p>
+        </div>
+      </article>
+      <article class="modus" id="modus-pool" role="tabpanel" aria-labelledby="tab-pool">
+        <img src="/img/battlepool.webp" alt="Fahrer im E-Kart auf der projizierten Spielfläche von BattlePool" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="modus__text">
+          <h3>BattlePool</h3>
+          <p class="modus__art">Team gegen Team</p>
+          <p>Billard auf dem größten Tisch, den ihr je gesehen habt: Team Blau gegen Team Pink, 14 Kugeln, 6 Taschen, und ihr seid der Queue.</p>
+        </div>
+      </article>
+      <article class="modus" id="modus-snake" role="tabpanel" aria-labelledby="tab-snake">
+        <img src="/img/battlesnake.webp" alt="Fahrer im gelben Shirt im E-Kart, im Hintergrund die projizierte Spielwelt" width="768" height="384" loading="lazy" decoding="async">
+        <div class="modus__text">
+          <h3>BattleSnake</h3>
+          <p class="modus__art">Jeder gegen jeden</p>
+          <p>Sammelt Früchte, und hinter eurem Kart wächst eine Schlange. Wer den Rand oder eine fremde Schlange berührt, verliert alles. Am Ende gewinnt die längste Schlange.</p>
+        </div>
+      </article>
+    </div>
+    <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich. Wer einen Slot zuerst bucht, legt die Spielmodi fest.</span></p>
+  </div>
+</section>
+
+<!-- ================= ZWISCHEN DEN RENNEN ================= -->
+<section class="section" aria-labelledby="zwischen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="zwischen-title">Zwischen den Rennen.</h2>
+      <p class="lead">Bei großen Gruppen fährt nicht jeder gleichzeitig. Das gibt es für die Wartezeit:</p>
+    </div>
+    <ul class="zwischen">
+      <li class="card"><svg><use href="#i-eye"/></svg><h3>Zuschauen hinter Glas</h3><p>Vom Barbereich aus seht ihr durch eine große Glasfront auf die Strecke und feuert die anderen an.</p></li>
+      <li class="card"><svg><use href="#i-cup"/></svg><h3>Getränke und Snacks</h3><p>Kalte und heiße Getränke, dazu eine kleine Auswahl an Speisen.</p></li>
+      <li class="card"><svg><use href="#i-trophy"/></svg><h3>Airhockey und Kicker</h3><p>Die Revanche gibt es auch am Tisch, bis die nächste Runde startet.</p></li>
+      <li class="card"><svg><use href="#i-car"/></svg><h3>Parken vor der Tür</h3><p>Kostenlose Parkplätze direkt vor der Halle.</p></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ================= GUTSCHEIN ================= -->
-<section class="section" id="gutschein" aria-labelledby="gutschein-title">
+<section class="section section--alt" id="gutschein" aria-labelledby="gutschein-title">
   <div class="wrap">
     <div class="card gutschein-band">
       <div>
@@ -131,7 +274,7 @@
 </section>
 
 <!-- ================= FRAGEN VON GRUPPEN ================= -->
-<section class="section section--alt" aria-labelledby="faq-title">
+<section class="section" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section__head section__head--center">
       <h2 id="faq-title">Was Gruppen vorher wissen wollen.</h2>
@@ -153,10 +296,10 @@
   </div>
 </section>
 
-<bk-vertrauen hell></bk-vertrauen>
+<bk-vertrauen></bk-vertrauen>
 
 <!-- ================= ANFAHRT ================= -->
-<section class="section section--alt" aria-labelledby="ort-title">
+<section class="section" aria-labelledby="ort-title">
   <div class="wrap">
     <div class="section__head">
       <h2 id="ort-title">In Ratingen, östlich des Rheins.</h2>

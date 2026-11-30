@@ -543,6 +543,79 @@
 })();
 </script>
 
+<script>
+/* ---------- Startseite (seit 30.11.2026): mitlaufende Anlass-Leiste, Gruppenplaner, Spielmodi-Wähler ----------
+   Jeder Teil prüft, ob seine Elemente da sind. Ohne JavaScript bleibt alles lesbar (Leiste = Sprunglinks,
+   Planer = Faustregel im Text, Spielmodi = alle sechs untereinander). */
+(function () {
+  /* Anlass-Leiste: markiert den Abschnitt, der gerade im Bild ist */
+  var leiste = document.querySelector('.anlass-leiste');
+  if (leiste && 'IntersectionObserver' in window) {
+    var links = {};
+    leiste.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var beob = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        var a = links[e.target.id];
+        if (a) a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) beob.observe(el); });
+  }
+
+  /* Gruppenplaner: bis 12 Fahrer pro Rennen, 15 Minuten pro Spiel. Keine Preise. */
+  var personen = document.getElementById('planer-personen');
+  if (personen) {
+    var $ = function (id) { return document.getElementById(id); };
+    function zeit(min) { var h = Math.floor(min / 60), m = min % 60; return h ? h + ' Std.' + (m ? ' ' + m + ' Min.' : '') : m + ' Min.'; }
+    function rechnen() {
+      var p = +personen.value, sp = +(document.querySelector('input[name="planer-spiele"]:checked') || { value: 2 }).value;
+      var gruppen = Math.ceil(p / 12), groesse = Math.ceil(p / gruppen);
+      $('planer-personen-wert').textContent = p;
+      $('planer-gruppen').textContent = gruppen;
+      $('planer-gruppen-text').textContent = gruppen === 1 ? 'Gruppe, alle fahren zusammen' : 'Gruppen à bis zu ' + groesse + ' Fahrer, abwechselnd';
+      $('planer-fahrzeit').textContent = zeit(sp * 15);
+      $('planer-gesamt').textContent = zeit(gruppen * sp * 15);
+      $('planer-balken').style.width = Math.min(100, Math.max(8, gruppen * sp * 15 / 1.8)) + '%';
+      $('planer-hinweis').textContent = sp >= 2
+        ? 'Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.'
+        : (gruppen > 1 ? 'Wer gerade nicht fährt, schaut hinter der Glasfront zu oder spielt Airhockey und Kicker.' : 'Mit zwei oder drei Spielen kommt jeder Modus einmal dran.');
+      var gross = p > 36;
+      $('planer-book').classList.toggle('btn--book', !gross); $('planer-book').classList.toggle('btn--ghost', gross); $('planer-book').classList.toggle('ist-haupt', !gross);
+      $('planer-anfrage').classList.toggle('btn--book', gross); $('planer-anfrage').classList.toggle('btn--ghost', !gross); $('planer-anfrage').classList.toggle('ist-haupt', gross);
+    }
+    personen.addEventListener('input', rechnen);
+    document.querySelectorAll('input[name="planer-spiele"]').forEach(function (r) { r.addEventListener('change', rechnen); });
+    rechnen();
+  }
+
+  /* Spielmodi-Wähler: Tabs mit Pfeiltasten */
+  var modi = document.getElementById('modi');
+  if (modi) {
+    var tabs = [].slice.call(modi.querySelectorAll('[role="tab"]'));
+    function zeige(tab, fokus) {
+      tabs.forEach(function (t) {
+        var an = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(an)); t.tabIndex = an ? 0 : -1;
+        if (panel) panel.hidden = !an;
+        if (an && panel) { var img = panel.querySelector('img'); if (img) img.loading = 'eager'; }
+      });
+      if (fokus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { zeige(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); zeige(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+    modi.classList.add('modi--js');
+    zeige(tabs[0]);
+  }
+})();
+</script>
+
 <script src="/js/posthog-seo.js"></script>
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
