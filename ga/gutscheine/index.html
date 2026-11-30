@@ -7,6 +7,9 @@
 <meta name="description" content="Gutschein fürs Kartfahren bei BattleKart Düsseldorf-Ratingen: Betrag frei wählen, sofort als PDF per E-Mail, mit persönlicher Nachricht.">
 <!-- Gutschein-Landingpage nur für Google Ads (Karte »Gutschein - Ads«, Stand 11.11.2026): nicht indexieren. -->
 <meta name="robots" content="noindex, follow">
+<!-- Messung: Bereich »ads« fest, Kanal aus Klick-ID/utm/Verweis (siehe /js/kanal.js) -->
+<script src="/js/kanal.js" data-bereich="ads" data-seite="/ga/gutscheine/"></script>
+
 <meta name="theme-color" content="#0D0A18">
 <link rel="icon" type="image/png" href="/img/logo-bk.png">
 <meta property="og:title" content="Kart-Gutschein verschenken | BattleKart Düsseldorf-Ratingen">
@@ -1016,13 +1019,15 @@ section { position: relative; }
   }
   var herkunft = quelle(), seite = 'gutschein-' + (key || 'kart');
   var robot = navigator.webdriver === true, schonGezaehlt = {};
+  var M = window.BK_MESSUNG || {};   /* aus /js/kanal.js; fehlt es, zählt nur die alte Tabelle */
   function zaehle(art, cta) {
     if (robot || schonGezaehlt[art]) return;
     schonGezaehlt[art] = true;
     try {
       var d = JSON.stringify({ art: art, cta: cta || '', quelle: herkunft, kampagne: q.get('utm_campaign') || '',
         gruppe: q.get('utm_content') || '', keyword: q.get('utm_term') || '', anlass: seite,
-        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0 });
+        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0,
+        bereich: M.bereich, seite: M.seite, kanal: M.kanal });
       if (navigator.sendBeacon) navigator.sendBeacon(ZAEHLER, new Blob([d], { type: 'text/plain' }));
       else fetch(ZAEHLER, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
     } catch (e) {}

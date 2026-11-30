@@ -1,5 +1,37 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/ga/kart/index.html" }
+    {
+      "source": "/",
+      "destination": "/ga/kart/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/ga/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
   ]
 }
