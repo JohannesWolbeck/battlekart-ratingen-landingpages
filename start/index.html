@@ -267,7 +267,7 @@
         <p class="planer__hinweis" id="planer-hinweis">Fahrt ihr zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.</p>
         <div class="planer__cta">
           <a class="btn btn--book js-book js-track" data-cta="planer_book" id="planer-book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
-          <a class="btn btn--ghost js-track" data-cta="planer_anfrage" id="planer-anfrage" href="https://survey.battlekart.com/de/formulier-b2b/?center=duesseldorf-ratingen&amp;countrycode=DEU" target="_blank" rel="noopener">Angebot anfragen</a>
+          <a class="planer__link js-track" data-cta="planer_anfrage" id="planer-anfrage" href="https://survey.battlekart.com/de/formulier-b2b/?center=duesseldorf-ratingen&amp;countrycode=DEU" target="_blank" rel="noopener">Angebot anfragen</a>
         </div>
       </div>
     </div>
@@ -683,8 +683,9 @@
         ? 'Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.'
         : (gruppen > 1 ? 'Wer gerade nicht fährt, schaut hinter der Glasfront zu oder spielt Airhockey und Kicker.' : 'Mit zwei oder drei Spielen kommt jeder Modus einmal dran.');
       var gross = p > 36;
-      $('planer-book').classList.toggle('btn--book', !gross); $('planer-book').classList.toggle('btn--ghost', gross); $('planer-book').classList.toggle('ist-haupt', !gross);
-      $('planer-anfrage').classList.toggle('btn--book', gross); $('planer-anfrage').classList.toggle('btn--ghost', !gross); $('planer-anfrage').classList.toggle('ist-haupt', gross);
+      /* Ein Hauptknopf, daneben ein schlichter Link (wie im Seitenkopf): bis 36 Personen Buchen, darüber Anfrage */
+      $('planer-book').className = 'js-book js-track ' + (gross ? 'planer__link' : 'btn btn--book ist-haupt');
+      $('planer-anfrage').className = 'js-track ' + (gross ? 'btn btn--book ist-haupt' : 'planer__link');
     }
     personen.addEventListener('input', rechnen);
     document.querySelectorAll('input[name="planer-spiele"]').forEach(function (r) { r.addEventListener('change', rechnen); });

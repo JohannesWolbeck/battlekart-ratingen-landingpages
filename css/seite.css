@@ -496,7 +496,10 @@ h1, h2 { text-wrap: balance; }
 .planer__balken span { display: block; height: 100%; width: 25%; border-radius: inherit; background: linear-gradient(90deg, var(--orange), var(--yellow)); transition: width .35s ease; }
 .planer__hinweis { grid-column: 1 / -1; margin: 0; color: var(--muted); }
 .planer__cta { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.planer__cta { gap: 22px; }
 .planer__cta .ist-haupt { order: -1; }
+.planer__link { font-weight: 800; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.planer__link svg { display: none; }
 .planer input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
 .planer input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.14); }
 .planer input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.14); }
