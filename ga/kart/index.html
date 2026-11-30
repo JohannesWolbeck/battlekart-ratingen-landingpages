@@ -7,6 +7,9 @@
 <meta name="description" content="Echte E-Karts, projizierte Spielwelten, Raketen &amp; Nitro: BattleKart in Ratingen bei Düsseldorf. 15 Minuten ab 22 € p. P. inkl. MwSt. – jetzt buchen.">
 <!-- Ads-Landingpage: nicht indexieren, damit sie der Center-Seite auf battlekart.com keine Konkurrenz in der organischen Suche macht. Google Ads crawlt die Seite trotzdem. -->
 <meta name="robots" content="noindex, follow">
+<!-- Messung: Bereich »ads« fest, Kanal aus Klick-ID/utm/Verweis (siehe /js/kanal.js) -->
+<script src="/js/kanal.js" data-bereich="ads" data-seite="/ga/kart/"></script>
+
 <meta name="theme-color" content="#0D0A18">
 <link rel="icon" type="image/png" href="/img/logo-bk.png">
 <meta property="og:title" content="BattleKart Ratingen – Kartfahren wie im Videospiel">
@@ -1229,13 +1232,15 @@ section { position: relative; }
   /* Echtheit: automatisierte Browser zählen nicht. Jede Aktion zählt höchstens einmal je Seitenaufruf
      (wie Google »Eine Conversion je Klick«), nur im Speicher der Seite, nichts im Browser abgelegt. */
   var robot = navigator.webdriver === true, schonGezaehlt = {};
+  var M = window.BK_MESSUNG || {};   /* aus /js/kanal.js; fehlt es, zählt nur die alte Tabelle */
   function zaehle(art, cta) {
     if (robot || schonGezaehlt[art]) return;
     schonGezaehlt[art] = true;
     try {
       var d = JSON.stringify({ art: art, cta: cta || '', quelle: herkunft, kampagne: q.get('utm_campaign') || '',
         gruppe: q.get('utm_content') || '', keyword: q.get('utm_term') || '', anlass: occ || '',
-        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0 });
+        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0,
+        bereich: M.bereich, seite: M.seite, kanal: M.kanal });
       if (navigator.sendBeacon) navigator.sendBeacon(ZAEHLER, new Blob([d], { type: 'text/plain' }));
       else fetch(ZAEHLER, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
     } catch (e) {}
@@ -1350,6 +1355,7 @@ section { position: relative; }
 </script>
 
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
+<script src="/ga/posthog.js" data-page="kart"></script>
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
   <p>Dürfen wir mit Cookies von Google messen, ob unsere Anzeigen zu Buchungen führen? <a href="https://www.battlekart.com/de/privacy-policy" target="_blank" rel="noopener">Mehr</a></p>
   <div class="consent__btns">
@@ -1361,12 +1367,18 @@ section { position: relative; }
 (function () {
   var box = document.getElementById('consent');
   var saved = null; try { saved = localStorage.getItem('bk_consent'); } catch (e) {}
-  if (!saved) box.hidden = false;
+  var analytics = window.bkPostHog;
+  if (analytics) {
+    box.querySelector('p').firstChild.textContent =
+      'Dürfen wir mit Google Anzeigenklicks messen und mit PostHog auswerten, wie der Preisrechner und die Links zur Buchung oder zum Gutscheinshop genutzt werden? ';
+  }
+  if (!saved || (saved === 'granted' && analytics && analytics.needsChoice())) box.hidden = false;
   box.querySelectorAll('[data-consent]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-consent');
       try { localStorage.setItem('bk_consent', v); } catch (e) {}
       gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      if (analytics) analytics.choose(v);
       if (v === 'granted') bkLoadTag();
       box.hidden = true;
     });
