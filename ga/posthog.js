@@ -18,6 +18,11 @@
     $geoip_disable: true,
     $process_person_profile: false
   };
+  /* Trennung Ads/SEO (seit 30.11.2026): bereich = welche Seite (hier immer ads), kanal = woher, aus /js/kanal.js */
+  const messung = window.BK_MESSUNG || {};
+  context.bereich = 'ads';
+  context.seite = messung.seite || location.pathname;
+  context.kanal = messung.kanal || 'unbekannt';
   for (const name of ['utm_campaign', 'utm_source', 'utm_medium', 'utm_content']) {
     const value = params.get(name);
     if (value && /^[\p{L}\p{N} _.-]{1,120}$/u.test(value)) context[name] = value;
