@@ -89,3 +89,12 @@ Bausteine (Skripte im Gerüst, jedes prüft, ob seine Elemente da sind; ohne Jav
 - `#planer`: Gruppenplaner, rechnet nur mit festen Angaben (bis 12 pro Rennen, 15 Min. pro Spiel), keine Preise.
 - `#modi`: Spielmodi-Wähler (Tabs), die sechs Spiele in Ratingen laut battlekart.com.
 Bewegung nur, wo sie etwas zeigt oder bedient wird; keine Einblend-Effekte (Bens Gestaltungsregeln); bei reduzierter Bewegung aus.
+
+## Ratgeber »Gut zu wissen« (30.11.2026)
+
+Auf der Startseite (`#gut-zu-wissen`), Ben: »einfach zu lesen, direkt auf der Startseite«. Ergänzen:
+- Neue Frage = ein Block in `_inhalt/start.html` im passenden Kapitel:
+  `<div class="ratgeber__frage"><h4>Frage?</h4><p><strong>Kurze Antwort.</strong> Ein bis zwei Sätze.</p></div>`
+- Die FAQ-Strukturdaten (FAQPage) baut `werkzeuge/bauen.mjs` aus diesen Blöcken, nie von Hand pflegen.
+- Höchstens vier Fragen pro Kapitel. Fragen nur zu einem Anlass gehören auf dessen Seite; ab etwa 20 Fragen eine eigene Ratgeber-Seite.
+- Nur belegte Angaben (FAQ auf battlekart.com, Google-Profil, Search Console). Keine Preise, keine Altersangaben (pruefen.mjs).

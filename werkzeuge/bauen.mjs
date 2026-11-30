@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { WURZEL, DOMAIN, GERUEST, KEINE_SEITEN, ohneKommentare, entferneElemente, inneres, titelAus, metaAus,
-  escapeHtml, tags } from './html.mjs';
+  escapeHtml, tags, text } from './html.mjs';
 
 function argumente(liste) {
   const a = {};
@@ -125,7 +125,7 @@ if (!/^\/(?:[a-z0-9-]+\/)*$/.test(pfad)) abbruch('--pfad muss mit / beginnen und
 const werte = { TITEL: escapeHtml(titel), BESCHREIBUNG: escapeHtml(beschreibung), PFAD: pfad };
 /* Erst die Kopf-Platzhalter, zuletzt der Inhalt: Platzhalter in Tamys Text bleiben stehen und fallen in pruefen.mjs auf */
 let seite = fs.readFileSync(GERUEST, 'utf8').replace(/\{\{(TITEL|BESCHREIBUNG|PFAD)\}\}/g, (_, k) => werte[k]);
-seite = seite.replace('{{INHALT}}', () => mitVertrauen(inhalt));
+seite = seite.replace('{{INHALT}}', () => mitRatgeberFragen(mitVertrauen(inhalt)));
 /* Menüpunkt der aktuellen Seite markieren (nur im Hauptmenü) */
 seite = seite.replace(/(<nav class="nav"[\s\S]*?<\/nav>)/, (nav) => nav.replace(`<a href="${pfad}">`, `<a href="${pfad}" aria-current="page">`));
 
@@ -149,6 +149,23 @@ function mitVertrauen(html) {
     const werte = { STERNE: d.sterne, ANZAHL: String(d.anzahl), STIMMEN: stimmen, BETREIBER: betreiber, KLASSE: klasse };
     return vorlage.replace(/\{\{(STERNE|ANZAHL|STIMMEN|BETREIBER|KLASSE)\}\}/g, (__, k) => werte[k]);
   });
+}
+
+/* Ratgeber (seit 30.11.2026): Enthält der Inhalt <div class="ratgeber__frage"><h4>Frage</h4><p>Antwort</p></div>,
+   entstehen die FAQ-Strukturdaten für Google daraus. Ein FAQPage-Block von Hand fliegt dann raus, damit sichtbarer
+   Text und Strukturdaten nie auseinanderlaufen. Neue Frage = nur einen Block in _inhalt/ ergänzen. */
+function mitRatgeberFragen(html) {
+  const fragen = [...html.matchAll(/<div class="ratgeber__frage">\s*<h4[^>]*>([\s\S]*?)<\/h4>([\s\S]*?)<\/div>/g)]
+    .map(([, f, a]) => ({ frage: text(f).replace(/\u00a0/g, ' '), antwort: text(a).replace(/\u00a0/g, ' ') }));
+  if (!fragen.length) return html;
+  const leer = fragen.find((x) => !x.frage || !x.antwort);
+  if (leer) abbruch(`Ratgeber: Frage ohne Text oder Antwort (${leer.frage || 'ohne Frage'})`);
+  html = html.replace(/<script(?=[\s>])[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi,
+    (m) => (/"@type"\s*:\s*"FAQPage"/.test(m) ? '' : m));
+  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fragen.map((x) => ({
+    '@type': 'Question', name: x.frage, acceptedAnswer: { '@type': 'Answer', text: x.antwort } })) };
+  /* </ im JSON maskieren, damit kein Text das Skript beenden kann */
+  return `${html.trimEnd()}\n<script type="application/ld+json">\n${JSON.stringify(ld, null, 1).replace(/<\//g, '<\\/')}\n</script>\n`;
 }
 
 const ziel = path.join(WURZEL, slug, 'index.html');
