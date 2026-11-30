@@ -90,11 +90,14 @@ Bausteine (Skripte im Gerüst, jedes prüft, ob seine Elemente da sind; ohne Jav
 - `#modi`: Spielmodi-Wähler (Tabs), die sechs Spiele in Ratingen laut battlekart.com.
 Bewegung nur, wo sie etwas zeigt oder bedient wird; keine Einblend-Effekte (Bens Gestaltungsregeln); bei reduzierter Bewegung aus.
 
-## Ratgeber »Gut zu wissen« (30.11.2026)
+## Ratgeber als Blog (30.11.2026)
 
-Auf der Startseite (`#gut-zu-wissen`), Ben: »einfach zu lesen, direkt auf der Startseite«. Ergänzen:
-- Neue Frage = ein Block in `_inhalt/start.html` im passenden Kapitel:
-  `<div class="ratgeber__frage"><h4>Frage?</h4><p><strong>Kurze Antwort.</strong> Ein bis zwei Sätze.</p></div>`
-- Die FAQ-Strukturdaten (FAQPage) baut `werkzeuge/bauen.mjs` aus diesen Blöcken, nie von Hand pflegen.
-- Höchstens vier Fragen pro Kapitel. Fragen nur zu einem Anlass gehören auf dessen Seite; ab etwa 20 Fragen eine eigene Ratgeber-Seite.
-- Nur belegte Angaben (FAQ auf battlekart.com, Google-Profil, Search Console). Keine Preise, keine Altersangaben (pruefen.mjs).
+Ben: »Das sollen ja Beiträge werden, also Blogs die wir hinzufügen und auf der Startseite sollen die neusten sein«.
+- Beitrag = `_inhalt/ratgeber/<name>.html` → `/ratgeber/<name>/`. Im Kopf der Quelle: `<title>`, `<meta name="description">`,
+  `<meta name="datum" content="JJJJ-MM-TT">`, `<meta name="teaser">`, `<meta name="bild">`, `<meta name="bild-alt">`; im Text `<h1>` und `<bk-datum></bk-datum>`.
+  Vorlage: `_inhalt/ratgeber/vor-dem-ersten-rennen.html`.
+- Danach `node werkzeuge/ratgeber.mjs`: baut Übersicht `/ratgeber/`, alle Beiträge und die Startseite und prüft jede Seite.
+- Startseite `#gut-zu-wissen` zeigt die drei neuesten (`<bk-ratgeber anzahl="3">`), `/ratgeber/` alle, unter jedem Beitrag »Mehr im Ratgeber« (`<bk-ratgeber weitere>`, erst ab zwei Beiträgen).
+- Strukturdaten automatisch: BlogPosting je Beitrag; FAQPage aus `<div class="ratgeber__frage"><h3>Frage</h3><p>…</p></div>`.
+- Kein Datum über Überschriften (Bens Regel: keine Eyebrows); auf Karten steht es unten neben »Weiterlesen«.
+- Themen nur mit Nachfrage (Keyword-Sheet) und belegten Angaben; Sperrliste der Domain gilt auch hier. Keine Preise, keine Altersangaben.

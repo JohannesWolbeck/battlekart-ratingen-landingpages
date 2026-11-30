@@ -109,8 +109,8 @@ if (a['nur-sitemap']) {
 }
 
 const slug = a.slug || '';
-if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) abbruch('--slug fehlt oder ist ungültig: nur a–z, 0–9 und Bindestriche, z. B. "gutschein" oder "teamevent-duesseldorf"');
-if (KEINE_SEITEN.has(slug)) abbruch(`--slug "${slug}" ist ein Technik-Ordner und keine Seite`);
+if (!/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(slug)) abbruch('--slug fehlt oder ist ungültig: nur a–z, 0–9 und Bindestriche, z. B. "gutschein" oder "ratgeber/erster-besuch"');
+if (KEINE_SEITEN.has(slug.split('/')[0])) abbruch(`--slug "${slug}" ist ein Technik-Ordner und keine Seite`);
 if (!a.quelle) abbruch('--quelle fehlt (Tamys HTML-Datei)');
 const quelle = path.resolve(a.quelle);
 if (!fs.existsSync(quelle)) abbruch(`Quelle nicht gefunden: ${quelle}`);
@@ -125,7 +125,7 @@ if (!/^\/(?:[a-z0-9-]+\/)*$/.test(pfad)) abbruch('--pfad muss mit / beginnen und
 const werte = { TITEL: escapeHtml(titel), BESCHREIBUNG: escapeHtml(beschreibung), PFAD: pfad };
 /* Erst die Kopf-Platzhalter, zuletzt der Inhalt: Platzhalter in Tamys Text bleiben stehen und fallen in pruefen.mjs auf */
 let seite = fs.readFileSync(GERUEST, 'utf8').replace(/\{\{(TITEL|BESCHREIBUNG|PFAD)\}\}/g, (_, k) => werte[k]);
-seite = seite.replace('{{INHALT}}', () => mitRatgeberFragen(mitVertrauen(inhalt)));
+seite = seite.replace('{{INHALT}}', () => mitBeitrag(mitRatgeberFragen(mitBeitraegen(mitVertrauen(inhalt)))));
 /* Menüpunkt der aktuellen Seite markieren (nur im Hauptmenü) */
 seite = seite.replace(/(<nav class="nav"[\s\S]*?<\/nav>)/, (nav) => nav.replace(`<a href="${pfad}">`, `<a href="${pfad}" aria-current="page">`));
 
@@ -155,8 +155,8 @@ function mitVertrauen(html) {
    entstehen die FAQ-Strukturdaten für Google daraus. Ein FAQPage-Block von Hand fliegt dann raus, damit sichtbarer
    Text und Strukturdaten nie auseinanderlaufen. Neue Frage = nur einen Block in _inhalt/ ergänzen. */
 function mitRatgeberFragen(html) {
-  const fragen = [...html.matchAll(/<div class="ratgeber__frage">\s*<h4[^>]*>([\s\S]*?)<\/h4>([\s\S]*?)<\/div>/g)]
-    .map(([, f, a]) => ({ frage: text(f).replace(/\u00a0/g, ' '), antwort: text(a).replace(/\u00a0/g, ' ') }));
+  const fragen = [...html.matchAll(/<div class="ratgeber__frage">\s*<h([34])[^>]*>([\s\S]*?)<\/h\1>([\s\S]*?)<\/div>/g)]
+    .map(([, , f, a]) => ({ frage: text(f).replace(/\u00a0/g, ' '), antwort: text(a).replace(/\u00a0/g, ' ') }));
   if (!fragen.length) return html;
   const leer = fragen.find((x) => !x.frage || !x.antwort);
   if (leer) abbruch(`Ratgeber: Frage ohne Text oder Antwort (${leer.frage || 'ohne Frage'})`);
@@ -165,6 +165,73 @@ function mitRatgeberFragen(html) {
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fragen.map((x) => ({
     '@type': 'Question', name: x.frage, acceptedAnswer: { '@type': 'Answer', text: x.antwort } })) };
   /* </ im JSON maskieren, damit kein Text das Skript beenden kann */
+  return `${html.trimEnd()}\n<script type="application/ld+json">\n${JSON.stringify(ld, null, 1).replace(/<\//g, '<\\/')}\n</script>\n`;
+}
+
+/* ===== Ratgeber-Beiträge (Blog, seit 30.11.2026) =====
+   Ein Beitrag = _inhalt/ratgeber/<name>.html, erscheint unter /ratgeber/<name>/. Im Kopf der Quelle:
+     <meta name="datum" content="JJJJ-MM-TT">  <meta name="teaser" content="…">
+     <meta name="bild" content="/img/….webp">  <meta name="bild-alt" content="…">
+   <bk-ratgeber [anzahl="3"] [ebene="2"]></bk-ratgeber>  Karten der neuesten Beiträge (Startseite, Übersicht /ratgeber/)
+   <bk-ratgeber weitere></bk-ratgeber>                   im Beitrag: Abschnitt »Mehr im Ratgeber« ohne den Beitrag selbst
+   <bk-datum></bk-datum>                                  im Beitrag: Datum lesbar, dazu BlogPosting-Strukturdaten
+   Alles auf einmal neu bauen (Beiträge, Übersicht, Startseite): node werkzeuge/ratgeber.mjs */
+/* Funktionen statt Konstanten: sie laufen schon beim Zusammensetzen der Seite weiter oben */
+function datumLesbar(iso) {
+  const monate = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const [j, m, t] = iso.split('-').map(Number);
+  return `${t}. ${monate[m - 1]} ${j}`;
+}
+
+function alleBeitraege() {
+  const ordner = path.join(WURZEL, '_inhalt', 'ratgeber');
+  if (!fs.existsSync(ordner)) return [];
+  return fs.readdirSync(ordner).filter((d) => d.endsWith('.html')).map((d) => {
+    const roh = fs.readFileSync(path.join(ordner, d), 'utf8');
+    const name = d.slice(0, -5);
+    const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(ohneKommentare(roh));
+    const b = { name, pfad: `/ratgeber/${name}/`, titel: h1 ? text(h1[1]).replace(/\.$/, '') : '',
+      datum: metaAus(roh, 'datum'), teaser: metaAus(roh, 'teaser'), bild: metaAus(roh, 'bild'), bildAlt: metaAus(roh, 'bild-alt'),
+      beschreibung: metaAus(roh, 'description') };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(b.datum)) abbruch(`Ratgeber ${d}: <meta name="datum" content="JJJJ-MM-TT"> fehlt`);
+    for (const k of ['titel', 'teaser', 'bild', 'bildAlt']) if (!b[k]) abbruch(`Ratgeber ${d}: ${k === 'titel' ? '<h1>' : `<meta name="${k === 'bildAlt' ? 'bild-alt' : k}">`} fehlt`);
+    return b;
+  }).sort((a, b) => b.datum.localeCompare(a.datum) || a.titel.localeCompare(b.titel, 'de'));
+}
+
+function karten(liste, ebene) {
+  const h = `h${ebene}`;
+  return `<ul class="beitraege">\n${liste.map((b) => `  <li class="beitrag card"><a href="${b.pfad}">
+    <img src="${escapeHtml(b.bild)}" alt="${escapeHtml(b.bildAlt)}" width="1280" height="720" loading="lazy" decoding="async">
+    <div class="beitrag__text"><${h}>${escapeHtml(b.titel)}</${h}><p>${escapeHtml(b.teaser)}</p><p class="beitrag__fuss"><span class="beitrag__weiter">Weiterlesen</span><time datetime="${b.datum}">${datumLesbar(b.datum)}</time></p></div>
+  </a></li>`).join('\n')}\n</ul>`;
+}
+
+function mitBeitraegen(html) {
+  return html.replace(/<bk-ratgeber([^>]*)>\s*(?:<\/bk-ratgeber>)?/gi, (_, attr) => {
+    let liste = alleBeitraege();
+    const anzahl = Number((attr.match(/anzahl=["'](\d+)["']/) || [])[1] || 0);
+    const ebene = Number((attr.match(/ebene=["']([2-4])["']/) || [])[1] || 3);
+    if (/\bweitere\b/.test(attr)) {
+      liste = liste.filter((b) => b.pfad !== pfad).slice(0, 3);
+      if (!liste.length) return '';
+      return `<section class="section section--alt" aria-labelledby="weitere-title">\n  <div class="wrap">\n    <div class="section__head"><h2 id="weitere-title">Mehr im Ratgeber.</h2></div>\n${karten(liste, 3)}\n  </div>\n</section>`;
+    }
+    if (anzahl) liste = liste.slice(0, anzahl);
+    if (!liste.length) abbruch('<bk-ratgeber>: es gibt noch keinen Beitrag in _inhalt/ratgeber/');
+    return karten(liste, ebene);
+  });
+}
+
+function mitBeitrag(html) {
+  if (!/<bk-datum><\/bk-datum>/.test(html)) return html;
+  const b = alleBeitraege().find((x) => x.pfad === pfad);
+  if (!b) abbruch('<bk-datum> gibt es nur in Beiträgen unter _inhalt/ratgeber/');
+  html = html.replace(/<bk-datum><\/bk-datum>/g, `<time datetime="${b.datum}">${datumLesbar(b.datum)}</time>`);
+  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: b.titel, description: b.beschreibung || b.teaser,
+    datePublished: b.datum, image: DOMAIN + b.bild, mainEntityOfPage: DOMAIN + b.pfad, inLanguage: 'de-DE',
+    author: { '@type': 'Organization', name: 'BattleKart Düsseldorf-Ratingen', url: DOMAIN + '/' },
+    publisher: { '@type': 'Organization', name: 'BattleKart Düsseldorf-Ratingen', url: DOMAIN + '/' } };
   return `${html.trimEnd()}\n<script type="application/ld+json">\n${JSON.stringify(ld, null, 1).replace(/<\//g, '<\\/')}\n</script>\n`;
 }
 

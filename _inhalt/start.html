@@ -301,82 +301,16 @@
   </div>
 </section>
 
-<!-- ================= RATGEBER: GUT ZU WISSEN =================
-     Ben 30.11.2026: »Ratgeber, einfach zu lesen, direkt auf der Startseite unter Gut zu wissen«. Ersetzt den Fragenblock.
-     Jede Antwort beginnt mit der kurzen Antwort in Fett, danach höchstens zwei Sätze. Höchstens vier Fragen pro Kapitel,
-     mehr gehört auf die passende Anlass-Seite. Die FAQ-Strukturdaten baut werkzeuge/bauen.mjs aus den Fragen (nicht von Hand).
-     Alle Angaben nach battlekart.com/de/duesseldorf-ratingen (FAQ, Gut zu wissen) und battlekart.com/de/faq (Gesundheit). Keine Preise. -->
-<section class="section ratgeber" id="gut-zu-wissen" aria-labelledby="ratgeber-title">
+<!-- ================= GUT ZU WISSEN: NEUESTE RATGEBER-BEITRÄGE =================
+     Ben 30.11.2026: »Das sollen ja Beiträge werden, also Blogs die wir hinzufügen und auf der Startseite sollen die neusten sein«.
+     Die Karten baut werkzeuge/bauen.mjs aus _inhalt/ratgeber/ (neueste zuerst). Nach neuem Beitrag: node werkzeuge/ratgeber.mjs -->
+<section class="section" id="gut-zu-wissen" aria-labelledby="ratgeber-title">
   <div class="wrap">
     <div class="section__head">
       <h2 id="ratgeber-title">Gut zu wissen.</h2>
     </div>
-
-    <div class="ratgeber__kapitel" id="vor-der-buchung">
-      <h3 class="ratgeber__titel">Vor der Buchung</h3>
-      <div class="ratgeber__fragen">
-        <div class="ratgeber__frage">
-          <h4>Wie lange dauert ein Spiel?</h4>
-          <p><strong>15 Minuten.</strong> Davon gehen etwa zweieinhalb Minuten für Einsteigen, Rausfahren, Zurückfahren und Aussteigen ab. Fahrt ihr zwei Spiele direkt nacheinander mit denselben Leuten, entfällt die Rückkehr zur Box und ihr bekommt eine Runde BattleRace dazu.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Ist das nicht eher was für Kinder?</h4>
-          <p><strong>Auf keinen Fall.</strong> Die Karts sind für Erwachsene gebaut. Jung und Alt fahren im selben Rennen, es zählt nur die Mindestgröße von 1,45 m.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Müssen wir vorher buchen?</h4>
-          <p><strong>Ja, am besten online.</strong> Das gilt besonders am Wochenende und für Gruppen. In der Buchung seht ihr, welche Zeiten noch frei sind.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Wir sind mehr als 12. Was jetzt?</h4>
-          <p><strong>Ihr fahrt in mehreren Rennen.</strong> Pro Rennen fahren bis zu 12 Karts. Für große Gruppen, Firmen und Vereine gibt es eigene Angebote, auf Anfrage auch die Halle exklusiv: <a href="https://survey.battlekart.com/de/formulier-b2b/?center=duesseldorf-ratingen&amp;countrycode=DEU" target="_blank" rel="noopener">Anfrageformular</a> oder <a class="js-track" data-cta="ratgeber_phone" href="tel:+492102445500">02102&nbsp;445500</a>.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="ratgeber__kapitel" id="wer-mitfahren-kann">
-      <h3 class="ratgeber__titel">Wer mitfahren kann</h3>
-      <div class="ratgeber__fragen">
-        <div class="ratgeber__frage">
-          <h4>Gibt es ein Mindestalter?</h4>
-          <p><strong>Nein, aber eine Mindestgröße: 1,45 m.</strong> Die Karts sind Einsitzer für Erwachsene, Doppelsitzer gibt es nicht. Kinder unter 1,45 m schauen zu.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Braucht man Erfahrung oder einen Führerschein?</h4>
-          <p><strong>Nein.</strong> Die Steuerung ist einfach und wird vor Ort erklärt. Anstrengend ist es nicht, es geht um Spaß und Reaktion.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Kann ich mit Brille fahren?</h4>
-          <p><strong>Ja.</strong> Brille und Kontaktlinsen sind kein Problem. Eine VR-Brille gibt es nicht, die Spielwelt wird auf den Boden projiziert.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Wer sollte lieber zuschauen?</h4>
-          <p><strong>Wer Rücken- oder Nackenprobleme hat oder an Epilepsie leidet.</strong> Das gilt auch für andere Beschwerden, die beim Kartfahren schlimmer werden könnten.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="ratgeber__kapitel" id="am-tag-selbst">
-      <h3 class="ratgeber__titel">Am Tag selbst</h3>
-      <div class="ratgeber__fragen">
-        <div class="ratgeber__frage">
-          <h4>Was ziehen wir an?</h4>
-          <p><strong>Bequeme Kleidung und feste, geschlossene Schuhe.</strong> Offene Schuhe sind nicht erlaubt. Am besten Sachen, die etwas Staub vertragen. Lose Schals und Accessoires legt ihr vor dem Rennen ab.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Wann sollten wir da sein?</h4>
-          <p><strong>Etwas früher als gebucht.</strong> Dann startet ihr pünktlich. Kommt ihr zu spät, ist die Fahrt je nach Auslastung nicht mehr sicher.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Brauchen wir einen Helm?</h4>
-          <p><strong>Nein.</strong> Vor jeder Fahrt gibt es eine Einweisung, die Karts sind gedrosselt und bremsen vor einem Zusammenstoß in der Regel von selbst. Den Gurt legt jeder an.</p>
-        </div>
-        <div class="ratgeber__frage">
-          <h4>Wie schnell fahren die Karts?</h4>
-          <p><strong>So schnell, wie das Spiel es braucht.</strong> Die Geschwindigkeit passt sich der Größe des Spielfelds und der Lage im Spiel an. Gedrosselt sind die Karts immer.</p>
-        </div>
-      </div>
-    </div>
+    <bk-ratgeber anzahl="3"></bk-ratgeber>
+    <p class="beitraege__alle"><a href="/ratgeber/">Alle Beiträge im Ratgeber <svg><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 

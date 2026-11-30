@@ -608,3 +608,49 @@ main:has(> .hero:first-child) { padding-top: 0; }
   .ratgeber__fragen { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .ratgeber__frage p { max-width: none; }
 }
+
+/* ===== Ratgeber als Blog (Ben 30.11.2026): Beitragskarten, Beitragskopf =====
+   Karten auf der Startseite (neueste drei), in /ratgeber/ (alle) und unter Beiträgen (»Mehr im Ratgeber«).
+   Kein Zoom beim Überfahren (Bens Regeln), nur der Rand wird heller. */
+.beitraege { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.beitrag { overflow: hidden; transition: box-shadow .2s ease; }
+.beitrag:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.beitrag a { display: grid; grid-template-rows: auto 1fr; height: 100%; color: inherit; text-decoration: none; }
+.beitrag img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.beitrag__text { display: grid; gap: 8px; align-content: start; padding: 20px 22px 24px; }
+.beitrag :is(h2, h3) { font-size: 1.45rem; line-height: 1.1; }
+.beitrag p { margin: 0; color: var(--muted); line-height: 1.55; }
+.beitrag p.beitrag__fuss { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.beitrag__weiter { font-weight: 800; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.beitrag time { color: var(--muted); font-size: .9rem; }
+/* Gibt es erst einen Beitrag, steht er breit: Bild links, Text rechts */
+.beitraege > .beitrag:only-child { grid-column: 1 / -1; }
+.beitraege > .beitrag:only-child a { grid-template-columns: 1.2fr 1fr; grid-template-rows: none; }
+.beitraege > .beitrag:only-child img { height: 100%; }
+.beitraege > .beitrag:only-child .beitrag__text { align-content: center; padding: 28px 32px; }
+.beitraege__alle { margin: 22px 0 0; }
+.beitraege__alle a { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text); }
+.beitraege__alle svg { width: 18px; height: 18px; }
+
+.beitrag-kopf { padding-bottom: 0; }
+.beitrag-kopf h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); max-width: 18ch; }
+.beitrag-kopf .lead { max-width: 680px; }
+.beitrag-kopf .lead a { color: var(--text); }
+.ratgeber .beitraege__alle { margin-top: 40px; }
+.beitrag-kopf__datum { margin: 14px 0 0; color: var(--muted); font-size: .95rem; }
+.beitrag-kopf img { margin-top: 32px; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--radius); display: block; }
+.ratgeber .ratgeber__kapitel:first-child { border-top: 0; padding-top: 0; }
+.ratgeber__frage :is(h3, h4) { margin: 0; font: 800 1.12rem/1.3 var(--font-body); color: var(--text); }
+.ratgeber-liste { padding-top: clamp(28px, 4vw, 44px); }
+
+@media (max-width: 980px) {
+  .beitraege { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beitraege > .beitrag:only-child a { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .beitraege > .beitrag:only-child img { height: auto; }
+}
+@media (max-width: 720px) {
+  .beitraege { grid-template-columns: minmax(0, 1fr); }
+  .beitraege > .beitrag:only-child .beitrag__text { padding: 20px 22px 24px; }
+  .beitrag-kopf img { aspect-ratio: 16 / 9; }
+}
+.ratgeber h2.ratgeber__titel { font-size: 1.6rem; line-height: 1.05; margin-top: 0; }
