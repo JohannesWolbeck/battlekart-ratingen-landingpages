@@ -590,3 +590,21 @@ main:has(> .hero:first-child) { padding-top: 0; }
   .hero-clip__frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line-strong), 0 12px 30px rgba(0,0,0,.45); }
   .hero-clip__frame img, .hero-clip__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
 }
+
+/* ===== Ratgeber »Gut zu wissen« auf der Startseite (Ben 30.11.2026) =====
+   Drei Kapitel, links der Kapitelname, rechts Frage + Antwort. Die kurze Antwort steht fett vorn. */
+.ratgeber__kapitel { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; padding: 34px 0; border-top: 1px solid var(--line); }
+.ratgeber__kapitel:last-child { padding-bottom: 0; }
+.ratgeber__titel { font-size: 1.6rem; align-self: start; }
+.ratgeber__fragen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; }
+.ratgeber__frage h4 { margin: 0; font: 800 1.12rem/1.3 var(--font-body); color: var(--text); }
+.ratgeber__frage p { margin: 8px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 46ch; }
+.ratgeber__frage strong { color: var(--text); }
+.ratgeber__frage a { color: var(--text); }
+@media (max-width: 980px) {
+  .ratgeber__kapitel { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 28px 0; }
+}
+@media (max-width: 720px) {
+  .ratgeber__fragen { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ratgeber__frage p { max-width: none; }
+}
