@@ -101,3 +101,12 @@ Ben: »Das sollen ja Beiträge werden, also Blogs die wir hinzufügen und auf de
 - Strukturdaten automatisch: BlogPosting je Beitrag; FAQPage aus `<div class="ratgeber__frage"><h3>Frage</h3><p>…</p></div>`.
 - Kein Datum über Überschriften (Bens Regel: keine Eyebrows); auf Karten steht es unten neben »Weiterlesen«.
 - Themen nur mit Nachfrage (Keyword-Sheet) und belegten Angaben; Sperrliste der Domain gilt auch hier. Keine Preise, keine Altersangaben.
+
+## Reels der Halle (01.12.2026)
+
+Ben 01.12.2026: »Ich würde dann direkt Reels auf den Seiten zeigen. Nicht direkt abspielen, aber die Verbindung zeigen, wir sind ja auf Insta, Facebook und Tiktok sehr aktiv vertreten«
+
+- Im Bewertungsblock (`<bk-vertrauen>`) stehen unter den Google-Stimmen vier Reels als Vorschaubild (Handy: zwei) und die Knöpfe zu Instagram, TikTok und Facebook. Kein Einbettungscode, keine Cookies: die Bilder liegen in `img/reels/`, jedes verlinkt auf das Reel.
+- Auffrischen: `node werkzeuge/reels.mjs` (holt die neuesten Reels über Apify, wenige Cent), danach `node werkzeuge/ratgeber.mjs` und die übrigen Seiten neu bauen.
+- Reels mit Preisen oder Rabatten in der Beschreibung fliegen automatisch raus. Steht ein Preis nur im Vorschaubild, die ID in `_geruest/reels.json` unter `ausschliessen` eintragen. Nach jedem Lauf die Bilder ansehen.
+- Auswahl je Seite: Anlass-Thema der Seite zuerst (`stimmen="team"` → Firmenfeier, `stimmen="freunde"` → Gruppen), Reels eines anderen Anlasses und Date-Reels bleiben weg, sonst nach Aufrufen. `<bk-vertrauen ohne-reels>` lässt den Teil weg.

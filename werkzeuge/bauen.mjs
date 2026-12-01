@@ -131,6 +131,29 @@ seite = seite.replace(/(<nav class="nav"[\s\S]*?<\/nav>)/, (nav) => nav.replace(
 
 /* Bewertungsblock (seit 30.11.2026): <bk-vertrauen [stimmen="team"] [ohne-betreiber] [hell]></bk-vertrauen> im Inhalt
    wird durch _geruest/vertrauen.html ersetzt, Zahlen und Zitate aus _geruest/stimmen.json. */
+function reelsBlock(thema) {
+  /* Vier Reels der Halle als verlinkte Vorschaubilder plus Links zu den drei Profilen (Ben 01.12.2026).
+     Daten aus _geruest/reels.json (werkzeuge/reels.mjs). Passendes Thema zuerst, dann nach Aufrufen. */
+  const d = JSON.parse(fs.readFileSync(path.join(path.dirname(GERUEST), 'reels.json'), 'utf8'));
+  const passt = (r) => r.themen.includes(thema);
+  /* Reels, die nur zu einem anderen Anlass gehören (Firmenfeier auf der JGA-Seite, Date-Idee überall), bleiben weg */
+  const fremd = (r) => r.themen.length > 0 && !passt(r) && (thema !== 'standard' || r.themen.includes('paar'));
+  const liste = d.reels.filter((r) => !fremd(r)).sort((a, b) => (passt(b) - passt(a)) || (b.aufrufe - a.aufrufe)).slice(0, 4);
+  if (liste.length < 4) abbruch('reels.json hat weniger als vier Reels, erst node werkzeuge/reels.mjs laufen lassen');
+  const name = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook' };
+  const kacheln = liste.map((r) => `        <li><a class="reel js-track" data-cta="reel_${r.plattform}" href="${escapeHtml(r.url)}" target="_blank" rel="noopener"><img src="${r.bild}" width="540" height="960" alt="${escapeHtml(`Video auf ${name[r.plattform]}: ${r.text}`)}" loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>`).join('\n');
+  const kanaele = ['instagram', 'tiktok', 'facebook'].map((k) => `        <li><a class="btn btn--ghost js-track" data-cta="social_${k}" href="${escapeHtml(d.konten[k])}" target="_blank" rel="noopener"><svg><use href="#i-${k}"/></svg>${name[k]}</a></li>`).join('\n');
+  return `    <div class="reels">
+      <h3 class="reels__titel">Folgt uns auf Instagram, TikTok und Facebook.</h3>
+      <ul class="reels__liste">
+${kacheln}
+      </ul>
+      <ul class="reels__kanaele">
+${kanaele}
+      </ul>
+    </div>`;
+}
+
 function mitVertrauen(html) {
   /* <bk-sterne></bk-sterne> und <bk-anzahl></bk-anzahl>: Google-Wert und Zahl der Bewertungen aus stimmen.json */
   const g = JSON.parse(fs.readFileSync(path.join(path.dirname(GERUEST), 'stimmen.json'), 'utf8'));
@@ -146,8 +169,9 @@ function mitVertrauen(html) {
     const betreiber = /ohne-betreiber/.test(attr) ? '' : `    <p class="vertrauen__betreiber">${d.betreiber}</p>`;
     const vorlage = ohneKommentare(fs.readFileSync(path.join(path.dirname(GERUEST), 'vertrauen.html'), 'utf8')).trim();
     const klasse = /\bhell\b/.test(attr) ? 'section vertrauen' : 'section section--alt vertrauen';
-    const werte = { STERNE: d.sterne, ANZAHL: String(d.anzahl), STIMMEN: stimmen, BETREIBER: betreiber, KLASSE: klasse };
-    return vorlage.replace(/\{\{(STERNE|ANZAHL|STIMMEN|BETREIBER|KLASSE)\}\}/g, (__, k) => werte[k]);
+    const reels = /ohne-reels/.test(attr) ? '' : reelsBlock(satz);
+    const werte = { STERNE: d.sterne, ANZAHL: String(d.anzahl), STIMMEN: stimmen, BETREIBER: betreiber, KLASSE: klasse, REELS: reels };
+    return vorlage.replace(/\{\{(STERNE|ANZAHL|STIMMEN|BETREIBER|KLASSE|REELS)\}\}/g, (__, k) => werte[k]);
   });
 }
 
