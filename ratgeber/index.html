@@ -86,7 +86,7 @@
   <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
 </svg>
 
-<!-- ================= HEADER (Ben, 30.11.2026): Logo zur eigenen Startseite (Gruppen & Anlässe), Menü mit den eigenen Seiten, »Preise & Zeiten« und »Jetzt buchen« zu battlekart.com. bauen.mjs markiert die aktuelle Seite mit aria-current. Die Ads-Seiten unter /ga/ bleiben ohne Menü. ================= -->
+<!-- ================= HEADER (Ben, 30.11.2026): Logo zur eigenen Startseite (Gruppen & Anlässe), Menü mit den eigenen Seiten, »Tickets« (Online buchen, Preise & Öffnungszeiten auf battlekart.com, Gutschein; Ben 01.12.2026) und »Jetzt buchen«. bauen.mjs markiert die aktuelle Seite mit aria-current. Die Ads-Seiten unter /ga/ bleiben ohne Menü. ================= -->
 <header class="header" id="header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="BattleKart Düsseldorf-Ratingen, Startseite">
@@ -97,9 +97,15 @@
       <a href="/jga/">JGA</a>
       <a href="/teamevent/">Teamevent</a>
       <a href="/geburtstag/">Geburtstag</a>
-      <a href="/gutschein/">Gutschein</a>
       <a href="/ueber-uns/">Über uns</a>
-      <a class="nav__extern" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise &amp; Zeiten</a>
+      <div class="nav__gruppe">
+        <button type="button" class="nav__auf" aria-expanded="false" aria-controls="nav-tickets">Tickets<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav__unter" id="nav-tickets">
+          <a class="js-book js-track" data-cta="nav_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Online buchen</a>
+          <a class="nav__extern js-track" data-cta="nav_preise" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise &amp; Öffnungszeiten</a>
+          <a href="/gutschein/">Gutschein</a>
+        </div>
+      </div>
     </nav>
     <div class="header__actions">
       <a class="header__phone js-track" data-cta="header_phone" href="tel:+492102445500" aria-label="Anrufen: 02102 445500">
@@ -166,7 +172,7 @@
 <!-- ================= MOBILE BUCHUNGSLEISTE ================= -->
 <div class="bookbar" id="bookbar">
   <a class="icon-btn js-track" data-cta="bar_phone" href="tel:+492102445500" aria-label="Anrufen"><svg><use href="#i-phone"/></svg></a>
-  <a class="icon-btn js-track" data-cta="bar_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener" aria-label="Route planen"><svg><use href="#i-pin"/></svg></a>
+  <button type="button" class="icon-btn infos-knopf" aria-controls="infos-feld" aria-expanded="false" aria-label="Quick Infos"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></g></svg></button>
   <a class="btn btn--book js-book js-track" data-cta="bar_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
 </div>
 
@@ -274,8 +280,8 @@
 /* ---------- Öffnungszeiten: "Heute geöffnet bis …" (Uhrzeit Europe/Berlin) ----------
    Füllt im Inhalt <span id="today-open"></span> bzw. <span id="hero-open"></span>, wenn vorhanden (wie index.html). */
 (function () {
-  // 0 = Sonntag … 6 = Samstag: [öffnet, schließt] in Stunden (Google-Profil, Stand 16.10.2026)
-  var OPEN = { 0: [10, 21], 1: [10, 21], 2: [10, 21], 3: [10, 21], 4: [10, 21], 5: [15, 22], 6: [10, 22] };
+  // 0 = Sonntag … 6 = Samstag: [öffnet, schließt] in Stunden (Google-Profil, Stand 01.12.2026; gleiche Zeiten in /js/infos.js)
+  var OPEN = { 0: [10, 21], 1: null, 2: [15, 21], 3: [15, 21], 4: [15, 21], 5: [15, 22], 6: [10, 22] };
   var a = document.getElementById('hero-open'), b = document.getElementById('today-open');
   if (!a && !b) return;
   var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
@@ -450,6 +456,7 @@
 </script>
 
 <script src="/js/posthog-seo.js"></script>
+<script src="/js/infos.js" defer></script>
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
   <p>Dürfen wir mit PostHog (EU-Server, ohne Cookies) auswerten, wie diese Seite genutzt wird? <a href="/datenschutz/#posthog">Mehr</a></p>

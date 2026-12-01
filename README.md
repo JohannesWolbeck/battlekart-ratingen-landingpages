@@ -110,3 +110,11 @@ Ben 01.12.2026: »Ich würde dann direkt Reels auf den Seiten zeigen. Nicht dire
 - Auffrischen: `node werkzeuge/reels.mjs` (holt die neuesten Reels über Apify, wenige Cent), danach `node werkzeuge/ratgeber.mjs` und die übrigen Seiten neu bauen.
 - Reels mit Preisen oder Rabatten in der Beschreibung fliegen automatisch raus. Steht ein Preis nur im Vorschaubild, die ID in `_geruest/reels.json` unter `ausschliessen` eintragen. Nach jedem Lauf die Bilder ansehen.
 - Auswahl je Seite: Anlass-Thema der Seite zuerst (`stimmen="team"` → Firmenfeier, `stimmen="freunde"` → Gruppen), Reels eines anderen Anlasses und Date-Reels bleiben weg, sonst nach Aufrufen. `<bk-vertrauen ohne-reels>` lässt den Teil weg.
+
+## Tickets im Menü und Quick Infos (01.12.2026)
+
+Ben 01.12.2026: »Stadt eine Preise und Zeiten Seite zu machen würde ich das eher unter Tickets packen. Dazu wäre noch cool wenn an der Seite ein aufklappbares Feld für Quick Infos sind.«
+
+- Menü: »Tickets« klappt auf (Online buchen, Preise & Öffnungszeiten auf battlekart.com, Gutschein). Gleich im Gerüst und in `gutschein/index.html`.
+- Quick Infos: Lasche am rechten Rand, am Handy der i-Knopf in der unteren Leiste. Inhalt und Öffnungszeiten stehen nur in `js/infos.js` (Stile in `css/nav.css`). Keine Preise, nur der Link zu battlekart.com.
+- Öffnungszeiten (Google-Profil 01.12.2026): Mo geschlossen, Di–Do 15–21, Fr 15–22, Sa 10–22, So 10–21. Ändern sie sich: `js/infos.js`, `var OPEN` im Gerüst, in `gutschein/` und `ga/`, Schema-Daten in `ga/`.

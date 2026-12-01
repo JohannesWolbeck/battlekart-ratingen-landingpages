@@ -641,9 +641,15 @@ section { position: relative; }
       <a href="/jga/">JGA</a>
       <a href="/teamevent/">Teamevent</a>
       <a href="/geburtstag/">Geburtstag</a>
-      <a href="/gutschein/" aria-current="page">Gutschein</a>
       <a href="/ueber-uns/">Über uns</a>
-      <a class="nav__extern" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise &amp; Zeiten</a>
+      <div class="nav__gruppe">
+        <button type="button" class="nav__auf" aria-expanded="false" aria-controls="nav-tickets">Tickets<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav__unter" id="nav-tickets">
+          <a class="js-book js-track" data-cta="nav_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Online buchen</a>
+          <a class="nav__extern js-track" data-cta="nav_preise" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise &amp; Öffnungszeiten</a>
+          <a href="/gutschein/" aria-current="page">Gutschein</a>
+        </div>
+      </div>
     </nav>
     <div class="header__actions">
       <a class="header__phone js-track" data-cta="header_phone" href="tel:+492102445500" aria-label="Anrufen: 02102 445500">
@@ -1015,7 +1021,7 @@ section { position: relative; }
 <!-- ================= MOBILE LEISTE ================= -->
 <div class="bookbar" id="bookbar">
   <a class="icon-btn js-track" data-cta="bar_phone" href="tel:+492102445500" aria-label="Anrufen"><svg><use href="#i-phone"/></svg></a>
-  <a class="icon-btn js-track" data-cta="bar_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener" aria-label="Route planen"><svg><use href="#i-pin"/></svg></a>
+  <button type="button" class="icon-btn infos-knopf" aria-controls="infos-feld" aria-expanded="false" aria-label="Quick Infos"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></g></svg></button>
   <a class="btn btn--book js-gift js-track" data-cta="bar_gift" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards?confirmed=1"><svg><use href="#i-gift"/></svg>Gutschein kaufen</a>
 </div>
 
@@ -1172,8 +1178,8 @@ var key = null, v = null; /* SEO-Seite: keine Anzeigen-Varianten */
 
 /* ---------- Öffnungszeiten: "Heute geöffnet bis …" (Uhrzeit Europe/Berlin) ---------- */
 (function () {
-  // 0 = Sonntag … 6 = Samstag: [öffnet, schließt] in Stunden (Google-Profil, Stand 16.10.2026)
-  var OPEN = { 0: [10, 21], 1: [10, 21], 2: [10, 21], 3: [10, 21], 4: [10, 21], 5: [15, 22], 6: [10, 22] };
+  // 0 = Sonntag … 6 = Samstag: [öffnet, schließt] in Stunden (Google-Profil, Stand 01.12.2026; gleiche Zeiten in /js/infos.js)
+  var OPEN = { 0: [10, 21], 1: null, 2: [15, 21], 3: [15, 21], 4: [15, 21], 5: [15, 22], 6: [10, 22] };
   var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
   var o = OPEN[now.getDay()], h = now.getHours() + now.getMinutes() / 60, txt = '';
   if (o && h >= o[0] && h < o[1]) txt = 'Heute geöffnet bis ' + o[1] + ' Uhr · ';
@@ -1186,6 +1192,7 @@ var key = null, v = null; /* SEO-Seite: keine Anzeigen-Varianten */
 </script>
 
 <script src="/js/posthog-seo.js"></script>
+<script src="/js/infos.js" defer></script>
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
   <p>Dürfen wir mit PostHog (EU-Server, ohne Cookies) auswerten, wie diese Seite genutzt wird? <a href="/datenschutz/#posthog">Mehr</a></p>

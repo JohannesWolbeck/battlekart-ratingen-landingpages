@@ -1,6 +1,6 @@
 /* =========================================================
    Menü der eigenen Seiten (seit 19.11.2026), geladen vom Gerüst (_geruest/seite.html) und von /gutschein/.
-   Kopfzeile (Ben, 30.11.2026): eigene Seiten (Anlässe, Über uns), dazu »Preise & Zeiten« zu battlekart.com.
+   Kopfzeile (Ben, 30.11.2026): eigene Seiten (Anlässe, Über uns), dazu »Tickets« (Online buchen, Preise & Öffnungszeiten auf battlekart.com, Gutschein; Ben 01.12.2026).
    Logo führt zur eigenen Startseite (Gruppen & Anlässe). Aktuelle Seite: aria-current="page".
    Fuß: die eigenen Seiten untereinander. Nutzt die Design-Tokens der Seite.
    Die Ads-Seiten unter /ga/ laden diese Datei nicht: dort gibt es bewusst kein Menü.
@@ -34,3 +34,79 @@
   .nav a:hover { background: none; }
   .nav a[aria-current="page"] { background: none; color: var(--orange-hi); }
 }
+
+/* =========================================================
+   »Tickets« im Menü und »Quick Infos« am Rand (Ben 01.12.2026), Verhalten in /js/infos.js
+   ========================================================= */
+.nav__gruppe { position: relative; }
+.nav__auf {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 11px; border: 0; border-radius: 999px;
+  background: none; color: var(--text); font: 600 .93rem/1.2 var(--font-body); cursor: pointer; white-space: nowrap;
+}
+.nav__auf:hover, .nav__auf[aria-expanded="true"] { background: rgba(255, 255, 255, .08); }
+.nav__gruppe:has([aria-current="page"]) .nav__auf { background: rgba(255, 255, 255, .10); }
+.nav__auf svg { width: 14px; height: 14px; transition: transform .15s ease; }
+.nav__auf[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav__unter {
+  display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 240px; padding: 6px;
+  border-radius: var(--radius-sm); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line-strong), 0 18px 40px -12px rgba(0, 0, 0, .7);
+}
+.nav__auf[aria-expanded="true"] + .nav__unter { display: grid; }
+.nav__unter a { padding: 11px 14px; border-radius: 8px; }
+
+/* Lasche am rechten Rand, Feld daneben */
+.infos__lasche {
+  position: fixed; right: 0; top: 50%; z-index: 55; transform: translateY(-50%);
+  writing-mode: vertical-rl; rotate: 180deg;
+  padding: 16px 8px; border: 0; border-radius: 0 10px 10px 0;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text); font: 700 .85rem/1 var(--font-body); cursor: pointer;
+}
+.infos__lasche:hover { background: var(--surface-2); }
+.infos.ist-offen .infos__lasche { visibility: hidden; }
+.infos__feld {
+  position: fixed; right: 16px; top: calc(var(--header-h) + (100vh - var(--header-h)) / 2); transform: translateY(-50%); z-index: 56;
+  width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - var(--header-h) - 32px); overflow-y: auto;
+  padding: 20px 22px 0; border-radius: var(--radius); background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 24px 60px -16px rgba(0, 0, 0, .8);
+}
+.infos__feld:focus { outline: none; }
+.infos__kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.infos__titel { margin: 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
+.infos__zu { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; }
+.infos__zu:hover { background: rgba(255, 255, 255, .08); }
+.infos__zu svg { width: 20px; height: 20px; }
+.infos__heute { margin: 10px 0 0; font-weight: 800; color: var(--green-hi); }
+.infos__heute:empty { display: none; }
+.infos__abschnitt { margin: 20px 0 8px; font-weight: 800; }
+.infos__zeiten { margin: 0; display: grid; gap: 2px; }
+.infos__zeiten div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; color: var(--muted); }
+.infos__zeiten dt, .infos__zeiten dd { margin: 0; }
+.infos__zeiten .ist-heute { color: var(--text); font-weight: 700; }
+.infos__liste { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.infos__text { margin: 0; color: var(--muted); }
+.infos__links { margin: 10px 0 4px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.infos__links a { color: var(--text); font-weight: 600; }
+
+@media (max-width: 1180px) {
+  .nav__gruppe { display: grid; }
+  .nav__auf { justify-content: space-between; padding: 14px 4px; border-radius: 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+  .nav__auf:hover, .nav__auf[aria-expanded="true"], .nav__gruppe:has([aria-current="page"]) .nav__auf { background: none; }
+  .nav__unter { position: static; min-width: 0; padding: 0 0 0 16px; border-radius: 0; background: none; box-shadow: none; }
+  .nav__unter a { padding: 13px 4px; border-radius: 0; }
+  .nav .nav__unter a:last-child { border-bottom: 1px solid var(--line); }
+}
+/* Handy: Lasche weg, Quick Infos öffnet über die Leiste unten und liegt als Blatt am unteren Rand */
+@media (max-width: 720px) {
+  .infos__lasche { display: none; }
+  .infos__feld {
+    left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto; max-height: 85vh; z-index: 70;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .infos__buchen { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .infos.ist-offen::before { content: ""; position: fixed; inset: 0; z-index: 65; background: rgba(13, 10, 24, .6); }
+}
+@media (min-width: 721px) { .bookbar .infos-knopf { display: none; } }
+/* Buchen-Knopf bleibt unten im Feld stehen, auch wenn der Inhalt scrollt */
+.infos__buchen { position: sticky; bottom: 0; margin: 0 -22px; padding: 14px 22px 18px; background: var(--bg-2); box-shadow: 0 -1px 0 var(--line); }
+.bookbar button.icon-btn { border: 0; cursor: pointer; font: inherit; }
