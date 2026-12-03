@@ -28,11 +28,13 @@
     if (value && /^[\p{L}\p{N} _.-]{1,120}$/u.test(value)) context[name] = value;
   }
 
-  const consentKey = 'bk_posthog_consent_v1';
-  let visitId = null;
+  /* Seit 03.12.2026 (Ben: »PostHog alles zählen lassen«) ohne Einwilligung: keine Cookies, kein localStorage,
+     keine Personenprofile, keine Geodaten, IP wird im Projekt verworfen. Die Besuchs-ID lebt nur im Speicher
+     dieser Seite und ist beim nächsten Aufruf eine neue. Das Banner fragt nur noch nach dem Google-Tag. */
+  const visitId = crypto.randomUUID();
   let calculatorUsed = false;
+  context.viewport = matchMedia('(max-width: 767px)').matches ? 'schmal' : 'breit';
   function capture(event, properties) {
-    if (!visitId) return;
     const body = JSON.stringify({
       api_key: projectToken, distinct_id: visitId, event,
       timestamp: new Date().toISOString(),
@@ -43,38 +45,10 @@
       headers: { 'Content-Type': 'application/json' }, body, keepalive: true
     }).catch(function () { /* Tracking darf die Navigation nicht unterbrechen. */ });
   }
-
-  function readChoice() {
-    try { return localStorage.getItem(consentKey); } catch { return null; }
-  }
-  function setActive(granted) {
-    if (!granted) {
-      visitId = null;
-      calculatorUsed = false;
-    } else if (!visitId) {
-      visitId = crypto.randomUUID();
-      context.viewport = matchMedia('(max-width: 767px)').matches ? 'schmal' : 'breit';
-      capture('bk_landing_view');
-    }
-  }
-  function restore() {
-    let googleChoice;
-    try { googleChoice = localStorage.getItem('bk_consent'); } catch {}
-    setActive(googleChoice === 'granted' && readChoice() === 'granted');
-  }
-  window.bkPostHog = {
-    needsChoice: function () { return readChoice() === null; },
-    choose: function (choice) {
-      try { localStorage.setItem(consentKey, choice); } catch {}
-      setActive(choice === 'granted');
-    }
-  };
-  window.addEventListener('storage', restore);
-  window.addEventListener('pageshow', function (e) { if (e.persisted) restore(); });
-  restore();
+  capture('bk_landing_view');
 
   document.addEventListener('click', function (e) {
-    if (!visitId || !e.isTrusted || !(e.target instanceof Element)) return;
+    if (!e.isTrusted || !(e.target instanceof Element)) return;
     if (!calculatorUsed && e.target.closest('#a-plus, #a-minus, #k-plus, #k-minus, #games button')) {
       calculatorUsed = true;
       capture('bk_calculator_used');

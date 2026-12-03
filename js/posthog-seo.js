@@ -3,8 +3,8 @@
    Gleiches EU-Projekt und gleiche Ereignisnamen wie /ga/posthog.js (Ads-Landingpages), damit ein Trichter
    beide Bereiche zeigt und sich über die Eigenschaft »bereich« sauber trennen lässt.
 
-   Datenschutz wie auf den Ads-Seiten: läuft erst nach »Akzeptieren« (Schlüssel bk_posthog_consent_v1),
-   keine Cookies, keine Personenprofile, keine Geodaten, Besuchs-ID nur im Speicher der Seite.
+   Seit 03.12.2026 ohne Einwilligung (Ben: »PostHog alles zählen lassen«): keine Cookies, kein localStorage,
+   keine Personenprofile, keine Geodaten, IP wird im Projekt verworfen, Besuchs-ID nur im Speicher der Seite.
    Anders als auf den Ads-Seiten lädt hier kein Google-Tag: SEO-Seiten melden nichts an Google Ads.
 
    Ereignisse: bk_landing_view, bk_scroll (tiefe 50/90), bk_booking_click, bk_gift_shop_click,
@@ -14,7 +14,6 @@
   'use strict';
   var projectToken = 'phc_yqTFHTEuhVjbJSFLvkw8cLeKj27bZqnyg9H8FyAbxrZU';
   var ingestionHost = 'https://eu.i.posthog.com';
-  var consentKey = 'bk_posthog_consent_v1';
   var params = new URLSearchParams(location.search);
   var messung = window.BK_MESSUNG || {};
 
@@ -31,9 +30,9 @@
     if (value && /^[\p{L}\p{N} _.-]{1,120}$/u.test(value)) context[name] = value;
   });
 
-  var visitId = null, gesendet = {};
+  var visitId = crypto.randomUUID(), gesendet = {};
+  context.viewport = matchMedia('(max-width: 767px)').matches ? 'schmal' : 'breit';
   function capture(event, properties) {
-    if (!visitId) return;
     var body = JSON.stringify({
       api_key: projectToken, distinct_id: visitId, event: event,
       timestamp: new Date().toISOString(),
@@ -51,31 +50,8 @@
     capture(event, properties);
   }
 
-  function readChoice() {
-    try { return localStorage.getItem(consentKey); } catch (e) { return null; }
-  }
-  function setActive(granted) {
-    if (!granted) { visitId = null; gesendet = {}; return; }
-    if (visitId) return;
-    visitId = crypto.randomUUID();
-    context.viewport = matchMedia('(max-width: 767px)').matches ? 'schmal' : 'breit';
-    capture('bk_landing_view');
-    pruefeScroll();
-  }
-  window.bkPostHog = {
-    needsChoice: function () { return readChoice() === null; },
-    choose: function (choice) {
-      try { localStorage.setItem(consentKey, choice); } catch (e) {}
-      setActive(choice === 'granted');
-    }
-  };
-  function restore() { setActive(readChoice() === 'granted'); }
-  window.addEventListener('storage', restore);
-  window.addEventListener('pageshow', function (e) { if (e.persisted) restore(); });
-
   /* Lesetiefe: wie weit kommen Besucher auf einer langen Anlass-Seite */
   function pruefeScroll() {
-    if (!visitId) return;
     var hoehe = document.documentElement.scrollHeight - innerHeight;
     if (hoehe <= 0) return;
     var anteil = scrollY / hoehe;
@@ -85,7 +61,7 @@
   addEventListener('scroll', pruefeScroll, { passive: true });
 
   document.addEventListener('click', function (e) {
-    if (!visitId || !e.isTrusted || !(e.target instanceof Element)) return;
+    if (!e.isTrusted || !(e.target instanceof Element)) return;
     var a = e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href') || '', event = null;
@@ -97,5 +73,6 @@
     if (event) einmal(event, { cta: a.dataset.cta || '' });
   });
 
-  restore();
+  capture('bk_landing_view');
+  pruefeScroll();
 })();

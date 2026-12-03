@@ -1083,18 +1083,12 @@ section { position: relative; }
 (function () {
   var box = document.getElementById('consent');
   var saved = null; try { saved = localStorage.getItem('bk_consent'); } catch (e) {}
-  var analytics = window.bkPostHog;
-  if (analytics) {
-    box.querySelector('p').firstChild.textContent =
-      'Dürfen wir mit Google Anzeigenklicks messen und mit PostHog auswerten, wie der Preisrechner und die Links zur Buchung oder zum Gutscheinshop genutzt werden? ';
-  }
-  if (!saved || (saved === 'granted' && analytics && analytics.needsChoice())) box.hidden = false;
+  if (!saved) box.hidden = false;
   box.querySelectorAll('[data-consent]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-consent');
       try { localStorage.setItem('bk_consent', v); } catch (e) {}
       gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
-      if (analytics) analytics.choose(v);
       if (v === 'granted') bkLoadTag();
       box.hidden = true;
     });
