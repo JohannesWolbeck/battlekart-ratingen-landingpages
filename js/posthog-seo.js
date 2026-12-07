@@ -3,8 +3,8 @@
    Gleiches EU-Projekt und gleiche Ereignisnamen wie /ga/posthog.js (Ads-Landingpages), damit ein Trichter
    beide Bereiche zeigt und sich über die Eigenschaft »bereich« sauber trennen lässt.
 
-   Datenschutz wie auf den Ads-Seiten: läuft erst nach »Akzeptieren« (Schlüssel bk_posthog_consent_v1),
-   keine Cookies, keine Personenprofile, keine Geodaten, Besuchs-ID nur im Speicher der Seite.
+   Seit 03.12.2026 volle Erfassung OHNE Einwilligung wie auf den Ads-Seiten (Ben: »alles sammeln, ich übernehme
+   das Risiko«): posthog-js mit Cookie/localStorage, Personenprofilen, Aufzeichnungen, Heatmaps, Autocapture.
    Anders als auf den Ads-Seiten lädt hier kein Google-Tag: SEO-Seiten melden nichts an Google Ads.
 
    Ereignisse: bk_landing_view, bk_scroll (tiefe 50/90), bk_booking_click, bk_gift_shop_click,
@@ -14,7 +14,6 @@
   'use strict';
   var projectToken = 'phc_yqTFHTEuhVjbJSFLvkw8cLeKj27bZqnyg9H8FyAbxrZU';
   var ingestionHost = 'https://eu.i.posthog.com';
-  var consentKey = 'bk_posthog_consent_v1';
   var params = new URLSearchParams(location.search);
   var messung = window.BK_MESSUNG || {};
 
@@ -22,27 +21,35 @@
     bereich: 'seo',
     seite: messung.seite || location.pathname,
     kanal: messung.kanal || 'unbekannt',
-    abweichung: !!messung.abweichung,
-    $geoip_disable: true,
-    $process_person_profile: false
+    abweichung: !!messung.abweichung
   };
   ['utm_campaign', 'utm_source', 'utm_medium', 'utm_content'].forEach(function (name) {
     var value = params.get(name);
     if (value && /^[\p{L}\p{N} _.-]{1,120}$/u.test(value)) context[name] = value;
   });
 
-  var visitId = null, gesendet = {};
+  var gesendet = {};
+  context.viewport = matchMedia('(max-width: 767px)').matches ? 'schmal' : 'breit';
+  /* Offizieller Lade-Schnipsel von posthog-js (Warteschlange, bis array.js geladen ist) */
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags on onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  window.posthog.init(projectToken, {
+    api_host: ingestionHost,
+    ui_host: 'https://eu.posthog.com',
+    persistence: 'localStorage+cookie',
+    person_profiles: 'always',
+    autocapture: true,
+    capture_pageview: true,
+    capture_pageleave: true,
+    capture_dead_clicks: true,
+    enable_heatmaps: true,
+    capture_performance: { web_vitals: true },
+    disable_session_recording: false,
+    session_recording: { maskAllInputs: true, recordCrossOriginIframes: false }
+  });
+  window.posthog.register(context);
   function capture(event, properties) {
-    if (!visitId) return;
-    var body = JSON.stringify({
-      api_key: projectToken, distinct_id: visitId, event: event,
-      timestamp: new Date().toISOString(),
-      properties: Object.assign({}, context, properties || {})
-    });
-    fetch(ingestionHost + '/i/v0/e/', {
-      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
-      headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true
-    }).catch(function () { /* Messung darf die Navigation nicht stören. */ });
+    /* immer window.posthog nehmen: nach dem Laden ersetzt das SDK den Platzhalter */
+    window.posthog.capture(event, properties || {}, { transport: 'sendBeacon' });
   }
   function einmal(event, properties) {
     var schluessel = event + (properties && properties.tiefe ? properties.tiefe : '');
@@ -51,31 +58,8 @@
     capture(event, properties);
   }
 
-  function readChoice() {
-    try { return localStorage.getItem(consentKey); } catch (e) { return null; }
-  }
-  function setActive(granted) {
-    if (!granted) { visitId = null; gesendet = {}; return; }
-    if (visitId) return;
-    visitId = crypto.randomUUID();
-    context.viewport = matchMedia('(max-width: 767px)').matches ? 'schmal' : 'breit';
-    capture('bk_landing_view');
-    pruefeScroll();
-  }
-  window.bkPostHog = {
-    needsChoice: function () { return readChoice() === null; },
-    choose: function (choice) {
-      try { localStorage.setItem(consentKey, choice); } catch (e) {}
-      setActive(choice === 'granted');
-    }
-  };
-  function restore() { setActive(readChoice() === 'granted'); }
-  window.addEventListener('storage', restore);
-  window.addEventListener('pageshow', function (e) { if (e.persisted) restore(); });
-
   /* Lesetiefe: wie weit kommen Besucher auf einer langen Anlass-Seite */
   function pruefeScroll() {
-    if (!visitId) return;
     var hoehe = document.documentElement.scrollHeight - innerHeight;
     if (hoehe <= 0) return;
     var anteil = scrollY / hoehe;
@@ -85,7 +69,7 @@
   addEventListener('scroll', pruefeScroll, { passive: true });
 
   document.addEventListener('click', function (e) {
-    if (!visitId || !e.isTrusted || !(e.target instanceof Element)) return;
+    if (!e.isTrusted || !(e.target instanceof Element)) return;
     var a = e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href') || '', event = null;
@@ -97,5 +81,6 @@
     if (event) einmal(event, { cta: a.dataset.cta || '' });
   });
 
-  restore();
+  capture('bk_landing_view');
+  pruefeScroll();
 })();
