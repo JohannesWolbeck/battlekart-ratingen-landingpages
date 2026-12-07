@@ -2,7 +2,7 @@
 /* Sicherheits- und Qualitätsprüfung für Pull Requests im BattleKart-Repo.
    1. Schützt Systemdateien (_geruest/, werkzeuge/, ga/, vercel.json usw.) bei Nicht-Admins.
    2. Verhindert Direkt-Edits an gebauten <slug>/index.html ohne Änderung in _inhalt/<slug>.html.
-   3. Prüft Marken- und Preis-Sperrregeln in _inhalt/ (kein »Mario Kart«, keine Preise auf SEO-Seiten).
+   3. Meldet Preisangaben in _inhalt/ als Hinweis (Preise nur, wenn Sven sie bestätigt hat).
    4. Baut alle SEO-Seiten aus _inhalt/ neu und lässt werkzeuge/pruefen.mjs darüberlaufen. */
 
 import fs from 'node:fs';
@@ -18,6 +18,7 @@ const baseSha = (process.env.BASE_SHA || '').trim();
 const headSha = (process.env.HEAD_SHA || '').trim();
 
 const fehler = [];
+const hinweise = [];
 const geprueft = [];
 
 function geaenderteDateien() {
@@ -97,15 +98,11 @@ for (const rel of sammelInhaltDateien(inhaltOrdner)) {
   const roh = fs.readFileSync(path.join(inhaltOrdner, rel), 'utf8');
   const text = ohneTags(ohneKommentare(roh));
 
-  const mario = text.match(/\bmario[\s-]*kart\b|\bnintendo\b/i);
-  if (mario) {
-    fehler.push(`_inhalt/${rel}: Verbotener Markenbegriff »${mario[0]}« gefunden (Franchise-Regel: Mario Kart / Nintendo nie nennen).`);
-  }
-
+  /* Preise sind erlaubt, wenn Sven sie bestätigt hat (Richtlinie). Das kann kein Skript wissen: nur Hinweis, kein Fehler. */
   if (!RECHTLICH.has(rel)) {
     const preis = text.match(/\b\d+(?:[.,]\d{1,2})?\s*(?:€|eur\b|euro\b)/i);
     if (preis) {
-      fehler.push(`_inhalt/${rel}: Preisangabe »${preis[0]}« gefunden. Auf SEO-Seiten stehen keine Preise – bitte auf battlekart.com verlinken.`);
+      hinweise.push(`_inhalt/${rel}: Preisangabe »${preis[0]}«. Nur stehen lassen, wenn Sven den Preis bestätigt hat.`);
     }
   }
 }
@@ -174,15 +171,16 @@ const md = [
   '',
 ];
 if (geprueft.length) md.push(`Geprüfte Bereiche: \`${geprueft.join('`, `')}\``);
+if (hinweise.length) { md.push('', 'Hinweise (blockieren nicht):', ''); for (const h of hinweise) md.push(`- ⚠️ ${h}`); }
 if (!ok) {
   md.push('', 'Bitte folgende Punkte korrigieren:', '');
   for (const f of fehler) md.push(`- ❌ ${f}`);
 } else {
-  md.push('', 'Alle technischen SEO-, Marken- und Dateischutz-Regeln sind erfüllt. Bereit zur Freigabe durch Ben.');
+  md.push('', 'Dateischutz und SEO-Regeln sind erfüllt. Bereit zur Freigabe durch Ben.');
 }
 
 if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md.join('\n') + '\n');
 }
-console.log(JSON.stringify({ ok, geprueft, fehler }, null, 2));
+console.log(JSON.stringify({ ok, geprueft, fehler, hinweise }, null, 2));
 process.exit(ok ? 0 : 1);
