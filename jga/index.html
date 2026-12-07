@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  GERÜST FÜR UNTERSEITEN (/<slug>/index.html) – nicht von Hand kopieren, sondern bauen lassen:
+    node werkzeuge/bauen.mjs --slug <slug> --quelle <tamys-datei.html>
+  Platzhalter in doppelten geschweiften Klammern: TITEL, BESCHREIBUNG, PFAD (z. B. /gutschein/), INHALT.
+  Kopf, Header, Footer, Buchungsleiste, Tracking und Einwilligung kommen immer von hier, aus Tamys Datei nur der Inhalt.
+  Tracking und Einwilligung sind aus index.html übernommen (Stand 28.10.2026): Änderungen dort hier nachziehen.
+-->
+<title>JGA Düsseldorf: Kart-Battle für eure Gruppe | BattleKart</title>
+<meta name="description" content="JGA in Düsseldorf: echte E-Karts in einer Videospiel-Welt, bis 12 Fahrer pro Rennen, Gruppenpreis ab 10. Mit Tagesablauf und Tipps für Düsseldorf.">
+<!-- Unterseiten sollen in die Google-Suche (anders als die Ads-Landingpage index.html mit noindex). -->
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://battlekart-ratingen.de/jga/">
+<meta name="theme-color" content="#0D0A18">
+<link rel="icon" type="image/png" href="/img/logo-bk.png">
+<meta property="og:title" content="JGA Düsseldorf: Kart-Battle für eure Gruppe | BattleKart">
+<meta property="og:description" content="JGA in Düsseldorf: echte E-Karts in einer Videospiel-Welt, bis 12 Fahrer pro Rennen, Gruppenpreis ab 10. Mit Tagesablauf und Tipps für Düsseldorf.">
+<meta property="og:url" content="https://battlekart-ratingen.de/jga/">
+<meta property="og:image" content="https://battlekart-ratingen.de/img/battlekart-strecke.webp">
+<meta property="og:locale" content="de_DE">
+
+<!-- Schriften lokal (DSGVO), Grobold steckt eingebettet in /css/seite.css -->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!-- ================= MESSUNG (seit 30.11.2026) =================
+  SEO-Seite: kein Google-Ads-Tag. Bereich »seo« steht fest, der Kanal kommt aus /js/kanal.js.
+  Eigener Zähler (ohne Cookies) läuft immer, PostHog erst nach »Akzeptieren«. -->
+<script src="/js/kanal.js" data-bereich="seo"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EntertainmentBusiness",
+  "name": "BattleKart Düsseldorf-Ratingen",
+  "image": "https://battlekart-ratingen.de/img/battlekart-strecke.webp",
+  "url": "https://www.battlekart.com/de/duesseldorf-ratingen",
+  "email": "info@duesseldorf-ratingen.battlekart.com",
+  "telephone": "+49 2102 445500",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Halskestraße 18",
+    "postalCode": "40880",
+    "addressLocality": "Ratingen",
+    "addressCountry": "DE"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 51.305046, "longitude": 6.836556 },
+  "sameAs": [
+    "https://www.battlekart.com/de/duesseldorf-ratingen",
+    "https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE"
+  ],
+  "parentOrganization": { "@type": "Organization", "name": "BattleKart Ratingen GmbH", "url": "https://battlekart-ratingen.de/ueber-uns/" }
+}
+</script>
+
+<!-- Gemeinsames CSS (Kopie aus index.html ohne Hero, Video und Preisrechner). Tamys <style> steht im Inhalt und gewinnt bei Gleichstand. -->
+<link rel="stylesheet" href="/css/seite.css">
+<!-- Menü (Kopfzeile wie battlekart.com, Fuß mit den eigenen Seiten), auch von /gutschein/ geladen -->
+<link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+
+<!-- SVG-Icons (wie index.html, nutzbar im Inhalt: <svg><use href="#i-cal"/></svg>) -->
+<!-- SVG-Icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-kart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3 14l2-5h6l2 3h5l3 2M11 9V6h3"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM6 2v3M10 2v3M14 2v3"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 1-4 0v-4l2-5h18l2 5v4a2 2 0 1 1-4 0"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+</svg>
+
+<!-- ================= HEADER (Ben, 30.11.2026): Logo zur eigenen Startseite (Gruppen & Anlässe), Menü mit den eigenen Seiten, »Tickets« (Online buchen, Preise & Öffnungszeiten auf battlekart.com, Gutschein; Ben 01.12.2026) und »Jetzt buchen«. bauen.mjs markiert die aktuelle Seite mit aria-current. Die Ads-Seiten unter /ga/ bleiben ohne Menü. ================= -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="BattleKart Düsseldorf-Ratingen, Startseite">
+      <img src="/img/logo-bk.png" alt="BattleKart" width="64" height="48">
+      <span>Düsseldorf-<br>Ratingen</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="/jga/" aria-current="page">JGA</a>
+      <a href="/teamevent/">Teamevent</a>
+      <a href="/geburtstag/">Geburtstag</a>
+      <a href="/ueber-uns/">Über uns</a>
+      <div class="nav__gruppe">
+        <button type="button" class="nav__auf" aria-expanded="false" aria-controls="nav-tickets">Tickets<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav__unter" id="nav-tickets">
+          <a class="js-book js-track" data-cta="nav_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Online buchen</a>
+          <a class="nav__extern js-track" data-cta="nav_preise" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise &amp; Öffnungszeiten</a>
+          <a href="/gutschein/">Gutschein</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone js-track" data-cta="header_phone" href="tel:+492102445500" aria-label="Anrufen: 02102 445500">
+        <svg><use href="#i-phone"/></svg><span class="txt">02102&nbsp;445500</span>
+      </a>
+      <a class="btn btn--sm btn--book js-book js-track" data-cta="header_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="nav" aria-expanded="false">Menü</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= INHALT (aus Tamys Datei, ohne Skripte, Header und Footer) ================= -->
+<main id="top">
+<section class="kopf" aria-labelledby="kopf-title">
+  <div class="wrap">
+    <div>
+      <h1 id="kopf-title">JGA bei Düsseldorf: <span class="hl">das Videospiel, in dem ihr selbst fahrt.</span></h1>
+      <p class="lead">Braut oder Bräutigam gegen den Rest: Bei BattleKart Düsseldorf-Ratingen fahrt ihr echte Elektro-Karts durch eine Spielwelt, die auf den Hallenboden projiziert wird. Mit Raketen, Nitro und Ölflecken, ohne Führerschein und ohne Vorkenntnisse.</p>
+      <div class="kopf__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+        <a class="js-track" data-cta="kopf_preise" href="#preise">Preise und Zeiten</a>
+      </div>
+    </div>
+    <img src="/img/battlecolor.webp" alt="Spieler färbt mit dem E-Kart Felder auf dem Hallenboden ein" width="1200" height="800" fetchpriority="high">
+    <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
+      <li><b>Bis 12</b><span>Fahrer pro Rennen</span></li>
+      <li><b>15 Min.</b><span>pro Spiel inkl. Ein- und Ausstieg</span></li>
+      <li><b>ab 1,45 m</b><span>Körpergröße, kein Mindestalter</span></li>
+      <li><b>0</b><span>Führerschein oder Erfahrung nötig</span></li>
+      <li><b>Bis 3</b><span>Spielmodi pro Buchung</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="spiele-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="spiele-title">Drei Spiele für euren JGA.</h2>
+      <p class="lead">BattleKart hat sechs Spielmodi. Pro Buchung wählt ihr bis zu drei davon. Diese passen gut, wenn eine Gruppe gegeneinander antritt.</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <h3>BattleRace</h3>
+        <p>Rennen mit Raketen, Nitro und Ölflecken. Der Klassiker, wenn alle die Braut oder den Bräutigam jagen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <h3>BattleFoot</h3>
+        <p>Fußball mit Karts, Team gegen Team.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <h3>BattleVirus</h3>
+        <p>Alle gegen das Virus. Nur als Team zu stoppen.</p>
+      </article>
+    </div>
+    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, legt die bis zu drei Spielmodi fest. In der Buchung seht ihr, ob ein Slot noch frei ist.</span></p>
+    <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich. Ihr gebt Gas, bremst und lenkt selbst über die virtuelle Strecke.</span></p>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="ablauf-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ablauf-title">So läuft euer JGA ab.</h2>
+    </div>
+    <div class="onsite">
+      <ul class="info-list">
+        <li>
+          <svg><use href="#i-cal"/></svg>
+          <div><h3>Online buchen</h3><p>Datum, Uhrzeit und Spielerzahl wählt ihr in der Buchung. Am Wochenende lohnt es sich, früh zu buchen.</p></div>
+        </li>
+        <li>
+          <svg><use href="#i-kart"/></svg>
+          <div><h3>Bis 12 Fahrer pro Rennen</h3><p>Seid ihr mehr als 12, verteilt ihr euch auf mehrere Spiele. Wer gerade nicht fährt, schaut aus der Halle oder vom Gastrobereich zu.</p></div>
+        </li>
+        <li>
+          <svg><use href="#i-clock"/></svg>
+          <div><h3>15 Minuten pro Spiel</h3><p>Ein- und Ausstieg sind darin enthalten. Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.</p></div>
+        </li>
+        <li>
+          <svg><use href="#i-shield"/></svg>
+          <div><h3>Kein Helm, kein Führerschein</h3><p>Kurze Einweisung, Gurt an, los. Die Karts bremsen vor einem Zusammenstoß in der Regel von selbst.</p></div>
+        </li>
+        <li>
+          <svg><use href="#i-check"/></svg>
+          <div><h3>Outfit</h3><p>Bequeme Kleidung und feste, geschlossene Schuhe. Schleier, Schärpen und alles, was aus dem Kart flattern kann, bleibt während der Fahrt draußen. Die Karts wirbeln etwas Staub auf.</p></div>
+        </li>
+        <li>
+          <svg><use href="#i-cup"/></svg>
+          <div><h3>Getränke und Snacks</h3><p>Kalte und heiße Getränke gibt es vor Ort, dazu eine kleine Auswahl an Speisen.</p></div>
+        </li>
+      </ul>
+      <div class="card prices" id="preise">
+        <h3>Was kostet der JGA?</h3>
+        <p class="prices__note">Ein Spiel dauert 15 Minuten und wird pro Person berechnet. Ab 10 Personen gilt der Gruppenpreis, die Buchung berechnet ihn von selbst. Die aktuellen Preise und die Öffnungszeiten stehen bei BattleKart Düsseldorf-Ratingen auf battlekart.com.</p>
+        <a class="prices__link js-track" data-cta="preise_center" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise und Öffnungszeiten ansehen</a><br>
+        <a class="btn btn--book js-book js-track" data-cta="preise_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="planung-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="planung-title">Den JGA-Tag in Düsseldorf planen.</h2>
+    </div>
+    <div class="text">
+      <p><strong>Nachmittags fahren, abends feiern.</strong> Bucht das Kart-Battle am Nachmittag. Dann seid ihr danach noch früh genug in Düsseldorf, ob in der Altstadt, am Rheinufer oder beim Essen mit der ganzen Gruppe.</p>
+      <p><strong>Alle gegen Braut oder Bräutigam.</strong> Ob Männer- oder Mädels-JGA: Im BattleRace jagt die Gruppe die Hauptperson. Wer sie überholt, darf die nächste Aufgabe des Tages stellen. Schärpe und Schleier kommen nach der Fahrt fürs Foto wieder dran.</p>
+      <p><strong>Aufgaben für zwischendurch.</strong> Ein Startspruch vor dem ersten Rennen, eine Siegerrede nach dem letzten, ein Gruppenfoto mit allen Fahrern.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section vertrauen" aria-labelledby="vertrauen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="vertrauen-title">5,0 Sterne bei Google.</h2>
+      <p class="lead">77 Bewertungen, drei davon:</p>
+    </div>
+    <div class="stimmen">
+      <blockquote class="card stimme"><p>„Endlich gibt's in Ratingen mal was Cooles! Kart fahren aber next Level! Das hat eine riesen Spaß gemacht! Verschiedene Spiele gibt's zur Auswahl und auch für Anfänger geeignet!“</p><footer>Olivia K., Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Selten soviel Spaß gehabt und die Leute vor Ort sind total nett und erklären alles super! Unbedingt einen Ausflug wert!“</p><footer>Christina O., Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Die Anlage ist brandneu, supermodern und wirklich toll gestaltet. Neben der Kartstrecke gibt es zum Beispiel auch Airhockey und einen Kicker […]. Parkplätze sind kostenlos direkt vor der Halle.“</p><footer>Alexander, Oktober 2026</footer></blockquote>
+    </div>
+    <p class="vertrauen__fuss"><a class="js-track" data-cta="vertrauen_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener">Alle Bewertungen bei Google lesen</a></p>
+    <div class="reels">
+      <h3 class="reels__titel">Folgt uns auf Instagram, TikTok und Facebook.</h3>
+      <ul class="reels__liste">
+        <li><a class="reel js-track" data-cta="reel_instagram" href="https://www.instagram.com/p/DgPfsvCtUp0/" target="_blank" rel="noopener"><img src="/img/reels/DgPfsvCtUp0.webp" width="540" height="960" alt="Video auf Instagram: DU UND DEINE FREUNDESGRUPPE DIESEN WINTER?" loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>
+        <li><a class="reel js-track" data-cta="reel_tiktok" href="https://www.tiktok.com/@battlekart_dus_ratingen/video/7703612444459027744" target="_blank" rel="noopener"><img src="/img/reels/7703612444459027744.webp" width="540" height="960" alt="Video auf TikTok: Kartfahren mitten im Videospiel Die Strecke leuchtet unter dir, du sammelst Power-ups und kämpfst in verschiedenen Spielmodi gegen deine Freunde." loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>
+        <li><a class="reel js-track" data-cta="reel_tiktok" href="https://www.tiktok.com/@battlekart_dus_ratingen/video/7703972529785834785" target="_blank" rel="noopener"><img src="/img/reels/7703972529785834785.webp" width="540" height="960" alt="Video auf TikTok: Welcher Fahrer bist du?" loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>
+        <li><a class="reel js-track" data-cta="reel_instagram" href="https://www.instagram.com/p/DfXZVJYivX0/" target="_blank" rel="noopener"><img src="/img/reels/7704715695711407393.webp" width="540" height="960" alt="Video auf Instagram: Erwartung vs. Realität - jeder kennt's" loading="lazy" decoding="async"><span class="reel__play"><svg><use href="#i-play"/></svg></span></a></li>
+      </ul>
+      <ul class="reels__kanaele">
+        <li><a class="btn btn--ghost js-track" data-cta="social_instagram" href="https://www.instagram.com/battlekart_dus_ratingen/" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg>Instagram</a></li>
+        <li><a class="btn btn--ghost js-track" data-cta="social_tiktok" href="https://www.tiktok.com/@battlekart_dus_ratingen" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>TikTok</a></li>
+        <li><a class="btn btn--ghost js-track" data-cta="social_facebook" href="https://www.facebook.com/profile.php?id=61594739951197" target="_blank" rel="noopener"><svg><use href="#i-facebook"/></svg>Facebook</a></li>
+      </ul>
+    </div>
+    <p class="vertrauen__betreiber">BattleKart Düsseldorf-Ratingen ist ein Center der belgischen Marke BattleKart. Betrieben wird es von der BattleKart Ratingen GmbH. Dahinter steht das Team von Sven Mußmann, das in Minden auch die Spielewelt Mindocino und den Trampolinpark MegaBounce führt. <a href="/ueber-uns/">Wer hinter der Halle steht</a></p>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="ort-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ort-title">In Ratingen, östlich des Rheins.</h2>
+    </div>
+    <div class="onsite">
+      <div class="text">
+        <p>BattleKart Düsseldorf-Ratingen liegt in Ratingen, nordöstlich von Düsseldorf. Aus Düsseldorf, Duisburg, Mülheim und Essen kommt ihr an, ohne den Rhein zu überqueren.</p>
+        <p>Die Halle wurde im Oktober 2026 eröffnet. Karts und Technik sind entsprechend neu. Direkt vor der Halle gibt es kostenlose Parkplätze.</p>
+        <p>Alles zum Center, zu Preisen und Öffnungszeiten steht bei <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen</a> auf battlekart.com.</p>
+      </div>
+      <div class="card map-card">
+        <address>
+          <b>BattleKart Düsseldorf-Ratingen</b>
+          Halskestraße 18<br>40880 Ratingen
+        </address>
+        <p class="meta">Fragen zum JGA? <a class="js-track" data-cta="ort_phone" href="tel:+492102445500">02102&nbsp;445500</a> oder <a href="mailto:info@duesseldorf-ratingen.battlekart.com">E-Mail</a></p>
+        <div class="row">
+          <a class="btn btn--ghost js-track" data-cta="ort_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <h2 id="faq-title">Häufige Fragen zum JGA</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Wie viele Personen können beim JGA mitfahren?</summary>
+        <p>Bis zu 12 Spieler fahren gleichzeitig. Größere Gruppen verteilen sich auf mehrere Spiele. Ab 10 Personen gilt der Gruppenpreis. Wollt ihr die Halle für euch allein, fragt die exklusive Nutzung per Telefon oder E-Mail an.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert ein Spiel?</summary>
+        <p>Ein Spiel dauert 15 Minuten, Ein- und Ausstieg eingerechnet. Kommt etwas früher, vor der ersten Fahrt gibt es eine kurze Einweisung.</p>
+      </details>
+      <details>
+        <summary>Braucht jemand Erfahrung oder einen Führerschein?</summary>
+        <p>Nein. Die Steuerung ist einfach und wird vor Ort erklärt. BattleKart ist für Anfänger und Fortgeschrittene geeignet.</p>
+      </details>
+      <details>
+        <summary>Darf jeder aus der Gruppe mitfahren?</summary>
+        <p>Jeder ab 1,45 m Körpergröße. Ein Mindestalter gibt es nicht. Mit Brille oder Kontaktlinsen zu fahren ist kein Problem.</p>
+      </details>
+      <details>
+        <summary>Wie viele Spiele sollten wir für den JGA buchen?</summary>
+        <p>Mit zwei oder drei Spielen hintereinander kommt jeder Modus einmal dran und es gibt eine Revanche. Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.</p>
+      </details>
+      <details>
+        <summary>Darf die Braut oder der Bräutigam verkleidet fahren?</summary>
+        <p>Ja, solange nichts aus dem Kart flattern kann. Schleier, Schärpen und lose Kostümteile legt ihr für die Fahrt ab. Feste, geschlossene Schuhe sind Pflicht.</p>
+      </details>
+      <details>
+        <summary>Was ziehen wir an?</summary>
+        <p>Bequeme Kleidung und festes Schuhwerk. Offene Schuhe dürfen nicht getragen werden. Kleidung und Accessoires, die während der Fahrt aus dem Kart flattern können, legt ihr vorher ab.</p>
+      </details>
+      <details>
+        <summary>Gibt es Getränke und Essen?</summary>
+        <p>Ja. Es gibt kalte und heiße Getränke und eine kleine Auswahl an Speisen.</p>
+      </details>
+      <details>
+        <summary>Können Gäste zuschauen, die nicht fahren?</summary>
+        <p>Ja. Vom Gastrobereich hat man einen guten Blick auf die Strecke, auch in der Halle gibt es einen Platz zum Zuschauen.</p>
+      </details>
+      <details>
+        <summary>Müssen wir vorher buchen?</summary>
+        <p>Wir empfehlen immer die Onlinebuchung, besonders am Wochenende und für Gruppen. Bei Verspätung kann die Teilnahme je nach Auslastung nicht garantiert werden.</p>
+      </details>
+    </div>
+    <p class="book-hint" style="text-align:center">Weitere Antworten stehen in den <a href="https://www.battlekart.com/de/duesseldorf-ratingen#faqs">Fragen und Antworten auf der Center-Seite</a>.</p>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="mehr-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="mehr-title">Auch für</h2>
+    </div>
+    <div class="occasions occasions--more">
+      <article class="card occ">
+        <h3>Teamevent</h3>
+        <p>Firmenevent, Betriebsausflug oder Weihnachtsfeier, vom kleinen Team bis über 100 Teilnehmer.</p>
+        <a class="link" href="/teamevent/">Teamevent planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Geburtstag</h3>
+        <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi.</p>
+        <a class="link" href="/geburtstag/">Geburtstag feiern <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Gutschein</h3>
+        <p>Ein Rennen verschenken. Betrag frei wählbar, sofort als PDF per E-Mail.</p>
+        <a class="link" href="/gutschein/">Gutschein verschenken <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section final" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 id="final-title">Wer zuerst bucht, <span class="hl">wählt die Spiele.</span></h2>
+    <p class="lead">Datum, Uhrzeit und Spielmodi legt ihr selbst fest. Für Gruppen und am Wochenende lohnt es sich, früh zu buchen.</p>
+    <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Wie viele Personen können beim JGA mitfahren?", "acceptedAnswer": { "@type": "Answer", "text": "Bis zu 12 Spieler fahren gleichzeitig. Größere Gruppen verteilen sich auf mehrere Spiele. Ab 10 Personen gilt der Gruppenpreis. Die exklusive Nutzung der Halle gibt es auf Anfrage." } },
+    { "@type": "Question", "name": "Wie lange dauert ein Spiel?", "acceptedAnswer": { "@type": "Answer", "text": "Ein Spiel dauert 15 Minuten, Ein- und Ausstieg eingerechnet. Vor der ersten Fahrt gibt es eine kurze Einweisung." } },
+    { "@type": "Question", "name": "Braucht jemand Erfahrung oder einen Führerschein?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Steuerung ist einfach und wird vor Ort erklärt." } },
+    { "@type": "Question", "name": "Darf jeder aus der Gruppe mitfahren?", "acceptedAnswer": { "@type": "Answer", "text": "Jeder ab 1,45 m Körpergröße. Ein Mindestalter gibt es nicht." } },
+    { "@type": "Question", "name": "Wie viele Spiele sollten wir für den JGA buchen?", "acceptedAnswer": { "@type": "Answer", "text": "Mit zwei oder drei Spielen hintereinander kommt jeder Modus einmal dran und es gibt eine Revanche. Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu." } },
+    { "@type": "Question", "name": "Darf die Braut oder der Bräutigam verkleidet fahren?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, solange nichts aus dem Kart flattern kann. Schleier, Schärpen und lose Kostümteile werden für die Fahrt abgelegt. Feste, geschlossene Schuhe sind Pflicht." } },
+    { "@type": "Question", "name": "Was ziehen wir an?", "acceptedAnswer": { "@type": "Answer", "text": "Bequeme Kleidung und festes Schuhwerk. Offene Schuhe dürfen nicht getragen werden. Kleidung und Accessoires, die aus dem Kart flattern können, werden vorher abgelegt." } },
+    { "@type": "Question", "name": "Gibt es Getränke und Essen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Es gibt kalte und heiße Getränke und eine kleine Auswahl an Speisen." } },
+    { "@type": "Question", "name": "Können Gäste zuschauen, die nicht fahren?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Vom Gastrobereich hat man einen guten Blick auf die Strecke, auch in der Halle gibt es einen Platz zum Zuschauen." } },
+    { "@type": "Question", "name": "Müssen wir vorher buchen?", "acceptedAnswer": { "@type": "Answer", "text": "Die Onlinebuchung wird immer empfohlen, besonders am Wochenende und für Gruppen." } }
+  ]
+}
+</script>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <p>BattleKart Düsseldorf-Ratingen, Halskestraße 18, 40880 Ratingen</p>
+    <nav class="footer__anlaesse" aria-label="Anlässe">
+      <a href="/jga/">JGA</a>
+      <a href="/teamevent/">Teamevent</a>
+      <a href="/geburtstag/">Geburtstag</a>
+      <a href="/gutschein/">Gutschein</a>
+      <a href="/ueber-uns/">Über uns</a>
+      <a href="/ratgeber/">Ratgeber</a>
+    </nav>
+    <!-- Seit 30.11.2026 eigenes Impressum und eigener Datenschutz (Betreiber BattleKart Ratingen GmbH, Angaben von Johannes 03.12.2026), AGB der Buchung bleiben bei battlekart.com. -->
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+      <a href="https://www.battlekart.com/de/terms" target="_blank" rel="noopener">AGB</a>
+      <a href="#" data-consent-open>Cookie-Einstellungen</a>
+      <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen auf battlekart.com</a>
+      <!-- Rücklink Pflicht für den Eintrag bei alles-zur-freizeit.de (ID 3702, Ben 03.12.2026). Nicht entfernen. -->
+      <a href="https://www.alles-zur-freizeit.de/betrieb/battlekart-duesseldorf-ratingen-3702">BattleKart bei Alles zur Freizeit</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ================= MOBILE BUCHUNGSLEISTE ================= -->
+<div class="bookbar" id="bookbar">
+  <a class="icon-btn js-track" data-cta="bar_phone" href="tel:+492102445500" aria-label="Anrufen"><svg><use href="#i-phone"/></svg></a>
+  <button type="button" class="icon-btn infos-knopf" aria-controls="infos-feld" aria-expanded="false" aria-label="Quick Infos"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></g></svg></button>
+  <a class="btn btn--book js-book js-track" data-cta="bar_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+</div>
+
+<script>
+/* =========================================================
+   BattleKart Düsseldorf-Ratingen – Unterseiten
+   Wie index.html: Klick-IDs an Buchungslinks, dataLayer, eigener Zähler mit Bereich/Kanal (ohne Google-Ads-Tag),
+   Header + Buchungsleiste, Öffnungszeiten. Bewusst NICHT: Preisrechner, Preis-Tabs,
+   Anlass-Varianten (?anlass=), Hero-Video, Event-Hinweis.
+   Der Inhalt kommt frei von Tamy, deshalb prüft jeder Teil, ob seine Elemente da sind.
+   ========================================================= */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var seite = location.pathname;   // z. B. "/gutschein/"
+
+  /* ---------- Google-Ads-Klick-IDs & UTMs an die Buchungsseite weiterreichen ---------- */
+  var KEEP = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var pass = KEEP.filter(function (k) { return q.get(k); });
+  if (pass.length) {
+    document.querySelectorAll('a.js-book').forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        pass.forEach(function (k) { u.searchParams.set(k, q.get(k)); });
+        a.href = u.toString();
+      } catch (e) {}
+    });
+  }
+
+  /* ---------- Klick-Events in den dataLayer (welcher Knopf, welche Seite) ---------- */
+  window.dataLayer = window.dataLayer || [];
+  document.querySelectorAll('.js-track').forEach(function (a) {
+    a.addEventListener('click', function () {
+      window.dataLayer.push({ event: 'lp_cta_click', lp_cta: a.dataset.cta || '', lp_seite: seite });
+    });
+  });
+
+
+  /* ---------- Eigener Zähler ohne Cookies (Dashboard reports.plaseo.de/battlekart) ----------
+     Wie index.html: speichert nichts im Browser, schickt keine Klick-ID, der Server legt nur Summen je Tag ab.
+     SEITE: Die Annahmestelle (reports.plaseo.de/eingang/klick) hat kein Feld für die Seite. Sie unterscheidet
+     nur über »anlass« (leer = Startseite, sonst die ?anlass=-Variante der Anzeige). Unterseiten schicken deshalb
+     ihren Pfad als anlass, z. B. "/gutschein/", und landen so nicht in den Zahlen der Startseite. */
+  var ZAEHLER = 'https://reports.plaseo.de/eingang/klick';
+  function quelle() {
+    if (q.get('utm_source')) return q.get('utm_source');
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) return 'google';
+    var r = document.referrer;
+    if (!r) return 'direkt';
+    try { r = new URL(r).hostname; } catch (e) { return 'verweis'; }
+    if (/(^|\.)google\./.test(r)) return 'google-suche';
+    if (/instagram|facebook|tiktok/.test(r)) return 'social';
+    if (/battlekart\.com$/.test(r)) return 'battlekart.com';
+    return r === location.hostname ? 'intern' : 'verweis';
+  }
+  var herkunft = quelle();
+  /* Echtheit: automatisierte Browser zählen nicht. Jede Aktion zählt höchstens einmal je Seitenaufruf. */
+  var robot = navigator.webdriver === true, schonGezaehlt = {};
+  var M = window.BK_MESSUNG || {};   /* aus /js/kanal.js */
+  function zaehle(art, cta) {
+    if (robot || schonGezaehlt[art]) return;
+    schonGezaehlt[art] = true;
+    try {
+      var d = JSON.stringify({ art: art, cta: cta || '', quelle: herkunft, kampagne: q.get('utm_campaign') || '',
+        gruppe: q.get('utm_content') || '', keyword: q.get('utm_term') || '', anlass: seite,
+        gclid: (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) ? 1 : 0,
+        bereich: M.bereich, seite: M.seite, kanal: M.kanal });
+      if (navigator.sendBeacon) navigator.sendBeacon(ZAEHLER, new Blob([d], { type: 'text/plain' }));
+      else fetch(ZAEHLER, { method: 'POST', body: d, keepalive: true, mode: 'no-cors' });
+    } catch (e) {}
+  }
+  zaehle('besuch');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !e.isTrusted) return;
+    var href = a.getAttribute('href') || '', art = null;
+    if (a.classList.contains('js-book')) art = 'buchen';
+    else if (href.indexOf('tel:') === 0) art = 'anruf';
+    else if (href.indexOf('formulier-b2b') > -1) art = 'anfrage';
+    else if (href.indexOf('google.com/maps') > -1) art = 'route';
+    else if (href.indexOf('giftcards') > -1) art = 'gutschein';
+    else if (href.indexOf('mailto:') === 0) art = 'mail';
+    if (art) zaehle(art, a.dataset.cta);
+  });
+
+  /* ---------- Menü auf schmalen Bildschirmen auf- und zuklappen ---------- */
+  var navToggle = $('nav-toggle'), kopf = $('header');
+  if (navToggle && kopf) navToggle.addEventListener('click', function () {
+    navToggle.setAttribute('aria-expanded', String(kopf.classList.toggle('nav-open')));
+  });
+
+  /* ---------- Header + mobile Buchungsleiste ---------- */
+  /* Ohne Hero erscheint die Leiste nach einer halben Bildschirmhöhe. Hat der Inhalt einen #hero-cta
+     (wie die Startseite), erscheint sie wie dort, sobald diese Buttons aus dem Bild gescrollt sind. */
+  var header = $('header'), bar = $('bookbar'), heroCta = $('hero-cta');
+  function onScroll() {
+    if (header) header.classList.toggle('is-solid', window.scrollY > 24);
+    if (bar) bar.classList.toggle('is-visible', heroCta ? heroCta.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight * 0.5);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ---------- Öffnungszeiten: "Heute geöffnet bis …" (Uhrzeit Europe/Berlin) ----------
+   Füllt im Inhalt <span id="today-open"></span> bzw. <span id="hero-open"></span>, wenn vorhanden (wie index.html). */
+(function () {
+  // 0 = Sonntag … 6 = Samstag: [öffnet, schließt] in Stunden (Google-Profil, Stand 01.12.2026; gleiche Zeiten in /js/infos.js)
+  var OPEN = { 0: [10, 21], 1: null, 2: [15, 21], 3: [15, 21], 4: [15, 21], 5: [15, 22], 6: [10, 22] };
+  var a = document.getElementById('hero-open'), b = document.getElementById('today-open');
+  if (!a && !b) return;
+  var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+  var o = OPEN[now.getDay()], h = now.getHours() + now.getMinutes() / 60, txt = '';
+  if (o && h >= o[0] && h < o[1]) txt = 'Heute geöffnet bis ' + o[1] + ' Uhr · ';
+  else if (o && h < o[0]) txt = 'Heute ab ' + o[0] + ' Uhr geöffnet · ';
+  if (!txt) return;
+  if (a) a.textContent = txt;
+  if (b) { b.textContent = txt.replace(' · ', '') + ' · '; b.style.fontWeight = '800'; }
+})();
+</script>
+
+<script>
+/* ---------- Video im Seitenkopf (<div class="kopf__video" data-video="…">, seit 30.11.2026) ----------
+   Wie auf den Ads-Seiten: lädt nur, wenn das Gerät es verträgt (kein Datensparmodus, kein 2G, keine reduzierte Bewegung).
+   Breite Bildschirme starten sofort, schmale nach dem ersten Scrollen; der Knopf startet immer, Tippen pausiert. */
+(function () {
+  var box = document.querySelector('.kopf__video[data-video]');
+  if (!box) return;
+  var c = navigator.connection || {};
+  var sparen = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn = box.querySelector('.clip-play'), v = null;
+  function abspielen() {
+    if (v) { if (v.paused) v.play().catch(function () {}); return; }
+    var img = box.querySelector('img'), bild = box.querySelector('picture') || img;
+    v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; if (img) v.poster = img.currentSrc || img.src;
+    var breit = !matchMedia('(max-width: 720px)').matches && box.getAttribute('data-video-breit');
+    v.src = breit || box.getAttribute('data-video');
+    v.addEventListener('canplay', function () { if (bild) bild.replaceWith(v); v.play().catch(function () {}); }, { once: true });
+    var symbol = btn && btn.querySelector('use');
+    v.addEventListener('playing', function () { box.classList.add('is-playing'); if (btn) btn.setAttribute('aria-label', 'Video pausieren'); if (symbol) symbol.setAttribute('href', '#i-pause'); });
+    v.addEventListener('pause', function () { box.classList.remove('is-playing'); if (btn) btn.setAttribute('aria-label', 'Video abspielen'); if (symbol) symbol.setAttribute('href', '#i-play'); });
+    v.load();
+  }
+  /* Knopf schaltet um: Tastatur-Nutzer können das laufende Video so auch anhalten */
+  if (btn) btn.addEventListener('click', function (e) { e.stopPropagation(); if (v && !v.paused) v.pause(); else abspielen(); });
+  box.addEventListener('click', function () { if (v && !v.paused) v.pause(); });
+  if (sparen) return;
+  if (!matchMedia('(max-width: 720px)').matches) { abspielen(); return; }
+  function onScroll() {
+    if (window.scrollY < 40) return;
+    window.removeEventListener('scroll', onScroll);
+    abspielen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<script>
+/* ---------- Startseite (seit 30.11.2026): mitlaufende Anlass-Leiste, Gruppenplaner, Spielmodi-Wähler ----------
+   Jeder Teil prüft, ob seine Elemente da sind. Ohne JavaScript bleibt alles lesbar (Leiste = Sprunglinks,
+   Planer = Faustregel im Text, Spielmodi = alle sechs untereinander). */
+(function () {
+  /* Anlass-Leiste: markiert den Abschnitt, der gerade im Bild ist */
+  var leiste = document.querySelector('.anlass-leiste');
+  if (leiste && 'IntersectionObserver' in window) {
+    var links = {};
+    leiste.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var beob = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        var a = links[e.target.id];
+        if (a) a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) beob.observe(el); });
+  }
+
+  /* Gruppenplaner: bis 12 Fahrer pro Rennen, 15 Minuten pro Spiel. Keine Preise. */
+  var personen = document.getElementById('planer-personen');
+  if (personen) {
+    var $ = function (id) { return document.getElementById(id); };
+    function zeit(min) { var h = Math.floor(min / 60), m = min % 60; return h ? h + ' Std.' + (m ? ' ' + m + ' Min.' : '') : m + ' Min.'; }
+    function rechnen() {
+      var p = +personen.value, sp = +(document.querySelector('input[name="planer-spiele"]:checked') || { value: 2 }).value;
+      var gruppen = Math.ceil(p / 12), groesse = Math.ceil(p / gruppen);
+      $('planer-personen-wert').textContent = p;
+      $('planer-gruppen').textContent = gruppen;
+      $('planer-gruppen-text').textContent = gruppen === 1 ? 'Gruppe, alle fahren zusammen' : 'Gruppen à bis zu ' + groesse + ' Fahrer, abwechselnd';
+      $('planer-fahrzeit').textContent = zeit(sp * 15);
+      $('planer-gesamt').textContent = zeit(gruppen * sp * 15);
+      $('planer-balken').style.width = Math.min(100, Math.max(8, gruppen * sp * 15 / 1.8)) + '%';
+      $('planer-hinweis').textContent = sp >= 2
+        ? 'Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.'
+        : (gruppen > 1 ? 'Wer gerade nicht fährt, schaut hinter der Glasfront zu oder spielt Airhockey und Kicker.' : 'Mit zwei oder drei Spielen kommt jeder Modus einmal dran.');
+      var gross = p > 36;
+      /* Ein Hauptknopf, daneben ein schlichter Link (wie im Seitenkopf): bis 36 Personen Buchen, darüber Anfrage */
+      $('planer-book').className = 'js-book js-track ' + (gross ? 'planer__link' : 'btn btn--book ist-haupt');
+      $('planer-anfrage').className = 'js-track ' + (gross ? 'btn btn--book ist-haupt' : 'planer__link');
+    }
+    personen.addEventListener('input', rechnen);
+    document.querySelectorAll('input[name="planer-spiele"]').forEach(function (r) { r.addEventListener('change', rechnen); });
+    rechnen();
+  }
+
+  /* Spielmodi-Wähler: Tabs mit Pfeiltasten */
+  var modi = document.getElementById('modi');
+  if (modi) {
+    var tabs = [].slice.call(modi.querySelectorAll('[role="tab"]'));
+    function zeige(tab, fokus) {
+      tabs.forEach(function (t) {
+        var an = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(an)); t.tabIndex = an ? 0 : -1;
+        if (panel) panel.hidden = !an;
+        if (an && panel) { var img = panel.querySelector('img'); if (img) img.loading = 'eager'; }
+      });
+      if (fokus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { zeige(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); zeige(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+    modi.classList.add('modi--js');
+    zeige(tabs[0]);
+  }
+})();
+</script>
+
+<script>
+/* ---------- Hero-Video der Startseite, 1:1 wie /ga/kart/: lädt nur, wenn das Gerät es verträgt.
+   Desktop: Hintergrund im Hero, startet sofort. Handy: eigener Block unter dem Hero mit Play-Knopf;
+   startet nach einem kleinen Scroll von selbst oder sofort per Knopf, Tippen aufs laufende Video pausiert. ---------- */
+(function () {
+  var hero = document.getElementById('hero-media'), clip = document.getElementById('hero-clip');
+  if (!hero && !clip) return;
+  var c = navigator.connection || {};
+  var sparen = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start(box, src) {
+    var img = box.querySelector('img'), v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; if (img) v.poster = img.currentSrc || img.src;
+    v.src = src;
+    v.addEventListener('canplay', function () { if (img) img.replaceWith(v); else box.insertBefore(v, box.firstChild); v.play().catch(function () {}); }, { once: true });
+    v.load();
+    return v;
+  }
+  if (!matchMedia('(max-width: 720px)').matches) {
+    var hsrc = hero && hero.getAttribute('data-video');
+    if (hero && hsrc && !sparen) start(hero, hsrc);
+    return;
+  }
+  if (!clip) return;
+  var frame = clip.querySelector('.hero-clip__frame'), btn = document.getElementById('clip-play');
+  var src = clip.getAttribute('data-video'), v = null;
+  function abspielen() {
+    if (!v) {
+      v = start(frame, src);
+      v.addEventListener('playing', function () { clip.classList.add('is-playing'); btn.setAttribute('aria-label', 'Video pausieren'); });
+      v.addEventListener('pause', function () { clip.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Video abspielen'); });
+    } else if (v.paused) {
+      v.play().catch(function () {});
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); if (v && !v.paused) v.pause(); else abspielen(); });
+  frame.addEventListener('click', function () { if (v && !v.paused) v.pause(); });
+  if (sparen) return;
+  function onScroll() {
+    if (window.scrollY < 40) return;
+    window.removeEventListener('scroll', onScroll);
+    abspielen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<script src="/js/posthog-seo.js"></script>
+<script src="/js/infos.js" defer></script>
+<!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
+  <p>Dürfen wir mit PostHog (EU-Server, ohne Cookies) auswerten, wie diese Seite genutzt wird? <a href="/datenschutz/#posthog">Mehr</a></p>
+  <div class="consent__btns">
+    <button type="button" data-consent="denied">Ablehnen</button>
+    <button type="button" data-consent="granted">Akzeptieren</button>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('consent');
+  if (!box) return;
+  var ph = window.bkPostHog;
+  if (ph && ph.needsChoice()) box.hidden = false;
+  box.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-consent');
+      if (ph) ph.choose(v);
+      box.hidden = true;
+    });
+  });
+  document.querySelectorAll('[data-consent-open]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); box.hidden = false; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "stand": "2026-11-30",
+  "quelle": "Google-Profil BattleKart Düsseldorf-Ratingen (placeId ChIJm8oliZbJuEcRxrACm8RJ8fE), abgerufen 30.11.2026",
+  "sterne": "5,0",
+  "anzahl": 77,
+  "betreiber": "BattleKart Düsseldorf-Ratingen ist ein Center der belgischen Marke BattleKart. Betrieben wird es von der BattleKart Ratingen GmbH. Dahinter steht das Team von Sven Mußmann, das in Minden auch die Spielewelt Mindocino und den Trampolinpark MegaBounce führt. <a href=\"/ueber-uns/\">Wer hinter der Halle steht</a>",
+  "zitate": {
+    "sonja": {
+      "name": "Sonja B.",
+      "monat": "November 2026",
+      "text": "Wir waren als Team gestern bei Battle Kart Ratingen und wir haben ein super Event geboten bekommen. […] Das Personal ist unschlagbar und haben den Abend perfekt gemacht."
+    },
+    "mo": {
+      "name": "Mo G.",
+      "monat": "Oktober 2026",
+      "text": "Wir waren mit unserem Team dort und hatten richtig viel Spaß! […] Deshalb haben wir direkt wieder gebucht – diesmal für unsere Weihnachtsfeier!"
+    },
+    "steffen": {
+      "name": "Steffen F.",
+      "monat": "November 2026",
+      "text": "Was ein riesen Spaß. Sehr zu empfehlen als Team-, Mannschafts- oder Firmenevent."
+    },
+    "alexander": {
+      "name": "Alexander",
+      "monat": "Oktober 2026",
+      "text": "Die Anlage ist brandneu, supermodern und wirklich toll gestaltet. Neben der Kartstrecke gibt es zum Beispiel auch Airhockey und einen Kicker […]. Parkplätze sind kostenlos direkt vor der Halle."
+    },
+    "christina": {
+      "name": "Christina O.",
+      "monat": "Oktober 2026",
+      "text": "Selten soviel Spaß gehabt und die Leute vor Ort sind total nett und erklären alles super! Unbedingt einen Ausflug wert!"
+    },
+    "olivia": {
+      "name": "Olivia K.",
+      "monat": "Oktober 2026",
+      "text": "Endlich gibt's in Ratingen mal was Cooles! Kart fahren aber next Level! Das hat eine riesen Spaß gemacht! Verschiedene Spiele gibt's zur Auswahl und auch für Anfänger geeignet!"
+    }
+  },
+  "saetze": {
+    "standard": [
+      "christina",
+      "alexander",
+      "sonja"
+    ],
+    "freunde": [
+      "olivia",
+      "christina",
+      "alexander"
+    ],
+    "team": [
+      "sonja",
+      "mo",
+      "steffen"
+    ]
+  }
+}

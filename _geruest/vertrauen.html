@@ -1,0 +1,17 @@
+<!-- Bewertungsblock (seit 30.11.2026). bauen.mjs setzt ihn dort ein, wo im Inhalt <bk-vertrauen> steht.
+     <bk-vertrauen stimmen="team"> wählt die Zitate aus _geruest/stimmen.json, ohne-betreiber lässt den Absatz zum Betreiber weg, hell nimmt den hellen statt des abgesetzten Hintergrunds, ohne-reels lässt die Reels der Halle weg (Daten: _geruest/reels.json aus werkzeuge/reels.mjs).
+     Zahl und Zitate stammen aus dem Google-Profil (Stand in stimmen.json). Zitate wörtlich, Kürzungen mit […]. -->
+<section class="{{KLASSE}}" aria-labelledby="vertrauen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="vertrauen-title">{{STERNE}} Sterne bei Google.</h2>
+      <p class="lead">{{ANZAHL}} Bewertungen, drei davon:</p>
+    </div>
+    <div class="stimmen">
+{{STIMMEN}}
+    </div>
+    <p class="vertrauen__fuss"><a class="js-track" data-cta="vertrauen_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener">Alle Bewertungen bei Google lesen</a></p>
+{{REELS}}
+{{BETREIBER}}
+  </div>
+</section>

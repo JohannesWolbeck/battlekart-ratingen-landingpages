@@ -1,0 +1,142 @@
+{
+  "stand": "2026-12-01",
+  "hinweis": "Erzeugt von werkzeuge/reels.mjs. Nur »ausschliessen« von Hand pflegen (TikTok-ID oder Instagram-Kürzel).",
+  "konten": {
+    "instagram": "https://www.instagram.com/battlekart_dus_ratingen/",
+    "tiktok": "https://www.tiktok.com/@battlekart_dus_ratingen",
+    "facebook": "https://www.facebook.com/profile.php?id=61594739951197"
+  },
+  "ausschliessen": [
+    "7712097372347682087"
+  ],
+  "reels": [
+    {
+      "id": "7712841495635692839",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/DgPx6OugWXj/",
+      "text": "Wir sind verloren.",
+      "datum": "2026-11-27",
+      "aufrufe": 917,
+      "themen": [],
+      "bild": "/img/reels/7712841495635692839.webp"
+    },
+    {
+      "id": "DgPfsvCtUp0",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/DgPfsvCtUp0/",
+      "text": "DU UND DEINE FREUNDESGRUPPE DIESEN WINTER?",
+      "datum": "2026-11-27",
+      "aufrufe": 20389,
+      "themen": [
+        "freunde"
+      ],
+      "bild": "/img/reels/DgPfsvCtUp0.webp"
+    },
+    {
+      "id": "7712061609857830183",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/DgKXk-BsqgU/",
+      "text": "DAS NEUE GAME BEI BATTLEKART!",
+      "datum": "2026-11-25",
+      "aufrufe": 357,
+      "themen": [],
+      "bild": "/img/reels/7712061609857830183.webp"
+    },
+    {
+      "id": "7711423184771370272",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/DgF8DI1FM9O/",
+      "text": "Ab sofort neu bei uns: BattleWanted! Ziel jagen, Belohnung kassieren, Dynamit ausweichen.",
+      "datum": "2026-11-23",
+      "aufrufe": 258,
+      "themen": [],
+      "bild": "/img/reels/7711423184771370272.webp"
+    },
+    {
+      "id": "7710242967239380257",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/Df9v-acEVHR/",
+      "text": "Irgendwann wirds komisch",
+      "datum": "2026-11-20",
+      "aufrufe": 1206,
+      "themen": [],
+      "bild": "/img/reels/7710242967239380257.webp"
+    },
+    {
+      "id": "7709446378258189601",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/Df4OQ3cAHiO/",
+      "text": "Deine Firmenfeier bei BattleKart in Ratingen - ich denke das Video spricht für sich!",
+      "datum": "2026-11-18",
+      "aufrufe": 45600,
+      "themen": [
+        "team"
+      ],
+      "bild": "/img/reels/7709446378258189601.webp"
+    },
+    {
+      "id": "7708428932520971553",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/DfxKVvxilvF/",
+      "text": "Wer ist für mehr solcher Videos?",
+      "datum": "2026-11-15",
+      "aufrufe": 3256,
+      "themen": [],
+      "bild": "/img/reels/7708428932520971553.webp"
+    },
+    {
+      "id": "7708076623358135585",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/Dfuvt8CN7pF/",
+      "text": "WIRKLICH DIE BESTE DATE-IDEE",
+      "datum": "2026-11-14",
+      "aufrufe": 1999,
+      "themen": [
+        "paar"
+      ],
+      "bild": "/img/reels/7708076623358135585.webp"
+    },
+    {
+      "id": "7704715695711407393",
+      "plattform": "instagram",
+      "url": "https://www.instagram.com/p/DfXZVJYivX0/",
+      "text": "Erwartung vs. Realität - jeder kennt's",
+      "datum": "2026-11-05",
+      "aufrufe": 3754,
+      "themen": [],
+      "bild": "/img/reels/7704715695711407393.webp"
+    },
+    {
+      "id": "7703972529785834785",
+      "plattform": "tiktok",
+      "url": "https://www.tiktok.com/@battlekart_dus_ratingen/video/7703972529785834785",
+      "text": "Welcher Fahrer bist du?",
+      "datum": "2026-11-03",
+      "aufrufe": 5381,
+      "themen": [],
+      "bild": "/img/reels/7703972529785834785.webp"
+    },
+    {
+      "id": "7703612444459027744",
+      "plattform": "tiktok",
+      "url": "https://www.tiktok.com/@battlekart_dus_ratingen/video/7703612444459027744",
+      "text": "Kartfahren mitten im Videospiel Die Strecke leuchtet unter dir, du sammelst Power-ups und kämpfst in verschiedenen Spielmodi gegen deine Freunde.",
+      "datum": "2026-11-02",
+      "aufrufe": 1672,
+      "themen": [
+        "freunde"
+      ],
+      "bild": "/img/reels/7703612444459027744.webp"
+    },
+    {
+      "id": "7703298687744757025",
+      "plattform": "tiktok",
+      "url": "https://www.tiktok.com/@battlekart_dus_ratingen/video/7703298687744757025",
+      "text": "Bevor du zu uns kommst: Das musst du wissen",
+      "datum": "2026-11-01",
+      "aufrufe": 1367,
+      "themen": [],
+      "bild": "/img/reels/7703298687744757025.webp"
+    }
+  ]
+}

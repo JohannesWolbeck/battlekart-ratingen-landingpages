@@ -95,13 +95,6 @@ p { margin: 0; }
     inset 0 -4px 0 rgba(0, 0, 0, .24);
   text-shadow: 0 2px 0 rgba(120, 30, 0, .45);
 }
-.btn--book::after {
-  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -70%; width: 45%;
-  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, .45) 50%, transparent 100%);
-  transform: skewX(-20deg);
-  animation: shine 4s ease-in-out infinite;
-}
-@keyframes shine { 0%, 65% { left: -70%; } 100% { left: 140%; } }
 .btn--book:hover {
   background: linear-gradient(180deg, #FF9A55 0%, var(--orange-hi) 52%, #DC5418 100%);
   box-shadow:
@@ -205,17 +198,16 @@ section { position: relative; }
 /* ---------- Game modes ---------- */
 .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .mode {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 300px; padding: 22px; border-radius: var(--radius);
-  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden; padding: 0 0 22px; border-radius: var(--radius);
+  display: flex; flex-direction: column;
   background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
 }
-.mode img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
-.mode::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,10,24,0) 25%, rgba(13,10,24,.92) 100%); }
-.mode:hover img { transform: scale(1.04); }
-.mode__tag { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px var(--line-strong); backdrop-filter: blur(4px); }
-.mode h3 { margin-top: 12px; font-size: 2rem; }
-.mode p { margin-top: 6px; color: #DCD8EA; font-size: .95rem; }
+.mode img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.mode h3 { margin: 18px 22px 0; font-size: 1.7rem; }
+.mode p { margin: 6px 22px 0; color: var(--muted); font-size: .95rem; }
+.mode a.link { margin: 12px 22px 0; align-self: flex-start; font-weight: 800; text-decoration: none; color: var(--orange-hi); display: inline-flex; align-items: center; gap: 6px; }
+.mode a.link:hover { text-decoration: underline; }
+.mode a.link svg { width: 16px; height: 16px; }
 .modes__note { margin-top: 18px; color: var(--muted); font-size: .95rem; display: flex; gap: 10px; align-items: center; }
 .modes__note svg { width: 20px; height: 20px; color: var(--yellow); flex: none; }
 
@@ -317,7 +309,7 @@ section { position: relative; }
   .facts { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 900px) {
-  .pricing, .onsite { grid-template-columns: 1fr; }
+  .pricing, .onsite { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: 1fr; }
   .modes {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%;
@@ -326,7 +318,7 @@ section { position: relative; }
     scroll-padding-left: var(--gutter); scrollbar-width: none;
   }
   .modes::-webkit-scrollbar { display: none; }
-  .mode { scroll-snap-align: start; min-height: 320px; }
+  .mode { scroll-snap-align: start; }
 }
 @media (max-width: 720px) {
   :root { --header-h: 60px; }
@@ -360,3 +352,327 @@ section { position: relative; }
 /* ---------- Unterseiten ---------- */
 /* Kein Hero unter dem festen Header: der Inhalt beginnt unterhalb, sonst verdeckt ihn der Header. */
 main { padding-top: var(--header-h); }
+
+/* =========================================================
+   Seitenkopf der Anlass-Seiten (seit 19.11.2026): Überschrift und Knopf links, Foto rechts.
+   Kein Text auf dem Foto. Größen wie .final h2, Farben und Radien aus den Tokens oben.
+   ========================================================= */
+.kopf { padding: clamp(36px, 6vw, 80px) 0 clamp(40px, 5vw, 64px); }
+.kopf .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.kopf h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+h1, h2 { text-wrap: balance; }
+.kopf .lead { font-size: 1.15rem; }
+.kopf__cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.kopf__cta a:not(.btn) { font-weight: 800; }
+.kopf img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.kopf .facts { grid-column: 1 / -1; margin-top: 8px; }
+.text { max-width: 720px; display: grid; gap: 14px; align-content: start; color: var(--muted); font-size: 1.05rem; }
+.text h3 { font-size: 1.5rem; color: var(--text); }
+.onsite > .card { align-self: start; }
+.text a { color: var(--text); }
+.card.prices .btn, .card.prices .prices__link { margin-top: 18px; }
+.prices__link { display: inline-block; font-weight: 800; color: var(--text); }
+@media (max-width: 900px) {
+  .kopf .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .btn--book { font-size: 1.2rem; padding: 2px 24px 0; }
+}
+
+/* =========================================================
+   Bewertungen (Block aus _geruest/vertrauen.html), Über uns, Rechtsseiten (seit 30.11.2026)
+   ========================================================= */
+.stimmen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stimme { margin: 0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.stimme p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.stimme footer { color: var(--muted); font-size: .92rem; }
+.vertrauen__fuss { margin: 18px 0 0; }
+.vertrauen__fuss a, .vertrauen__betreiber a { color: var(--text); }
+.vertrauen__betreiber { max-width: 720px; margin: 28px 0 0; color: var(--muted); }
+.kopf .rating { margin-top: 22px; }
+.recht { max-width: 760px; color: var(--muted); }
+.recht h1 { color: var(--text); margin-bottom: 18px; }
+.recht h2 { font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; line-height: 1.3; margin: 32px 0 8px; color: var(--text); }
+.recht p, .recht li { line-height: 1.6; }
+.recht a { color: var(--text); }
+@media (max-width: 900px) { .stimmen { grid-template-columns: 1fr; } }
+
+/* ---------- Video im Seitenkopf (Über uns, seit 30.11.2026), wie auf den Ads-Seiten, aber unter dem Text ---------- */
+.kopf--video .kopf__video { grid-column: 1 / -1; }
+.kopf .facts--kopf { grid-column: auto; margin: 0; grid-template-columns: repeat(2, 1fr); align-self: center; }
+.kopf .facts--kopf li:last-child { grid-column: auto; }
+.facts--kopf li { padding: 22px 20px; }
+.facts--kopf b { font-size: 1.9rem; }
+.facts--kopf span { font-size: .9rem; }
+.kopf__video { position: relative; aspect-ratio: 1280 / 468; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line-strong), 0 12px 30px rgba(0,0,0,.45); }
+.kopf__video img, .kopf__video video { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 0; }
+.clip-play {
+  position: absolute; left: 50%; top: 50%; z-index: 1; width: 78px; height: 78px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; overflow: hidden; isolation: isolate; cursor: pointer; color: #fff;
+  background: linear-gradient(180deg, #FF8A3D 0%, var(--orange) 52%, #CC4510 100%);
+  box-shadow: 0 0 0 4px rgba(255, 194, 26, .4), 0 14px 34px -6px rgba(234, 88, 26, .9), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(0, 0, 0, .24);
+  transform: translate(-50%, -50%); transition: opacity .25s ease, transform .25s ease;
+}
+.clip-play svg { width: 34px; height: 34px; margin-left: 5px; filter: drop-shadow(0 2px 0 rgba(120, 30, 0, .45)); }
+.clip-play:active { transform: translate(-50%, -50%) scale(.94); }
+.kopf__video.is-playing .clip-play { opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.8); }
+.kopf__video.is-playing .clip-play:focus-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.kopf__video picture { display: block; width: 100%; height: 100%; }
+@media (max-width: 720px) { .kopf__video { aspect-ratio: 16 / 9; } }
+
+/* ---------- Über uns: Steckbrief und Spaltentitel (seit 30.11.2026) ---------- */
+.steckbrief { padding: 26px; align-self: start; }
+.steckbrief h3 { font-size: 1.5rem; }
+.steckbrief dl { margin: 16px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; }
+.steckbrief dt { color: var(--muted); font-size: .95rem; }
+.steckbrief dd { margin: 0; }
+.steckbrief__fuss { margin: 18px 0 0; color: var(--muted); font-size: .95rem; }
+.steckbrief__fuss a { color: var(--text); }
+.spalte__titel { font-size: 1.5rem; margin: 0 0 14px; }
+@media (max-width: 520px) { .steckbrief dl { grid-template-columns: 1fr; gap: 2px; } .steckbrief dd { margin-bottom: 10px; } }
+
+/* ---------- Startseite: Abschnitt je Anlass (seit 30.11.2026) ---------- */
+.kopf .sprung { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sprung a { padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.sprung a:hover { background: rgba(255,255,255,.12); }
+.anlass { scroll-margin-top: calc(var(--header-h) + 8px); }
+.anlass .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.anlass--umgekehrt .anlass__text { order: 2; }
+.anlass h2 { margin-top: 0; }
+.anlass__bild { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.punkte { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; }
+.punkte li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; color: var(--muted); line-height: 1.55; }
+.punkte li strong { color: var(--text); }
+.punkte svg { width: 20px; height: 20px; margin-top: 3px; color: var(--green-hi); }
+.anlass__link { display: inline-flex; margin-top: 24px; }
+.gutschein-band { padding: 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.gutschein-band h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
+.gutschein-band p { margin: 0; color: var(--muted); max-width: 640px; }
+@media (max-width: 900px) {
+  .anlass .wrap { grid-template-columns: minmax(0, 1fr); }
+  .anlass--umgekehrt .anlass__text { order: 0; }
+}
+.anlass a.link { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; color: var(--orange-hi); align-items: center; gap: 6px; }
+.anlass a.link:hover { text-decoration: underline; }
+.anlass a.link svg { width: 16px; height: 16px; }
+
+/* =========================================================
+   Startseite ausgebaut (30.11.2026): Video im Kopf, mitlaufende Anlass-Leiste, Gruppenplaner, Spielmodi-Wähler,
+   »Zwischen den Rennen«. Bewegung nur, wo sie etwas zeigt oder bedient wird; bei reduzierter Bewegung aus.
+   ========================================================= */
+.anlass__zitat { margin: 20px 0 0; padding: 0 0 0 16px; border-left: 3px solid var(--orange); color: var(--text); font-style: normal; }
+.anlass__zitat span { display: block; margin-top: 4px; color: var(--muted); font-size: .9rem; }
+
+/* Mitlaufende Anlass-Leiste (nur breite Bildschirme) */
+.anlass-leiste { position: sticky; top: var(--header-h); z-index: 20; background: rgba(13, 10, 24, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+.anlass-leiste .wrap { display: flex; gap: 6px; padding-top: 10px; padding-bottom: 10px; overflow-x: auto; }
+.anlass-leiste a { position: relative; padding: 8px 14px; border-radius: 999px; color: var(--muted); font-weight: 700; font-size: .95rem; text-decoration: none; white-space: nowrap; transition: color .2s ease, background-color .2s ease; }
+.anlass-leiste a:hover { color: var(--text); }
+.anlass-leiste a[aria-current="true"] { color: #fff; background: var(--orange); }
+.anlass-leiste__planer { margin-left: auto; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text) !important; }
+.anlaesse .anlass { scroll-margin-top: calc(var(--header-h) + 64px); }
+
+/* Gruppenplaner */
+.planer { scroll-margin-top: calc(var(--header-h) + 64px); }
+.planer__box { padding: clamp(22px, 3vw, 36px); display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+.planer__feld { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+.planer__feld output { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--yellow); }
+.planer input[type="range"] { width: 100%; margin: 18px 0 26px; height: 28px; }
+.planer__spiele { border: 0; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.planer__spiele legend { font-weight: 700; margin-bottom: 10px; padding: 0; }
+.planer__spiele label { cursor: pointer; }
+.planer__spiele input { position: absolute; opacity: 0; pointer-events: none; }
+.planer__spiele span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; font-family: var(--font-display); font-size: 1.5rem; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color .2s ease, color .2s ease; }
+.planer__spiele input:checked + span { background: var(--orange); color: #fff; box-shadow: none; }
+.planer__spiele input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.planer__ergebnis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.planer__wert { padding: 16px; border-radius: 14px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 4px; }
+.planer__wert b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1.05; }
+.planer__wert span { color: var(--muted); font-size: .88rem; }
+.planer__balken { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.planer__balken span { display: block; height: 100%; width: 25%; border-radius: inherit; background: linear-gradient(90deg, var(--orange), var(--yellow)); transition: width .35s ease; }
+.planer__hinweis { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+.planer__cta { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.planer__cta { gap: 22px; }
+.planer__cta .ist-haupt { order: -1; }
+.planer__link { font-weight: 800; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.planer__link svg { display: none; }
+.planer input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+.planer input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.planer input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.planer input[type="range"]::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--orange); }
+.planer input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: var(--orange); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.planer input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--orange); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.planer input[type="range"]:focus-visible { outline: 3px solid var(--yellow); outline-offset: 6px; border-radius: 999px; }
+.planer__fuss { margin: 14px 0 0; color: var(--muted); font-size: .92rem; }
+
+/* Spielmodi-Wähler */
+.modi__auswahl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.modi__auswahl button { padding: 10px 18px; border: 0; border-radius: 999px; cursor: pointer; font: 700 .98rem/1 var(--font-body); color: var(--text); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color .2s ease; }
+.modi__auswahl button[aria-selected="true"] { background: var(--orange); box-shadow: none; }
+.modi__auswahl button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.modi__buehne { display: grid; gap: 16px; }
+.modus { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(20px, 3vw, 40px); align-items: center; }
+.modus img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.modus h3 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+.modus__art { display: inline-block; margin: 10px 0 0; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.08); font-weight: 700; font-size: .9rem; color: var(--yellow); }
+.modus__text > p:last-child { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+.modi--js .modi__buehne { display: block; }
+.modi--js .modus[hidden] { display: none; }
+.modi--js .modus { animation: modus-wechsel .3s ease; }
+@keyframes modus-wechsel { from { transform: translateX(12px); } to { transform: none; } }
+.modi:not(.modi--js) .modi__auswahl { display: none; }
+
+/* Zwischen den Rennen */
+.zwischen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.zwischen li { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.zwischen svg { width: 28px; height: 28px; color: var(--orange-hi); }
+.zwischen h3 { font-size: 1.3rem; }
+.zwischen p { margin: 0; color: var(--muted); }
+
+@media (max-width: 1100px) { .zwischen { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) {
+  .anlass-leiste { display: none; }
+  .planer__box, .modus { grid-template-columns: minmax(0, 1fr); }
+  .planer__ergebnis { grid-template-columns: 1fr 1fr; }
+  .planer__ergebnis .planer__wert:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) { .zwischen { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .modi--js .modus { animation: none; }
+  .planer__balken span, .anlass-leiste a, .modi__auswahl button, .planer__spiele span { transition: none; }
+}
+
+/* =========================================================
+   Hero der Startseite: 1:1 von /ga/kart/ übernommen (Ben, 30.11.2026: »Hero bitte wie bei den Kart Ads bauen«).
+   Werte unverändert aus ga/kart/index.html, nur auf die Startseite beschränkt. Skript »Hero-Video« im Gerüst.
+   ========================================================= */
+/* Video läuft wie auf /ga/kart/ bis an die Oberkante hinter die Kopfzeile: Abstand der Unterseiten hier aufheben */
+main:has(> .hero:first-child) { padding-top: 0; }
+.hero { position: relative; isolation: isolate; min-height: min(88svh, 780px); display: flex; align-items: center; padding: calc(var(--header-h) + 40px) 0 56px; overflow: hidden; }
+.hero__media { position: absolute; inset: 0; z-index: -2; }
+.hero__media img, .hero__media video { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(13,10,24,.92) 0%, rgba(13,10,24,.7) 38%, rgba(13,10,24,.15) 70%, rgba(13,10,24,.25) 100%),
+    linear-gradient(180deg, rgba(13,10,24,.55) 0%, rgba(13,10,24,0) 22%, rgba(13,10,24,0) 60%, var(--bg) 100%);
+}
+.hero__content { max-width: 620px; }
+.hero h1 { margin-top: 18px; font-size: clamp(2.6rem, 6vw, 4.6rem); text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+.hero h1 .hl { display: block; text-shadow: none; }
+.hero__sub { margin-top: 18px; font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: #E4E1EF; max-width: 590px; }
+.hero__cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.hero__meta { margin-top: 18px; font-size: 1.05rem; color: #E4E1EF; }
+.hero__meta span { white-space: nowrap; }
+.hero__meta b { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: #fff; margin-right: 4px; }
+.hero__link { color: #fff; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.4); }
+.hero__link:hover { text-decoration-color: #fff; }
+.hero__hint { margin-top: 12px; font-size: .85rem; color: var(--muted); }
+.factbar { position: relative; z-index: 1; margin-top: -8px; padding: 0 0 8px; }
+.factbar .facts { margin: 0; justify-content: center; }
+.factbar .sprung { display: none; }
+.hero-clip { display: none; }
+.hero-clip.is-playing .clip-play { opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.8); }
+@media (max-width: 720px) {
+  .hero { min-height: auto; padding-top: calc(var(--header-h) + 26px); padding-bottom: 40px; }
+  .hero::before { background: linear-gradient(180deg, rgba(13,10,24,.3) 0%, rgba(13,10,24,.5) 30%, rgba(13,10,24,.88) 62%, var(--bg) 100%); }
+  .eyebrow { font-size: .72rem; letter-spacing: .04em; padding: 6px 12px 6px 9px; }
+  .hero h1 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+  .hero__cta .btn { width: 100%; }
+  .hero__cta { gap: 12px; }
+  .hero__link { margin: 0 auto; }
+  .hero__hint { text-align: center; }
+  .factbar .facts li { padding: 10px 12px; }
+  .factbar { margin-top: 0; }
+  .factbar .sprung { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .hero-clip { display: block; padding: 0 0 14px; }
+  .hero-clip__frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line-strong), 0 12px 30px rgba(0,0,0,.45); }
+  .hero-clip__frame img, .hero-clip__frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* ===== Ratgeber »Gut zu wissen« auf der Startseite (Ben 30.11.2026) =====
+   Drei Kapitel, links der Kapitelname, rechts Frage + Antwort. Die kurze Antwort steht fett vorn. */
+.ratgeber__kapitel { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; padding: 34px 0; border-top: 1px solid var(--line); }
+.ratgeber__kapitel:last-child { padding-bottom: 0; }
+.ratgeber__titel { font-size: 1.6rem; align-self: start; }
+.ratgeber__fragen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; }
+.ratgeber__frage h4 { margin: 0; font: 800 1.12rem/1.3 var(--font-body); color: var(--text); }
+.ratgeber__frage p { margin: 8px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 46ch; }
+.ratgeber__frage strong { color: var(--text); }
+.ratgeber__frage a { color: var(--text); }
+@media (max-width: 980px) {
+  .ratgeber__kapitel { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 28px 0; }
+}
+@media (max-width: 720px) {
+  .ratgeber__fragen { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ratgeber__frage p { max-width: none; }
+}
+
+/* ===== Ratgeber als Blog (Ben 30.11.2026): Beitragskarten, Beitragskopf =====
+   Karten auf der Startseite (neueste drei), in /ratgeber/ (alle) und unter Beiträgen (»Mehr im Ratgeber«).
+   Kein Zoom beim Überfahren (Bens Regeln), nur der Rand wird heller. */
+.beitraege { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.beitrag { overflow: hidden; transition: box-shadow .2s ease; }
+.beitrag:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.beitrag a { display: grid; grid-template-rows: auto 1fr; height: 100%; color: inherit; text-decoration: none; }
+.beitrag img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.beitrag__text { display: grid; gap: 8px; align-content: start; padding: 20px 22px 24px; }
+.beitrag :is(h2, h3) { font-size: 1.45rem; line-height: 1.1; }
+.beitrag p { margin: 0; color: var(--muted); line-height: 1.55; }
+.beitrag p.beitrag__fuss { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.beitrag__weiter { font-weight: 800; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.beitrag time { color: var(--muted); font-size: .9rem; }
+/* Gibt es erst einen Beitrag, steht er breit: Bild links, Text rechts */
+.beitraege > .beitrag:only-child { grid-column: 1 / -1; }
+.beitraege > .beitrag:only-child a { grid-template-columns: 1.2fr 1fr; grid-template-rows: none; }
+.beitraege > .beitrag:only-child img { height: 100%; }
+.beitraege > .beitrag:only-child .beitrag__text { align-content: center; padding: 28px 32px; }
+.beitraege__alle { margin: 22px 0 0; }
+.beitraege__alle a { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text); }
+.beitraege__alle svg { width: 18px; height: 18px; }
+
+.beitrag-kopf { padding-bottom: 0; }
+.beitrag-kopf h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); max-width: 18ch; }
+.beitrag-kopf .lead { max-width: 680px; }
+.beitrag-kopf .lead a { color: var(--text); }
+.ratgeber .beitraege__alle { margin-top: 40px; }
+.beitrag-kopf__datum { margin: 14px 0 0; color: var(--muted); font-size: .95rem; }
+.beitrag-kopf img { margin-top: 32px; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--radius); display: block; }
+.ratgeber .ratgeber__kapitel:first-child { border-top: 0; padding-top: 0; }
+.ratgeber__frage :is(h3, h4) { margin: 0; font: 800 1.12rem/1.3 var(--font-body); color: var(--text); }
+.ratgeber-liste { padding-top: clamp(28px, 4vw, 44px); }
+
+@media (max-width: 980px) {
+  .beitraege { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beitraege > .beitrag:only-child a { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .beitraege > .beitrag:only-child img { height: auto; }
+}
+@media (max-width: 720px) {
+  .beitraege { grid-template-columns: minmax(0, 1fr); }
+  .beitraege > .beitrag:only-child .beitrag__text { padding: 20px 22px 24px; }
+  .beitrag-kopf img { aspect-ratio: 16 / 9; }
+}
+.ratgeber h2.ratgeber__titel { font-size: 1.6rem; line-height: 1.05; margin-top: 0; }
+
+/* =====================================================================
+   Reels der Halle im Bewertungsblock (Ben 01.12.2026: »Nicht direkt abspielen, aber die Verbindung zeigen«)
+   Vorschaubilder selbst gehostet, jedes verlinkt auf das Reel. Kein Einbettungscode.
+   ===================================================================== */
+.reels { margin-top: clamp(48px, 6vw, 72px); }
+.reels__titel { font-size: 1.6rem; line-height: 1.1; margin: 0 0 24px; }
+.reels__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 880px; }
+.reel { position: relative; display: block; border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.reel img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.reel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s ease; pointer-events: none; }
+.reel:hover::after, .reel:focus-visible::after { box-shadow: inset 0 0 0 2px var(--line-strong); }
+.reel__play { position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(13, 10, 24, .72); color: #fff; }
+.reel__play svg { width: 18px; height: 18px; margin-left: 2px; }
+.reels__kanaele { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 900px) {
+  .reels__liste { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .reels__titel { font-size: 1.4rem; }
+  .reels__liste li:nth-child(n+3) { display: none; }
+  .reels__kanaele { flex-direction: column; }
+  .reels__kanaele .btn { width: 100%; justify-content: center; }
+}
