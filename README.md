@@ -55,7 +55,7 @@ Stand: 19.11.2026
 | Adresse | Quelle |
 |---|---|
 | `/ueber-uns/` | `_inhalt/ueber-uns.html` (Betreiber, Team, Halle, Bewertungen, Kontakt; nur im Fuß verlinkt, Kopfzeile bleibt wie battlekart.com) |
-| `/impressum/` | `_inhalt/impressum.html` (Betreiber Mindoortainment GmbH; vor Livegang vom Kunden bestätigen lassen) |
+| `/impressum/` | `_inhalt/impressum.html` (Betreiber BattleKart Ratingen GmbH, Angaben von Johannes in der Notion-Karte, 03.12.2026) |
 | `/datenschutz/` | `_inhalt/datenschutz.html` (Entwurf nach Stand der Technik; vor Livegang rechtlich prüfen lassen) |
 
 - Bewertungsblock: `<bk-vertrauen [stimmen="team|freunde"] [ohne-betreiber] [hell]></bk-vertrauen>` im Inhalt setzt
