@@ -364,6 +364,9 @@ section { position: relative; }
 .mode__tag { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px var(--line-strong); backdrop-filter: blur(4px); }
 .mode h3 { margin-top: 12px; font-size: 2rem; }
 .mode p { margin-top: 6px; color: #DCD8EA; font-size: .95rem; }
+/* BattleWanted (neu seit 11/2026): breite Karte über den übrigen sechs; auf schmalen Bildschirmen normal im Karussell */
+.mode--neu .mode__tag { background: var(--orange); box-shadow: none; }
+@media (min-width: 901px) { .mode--neu { grid-column: 1 / -1; } }
 .modes__note { margin-top: 18px; color: var(--muted); font-size: .95rem; display: flex; gap: 10px; align-items: center; }
 .modes__note svg { width: 20px; height: 20px; color: var(--yellow); flex: none; }
 
@@ -639,6 +642,12 @@ section { position: relative; }
       <p class="lead">Echte E-Karts, Spielwelten direkt auf dem Boden, Raketen und Nitro. Ohne Vorkenntnisse, bis zu 12 Fahrer pro Rennen. Pro Buchung wählt ihr bis zu 3 verschiedene Spielmodi.</p>
     </div>
     <div class="modes">
+      <article class="mode mode--neu">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <span class="mode__tag">Neu</span>
+        <h3>BattleWanted</h3>
+        <p>Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</p>
+      </article>
       <article class="mode">
         <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
         <span class="mode__tag">Speed</span>
