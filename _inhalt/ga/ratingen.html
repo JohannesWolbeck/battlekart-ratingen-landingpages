@@ -63,17 +63,13 @@
 .halle__text h3 { font-size: 1.35rem; }
 .halle__text p { margin-top: 8px; color: var(--muted); }
 
-/* ---------- Spielmodi kompakt ---------- */
-.modi-kompakt { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.modi-kompakt li { padding: 14px 18px; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-.modi-kompakt b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; }
-.modi-kompakt span { color: var(--muted); }
-/* BattleWanted (neu seit 11/2026): über die ganze Breite, orange umrandet */
-.modi-kompakt .modi-kompakt__neu { grid-column: 1 / -1; box-shadow: inset 0 0 0 1px var(--orange); }
-.modi-kompakt b small { margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: var(--orange); color: #fff;
-  font: 800 .68rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; vertical-align: middle; }
+/* ---------- Spielmodi: Bildkarten mit den Klassen von /ga/kart/ (.modes, .mode, .mode__tag) ---------- */
+/* BattleWanted breit über den übrigen sechs, wie /ga/kart/ nach PR #14; hier doppelt, damit es auch vorher stimmt */
+.mode--neu .mode__tag { background: var(--orange); box-shadow: none; }
+@media (min-width: 901px) { .mode--neu { grid-column: 1 / -1; } }
 
 /* ---------- Bewertungen ---------- */
+.stern { width: .9em; height: .9em; margin-right: .22em; vertical-align: -.06em; fill: var(--yellow); }
 .stimmen { display: grid; gap: 14px; }
 .stimme { margin: 0; padding: 22px; }
 .stimme p { font-size: 1.05rem; }
@@ -103,13 +99,11 @@
 .final--halle .zeiten .card { background: rgba(13, 10, 24, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
 @media (min-width: 640px) {
-  .modi-kompakt { grid-template-columns: repeat(2, 1fr); }
   .zeiten { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 900px) {
   .anfahrt { grid-template-columns: 1.15fr 1fr; align-items: start; }
   .halle, .stimmen { grid-template-columns: repeat(3, 1fr); }
-  .modi-kompakt { grid-template-columns: repeat(3, 1fr); }
 }
 </style>
 
@@ -283,21 +277,57 @@
   </div>
 </section>
 
-<!-- ================= 6 SPIELMODI (kurz, Texte wie /ga/kart/) ================= -->
+<!-- ================= 6 SPIELMODI (Bildkarten wie /ga/kart/, seit 09.12.2026) ================= -->
 <section class="section" aria-labelledby="modi-title">
   <div class="wrap">
     <div class="section__head">
       <h2 id="modi-title">Sieben Spielmodi, <span class="hl">bis zu drei pro Buchung.</span></h2>
     </div>
-    <ul class="modi-kompakt">
-      <li class="modi-kompakt__neu"><b>BattleWanted <small>Neu</small></b><span>Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</span></li>
-      <li><b>BattleRace</b><span>Rennen mit Raketen, Nitro und Ölflecken.</span></li>
-      <li><b>BattleVirus</b><span>Alle gegen das Virus, nur als Team zu stoppen.</span></li>
-      <li><b>BattleFoot</b><span>Fußball mit Karts, Team gegen Team.</span></li>
-      <li><b>BattlePool</b><span>Riesige Kugeln mit dem Kart einlochen.</span></li>
-      <li><b>BattleSnake</b><span>Snake in Hallengröße: sammeln, abschneiden.</span></li>
-      <li><b>BattleColor</b><span>Die meisten Felder einfärben gewinnt.</span></li>
-    </ul>
+    <!-- Bilder wie /ga/kart/ (img/battle*.webp, battlewanted.webp aus PR #14) -->
+    <div class="modes">
+      <article class="mode mode--neu">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <span class="mode__tag">Neu</span>
+        <h3>BattleWanted</h3>
+        <p>Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Speed</span>
+        <h3>BattleRace</h3>
+        <p>Rennen mit Raketen, Nitro und Ölflecken.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <span class="mode__tag">Teamwork</span>
+        <h3>BattleVirus</h3>
+        <p>Alle gegen das Virus, nur als Team zu stoppen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Team vs. Team</span>
+        <h3>BattleFoot</h3>
+        <p>Fußball mit Karts, Team gegen Team.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlepool.webp" alt="BattlePool: Spieler im Kart zielt auf eine riesige projizierte Kugel" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Präzision</span>
+        <h3>BattlePool</h3>
+        <p>Riesige Kugeln mit dem Kart einlochen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlesnake.webp" alt="BattleSnake: Lachender Fahrer im Kart, beleuchtet von der Projektion" width="768" height="384" loading="lazy" decoding="async">
+        <span class="mode__tag">Reaktion</span>
+        <h3>BattleSnake</h3>
+        <p>Snake in Hallengröße: sammeln, abschneiden.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlecolor.webp" alt="BattleColor: Spieler färbt mit dem Kart Felder auf dem Boden ein" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Taktik</span>
+        <h3>BattleColor</h3>
+        <p>Die meisten Felder einfärben gewinnt.</p>
+      </article>
+    </div>
     <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, wählt die bis zu 3 Spielmodi. In der Buchung seht ihr, ob ein Slot noch frei ist.</span></p>
   </div>
 </section>
@@ -354,7 +384,7 @@
 <section class="section section--alt" aria-labelledby="bewertung-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 id="bewertung-title">5,0 Sterne bei Google.</h2>
+      <h2 id="bewertung-title"><svg class="stern" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>5,0 Sterne bei Google.</h2>
       <p class="lead">80 Bewertungen für BattleKart Düsseldorf-Ratingen, drei davon:</p>
     </div>
     <div class="stimmen">
