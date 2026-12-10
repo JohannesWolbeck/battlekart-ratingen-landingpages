@@ -1,0 +1,487 @@
+<title>Neues BattleKart-Center bei Düsseldorf: Ratingen | BattleKart</title>
+<meta name="description" content="BattleKart Düsseldorf-Ratingen: neue Halle in der Halskestraße 18, seit Oktober 2026. Modern gestaltet, Bar mit Blick auf die Strecke, kostenlose Parkplätze.">
+<meta name="robots" content="noindex, follow">
+
+<!-- =====================================================================
+     Kampagnenseite »MO Ratingen · Suche · Konkurrenz« (Briefing plaseo, Antworten Johannes 09.12.2026)
+     Vorschlag Adresse: /ga/ratingen/  ·  /ga/kart/ bleibt unverändert.
+     Nur Inhalt: Kopf, Fuß, Cookie-Hinweis, Buchungsleiste und Messung setzt plaseo (Gerüst wie /ga/kart/).
+     Klassen wie auf /ga/kart/; neue Bausteine (Anfahrt-Karte, Halle, Modi kompakt, Stimmen, Zeiten) im <style> unten.
+     Nicht auf die Seite: andere Standorte mit Namen, Vergleiche, Kindergeburtstag, Autobahnen.
+     Offene Punkte stehen als [TODO: …] im Text (Stand 09.12.2026):
+       1. Einstiegstext »Seite (oben)« fehlt im Briefing, bis dahin Vorschlag.
+       2. Beleg für »das größte, modernste« in der Überschrift.
+       3. Einverständnis der zwei Personen auf ratingen-kicker.webp.
+       4. plaseo: _geruest/stimmen.json von 77 auf 80 Bewertungen setzen.
+       5. plaseo: Ferienzeiten in js/infos.js bzw. OPEN im Gerüst nachtragen.
+     Hängt ab von PR #13 (Gruppentarif ab 20, Rechner »Mehr als 20«) und PR #14 (BattleWanted, sieben Spielmodi).
+     Neue Bilder (Fotos aus Ratingen, WebP, je unter 120 KB): img/ratingen-arena.webp, img/ratingen-bar-glasfront.webp,
+     img/ratingen-kicker.webp (je 1200×800), img/ratingen-halle-panorama.webp (1800×634) und
+     img/ratingen-halle-panorama-mobil.webp (750×1000). Sie kommen mit dem PR nach img/.
+     ACHTUNG Skript: Das Anlass-Skript von /ga/kart/ setzt document.getElementById('eyebrow-text').textContent ohne Prüfung.
+     Diese Seite hat kein #eyebrow-text (Ortszeile bleibt fest), sonst bricht der ganze Skriptblock ab (Rechner, Buchungsleiste).
+     Zeile beim Übernehmen weglassen oder mit Prüfung schreiben.
+     ===================================================================== -->
+
+<style>
+/* ---------- Einstieg: Überschrift ist länger als auf /ga/kart/, deshalb kleiner, damit »Jetzt buchen« am Handy oben bleibt ---------- */
+.hero h1 { font-size: clamp(2rem, 8.4vw, 2.5rem); }
+@media (min-width: 900px) { .hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.8rem); } }
+.hero__meta--klein { margin-top: 14px; font-size: .95rem; color: var(--muted); }
+.hero__meta--klein b { font-size: 1.15rem; }
+
+/* ---------- Anfahrt: Grafik, Fahrzeiten, Adresse ---------- */
+.anfahrt { display: grid; gap: 14px; }
+.karte { margin: 0; padding: 12px; }
+.karte svg { display: block; width: 100%; height: auto; }
+.karte__land { fill: rgba(255, 255, 255, .035); }
+.karte__links { fill: rgba(0, 0, 0, .28); }
+.karte__rhein { fill: none; stroke: #4C8DDB; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.karte__rhein-name { fill: #9CC3F0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.karte__links-name { fill: var(--muted); font-size: 10px; }
+.karte__linie { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.karte__stadt { fill: var(--text); }
+.karte__name { fill: var(--text); font-size: 12.5px; font-weight: 800; }
+.karte__zeit { fill: var(--muted); font-size: 10.5px; }
+.karte__ziel { fill: var(--orange); }
+.karte__ziel-ring { fill: none; stroke: var(--orange); stroke-width: 2; opacity: .5; }
+.karte__ziel-name { fill: #fff; font-family: var(--font-display); font-size: 15px; }
+/* Schriftrand in Kartenfarbe, damit Verbindungslinien die Namen nicht durchstreichen */
+.karte__name, .karte__zeit, .karte__ziel-name { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.fahrzeiten { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fahrzeiten li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.fahrzeiten b { font-weight: 800; }
+.fahrzeiten span { color: var(--muted); white-space: nowrap; }
+.fahrzeiten__hinweis { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+.anfahrt .map-card { gap: 12px; }
+
+/* ---------- Die Halle: drei Punkte mit Foto ---------- */
+.halle { display: grid; gap: 14px; }
+.halle__punkt { overflow: hidden; }
+.halle__punkt img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.halle__text { padding: 18px 20px 22px; }
+.halle__text h3 { font-size: 1.35rem; }
+.halle__text p { margin-top: 8px; color: var(--muted); }
+
+/* ---------- Spielmodi: Bildkarten mit den Klassen von /ga/kart/ (.modes, .mode, .mode__tag) ---------- */
+/* BattleWanted breit über den übrigen sechs, wie /ga/kart/ nach PR #14; hier doppelt, damit es auch vorher stimmt */
+.mode--neu .mode__tag { background: var(--orange); box-shadow: none; }
+@media (min-width: 901px) { .mode--neu { grid-column: 1 / -1; } }
+
+/* ---------- Bewertungen ---------- */
+.stern { width: .9em; height: .9em; margin-right: .22em; vertical-align: -.06em; fill: var(--yellow); }
+.stimmen { display: grid; gap: 14px; }
+.stimme { margin: 0; padding: 22px; }
+.stimme p { font-size: 1.05rem; }
+.stimme footer { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+.bewertung__fuss { margin-top: 18px; color: var(--muted); font-size: .9rem; }
+.bewertung__fuss a { color: var(--text); font-weight: 800; }
+
+/* ---------- Abschluss: Öffnungszeiten + Kontakt ---------- */
+.zeiten { margin: 28px auto 0; max-width: 760px; display: grid; gap: 14px; text-align: left; }
+.zeiten .card { padding: 20px 22px; }
+.zeiten h3 { font-size: 1.15rem; }
+.zeiten ul { list-style: none; margin: 10px 0 0; padding: 0; color: var(--muted); }
+.zeiten li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.zeiten li b { color: var(--text); font-weight: 600; }
+.kontakt-zeile { margin-top: 22px; color: var(--muted); }
+.kontakt-zeile .row { justify-content: center; margin-top: 14px; }
+
+/* ---------- Abschluss: Panorama der leeren Halle hinter Öffnungszeiten ---------- */
+.final--halle { position: relative; }
+.final__bild { position: absolute; inset: 0; z-index: -2; }
+.final__bild img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .38;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%);
+          mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%); }
+/* Kein Gitter über dem Foto (das Karomuster aus .final::before wirkte wie ein Wasserzeichen), nur der orange Schein bleibt */
+.final--halle::before { background: radial-gradient(60% 80% at 50% 120%, rgba(234, 88, 26, .45) 0%, rgba(234, 88, 26, 0) 70%); }
+.final--halle .kontakt-zeile p { text-shadow: 0 1px 10px rgba(13, 10, 24, .9); }
+.final--halle .zeiten .card { background: rgba(13, 10, 24, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+@media (min-width: 640px) {
+  .zeiten { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .anfahrt { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .halle, .stimmen { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+
+<main id="top">
+
+<!-- ================= 2 EINSTIEG ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <!-- VIDEO wie auf der Startseite (Vorgabe Johannes 09.12.2026, statt Foto vom Center):
+       Desktop: Video vollflächig hinter dem Text. Handy: Video als eigener Block unter dem Einstieg (siehe unten).
+       Das Bild bleibt Vorschau und Ersatz (langsames Netz, Datensparmodus, reduzierte Bewegung).
+       Skript »Hero-Video« wie auf /ga/kart/ (IDs hero-media, hero-clip, clip-play). -->
+  <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
+    <img src="/img/battlekart-strecke.webp" alt="Spieler in E-Karts fahren über die projizierte, neonfarbene Spielstrecke bei BattleKart" width="1200" height="800" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <div class="hero__content">
+      <!-- Ortszeile: bewusst ohne id="eyebrow-text", sonst überschreibt das Skript von /ga/kart/ den Text -->
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span>BattleKart Düsseldorf-Ratingen · Halskestraße 18, Ratingen · neu seit Oktober 2026</span></p>
+      <h1 id="hero-title">Neu, groß &amp; modern: BattleKart bei Düsseldorf <span class="hl">– in Ratingen.</span></h1>
+      <p class="hero__sub">Eigene Halle, eigene Buchung: BattleKart Düsseldorf-Ratingen hat im Oktober 2026 in der Halskestraße eröffnet. Eine modern gestaltete Halle mit Bar und Blick auf die Strecke, dazu kostenlose Parkplätze direkt vor der Tür.</p>
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+        <a class="hero__link js-track" data-cta="hero_anfahrt" href="#anfahrt">Anfahrt ansehen</a>
+      </div>
+      <p class="hero__meta hero__meta--klein"><b>ab 22 €</b> <span>pro Person</span> · <span>15 Min. pro Spiel</span> · <span>bis zu 12 Fahrer</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIDEO HANDY (nur bis 720 px Breite), wie Startseite und /ga/kart/ ================= -->
+<div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
+  <div class="wrap">
+    <div class="hero-clip__frame">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="640" height="360" loading="lazy" decoding="async">
+      <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3 KURZ-FAKTEN ================= -->
+<div class="factbar">
+  <div class="wrap">
+    <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
+      <li><b>Neu</b><span>seit Oktober 2026</span></li>
+      <li><b>Bis 12</b><span>Fahrer pro Runde</span></li>
+      <li><b>Gratis</b><span>parken direkt vor der Halle</span></li>
+      <li><b>ab 1,45 m</b><span>kein Mindestalter</span></li>
+      <li><b>Ohne Helm</b><span>kein Helm nötig</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= 4 ANFAHRT (Rheinland und Ruhrgebiet; Köln und Dortmund ergänzt am 09.12.2026, Überschrift ohne Rhein-Argument laut Johannes) ================= -->
+<section class="section" id="anfahrt" aria-labelledby="anfahrt-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="anfahrt-title">Schnell da aus Düsseldorf, Köln <span class="hl">und dem Ruhrgebiet.</span></h2>
+      <p class="lead">Die Halle liegt in Ratingen, zwischen Düsseldorf und dem Ruhrgebiet. Ihr parkt kostenlos direkt an der Halle.</p>
+    </div>
+    <div class="anfahrt">
+      <!-- Vereinfachte Grafik, keine echte Karte: Lage nach Koordinaten, Rheinverlauf geglättet -->
+      <figure class="card karte">
+        <svg viewBox="0 0 360 360" role="img" aria-labelledby="karte-title">
+          <title id="karte-title">Schematische Karte: Lage von BattleKart Ratingen zu Düsseldorf, Köln, Duisburg, Mülheim, Essen, Bochum und Dortmund, mit Fahrzeiten.</title>
+          <rect class="karte__land" x="0" y="0" width="360" height="360" rx="12"/>
+          <path class="karte__links" d="M0 0 H19.8 L27.6 55.4 L30.8 76 L21.2 105.6 L32.8 137.3 L34.1 163.2 L41.1 175.3 L34.1 187.4 L59.1 207.5 L74.3 221.8 L75.9 245.5 L95.7 264 L110.5 285.1 L110.5 308.9 L107.6 327.4 L115.5 360 H0 Z"/>
+          <text class="karte__links-name" x="8" y="292">linke Rheinseite</text>
+          <path class="karte__rhein" d="M19.8 0 L27.6 55.4 L30.8 76 L21.2 105.6 L32.8 137.3 L34.1 163.2 L41.1 175.3 L34.1 187.4 L59.1 207.5 L74.3 221.8 L75.9 245.5 L95.7 264 L110.5 285.1 L110.5 308.9 L107.6 327.4 L115.5 360"/>
+          <text class="karte__rhein-name" transform="translate(124 316) rotate(-90)">Rhein</text>
+          <!-- Verbindungen zur Halle -->
+          <line class="karte__linie" x1="50.2" y1="178.5" x2="64.9" y2="134.6"/>
+          <line class="karte__linie" x1="42.9" y1="66.5" x2="64.9" y2="134.6"/>
+          <line class="karte__linie" x1="79.5" y1="69.7" x2="64.9" y2="134.6"/>
+          <line class="karte__linie" x1="122.8" y1="54.9" x2="64.9" y2="134.6"/>
+          <line class="karte__linie" x1="190.1" y1="41.2" x2="64.9" y2="134.6"/>
+          <line class="karte__linie" x1="272.3" y1="24.5" x2="64.9" y2="134.6"/>
+          <line class="karte__linie" x1="99" y1="328.4" x2="64.9" y2="134.6"/>
+          <!-- Städte -->
+          <circle class="karte__stadt" cx="50.2" cy="178.5" r="4.5"/>
+          <text class="karte__name" x="59.2" y="191.5">Düsseldorf</text>
+          <text class="karte__zeit" x="59.2" y="204.5">ca. 15 Min.</text>
+          <circle class="karte__stadt" cx="42.9" cy="66.5" r="4.5"/>
+          <text class="karte__name" x="42.9" y="41.5" text-anchor="middle">Duisburg</text>
+          <text class="karte__zeit" x="42.9" y="54.5" text-anchor="middle">ca. 26 Min.</text>
+          <circle class="karte__stadt" cx="79.5" cy="69.7" r="4.5"/>
+          <text class="karte__name" x="87.5" y="85.7">Mülheim</text>
+          <text class="karte__zeit" x="87.5" y="98.7">ca. 30 Min.</text>
+          <circle class="karte__stadt" cx="122.8" cy="54.9" r="4.5"/>
+          <text class="karte__name" x="122.8" y="29.9" text-anchor="middle">Essen</text>
+          <text class="karte__zeit" x="122.8" y="42.9" text-anchor="middle">ca. 30 Min.</text>
+          <circle class="karte__stadt" cx="190.1" cy="41.2" r="4.5"/>
+          <text class="karte__name" x="190.1" y="16.2" text-anchor="middle">Bochum</text>
+          <text class="karte__zeit" x="190.1" y="29.2" text-anchor="middle">ca. 45 Min.</text>
+          <circle class="karte__stadt" cx="272.3" cy="24.5" r="4.5"/>
+          <text class="karte__name" x="281.3" y="29.5">Dortmund</text>
+          <text class="karte__zeit" x="281.3" y="42.5">ca. 55 Min.</text>
+          <circle class="karte__stadt" cx="99" cy="328.4" r="4.5"/>
+          <text class="karte__name" x="90" y="333.4" text-anchor="end">Köln</text>
+          <text class="karte__zeit" x="90" y="346.4" text-anchor="end">ca. 50 Min.</text>
+          <!-- Halle -->
+          <circle class="karte__ziel-ring" cx="64.9" cy="134.6" r="15"/>
+          <circle class="karte__ziel" cx="64.9" cy="134.6" r="8"/>
+          <text class="karte__ziel-name" x="85.9" y="150.6">BattleKart Ratingen</text>
+        </svg>
+      </figure>
+      <div>
+        <!-- Fahrzeiten laut Johannes (09.12.2026), mit dem Auto. Köln und Dortmund am selben Tag ergänzt. -->
+        <ul class="fahrzeiten" aria-label="Fahrzeit mit dem Auto">
+          <li><b>Düsseldorf</b><span>ca. 15 Min.</span></li>
+          <li><b>Duisburg</b><span>ca. 26 Min.</span></li>
+          <li><b>Mülheim an der Ruhr</b><span>ca. 30 Min.</span></li>
+          <li><b>Essen</b><span>ca. 30 Min.</span></li>
+          <li><b>Bochum</b><span>ca. 45 Min.</span></li>
+          <li><b>Köln</b><span>ca. 50 Min.</span></li>
+          <li><b>Dortmund</b><span>ca. 55 Min.</span></li>
+        </ul>
+        <p class="fahrzeiten__hinweis">Fahrzeit mit dem Auto, ungefähr.</p>
+        <div class="card map-card" style="margin-top:14px">
+          <address>
+            <b>BattleKart Düsseldorf-Ratingen</b>
+            Halskestraße 18<br>40880 Ratingen
+          </address>
+          <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-car"/></svg> Kostenlose Parkplätze direkt an der Halle, weitere direkt dahinter.</p>
+          <div class="row">
+            <a class="btn btn--ghost js-track" data-cta="anfahrt_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 DIE HALLE =================
+     Vorgabe Johannes 09.12.2026: keine m², keine Technik-Aussagen. Schwerpunkt: moderne Optik, Premium-Gefühl,
+     Zeit vor und nach dem Rennen. Positiv formulieren, ohne Seitenhiebe auf andere Hallen (Briefing). -->
+<section class="section section--alt" aria-labelledby="halle-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="halle-title">Modern gestaltet. <span class="hl">Gemacht zum Bleiben.</span></h2>
+      <p class="lead">Bei uns kommt ihr nicht nur zum Fahren. Die neue Halle in Ratingen ist hochwertig eingerichtet, mit Bar und Blick auf die Strecke. Nehmt euch vor und nach dem Rennen Zeit.</p>
+    </div>
+    <div class="halle">
+      <article class="card halle__punkt">
+        <!-- Foto: _inputs/assets/images/BattleKart Ratingen-28.jpg, 1200×800, neu in img/ -->
+        <img src="/img/ratingen-arena.webp" alt="Mehrere E-Karts fahren über die projizierte Strecke in der Arena von BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Moderne Halle</h3>
+          <p>Im Oktober 2026 neu eröffnet und durchgehend modern gestaltet, von der Strecke bis zur Bar.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <!-- Foto: _inputs/assets/images/DSC02765.JPG, 1200×800, neu in img/ -->
+        <img src="/img/ratingen-bar-glasfront.webp" alt="Tische und Sitzbänke vor der großen Glasfront mit Blick auf die Strecke bei BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Bar mit Glasfront</h3>
+          <p>Kalte und heiße Getränke, dazu der Blick durch die Glasfront auf die Strecke. Wer gerade nicht fährt, feuert die anderen an. Zuschauer sind willkommen.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <!-- Foto: _inputs/assets/images/DSC02824.JPG, 1200×800, neu in img/. Zwei Personen erkennbar.
+             [TODO: Einverständnis der beiden zur Veröffentlichung bestätigen, sonst Bild tauschen (z. B. Airhockey, BattleKart Ratingen-8.jpg).] -->
+        <img src="/img/ratingen-kicker.webp" alt="Zwei Gäste spielen Kicker im Aufenthaltsbereich von BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Vorher und nachher</h3>
+          <p>Vor dem Start erklärt euch das Team alles, was ihr wissen müsst. Nach dem Rennen bleibt ihr auf ein Getränk, spielt Airhockey oder Kicker und schaut den nächsten Rennen zu.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 SPIELMODI (Bildkarten wie /ga/kart/, seit 09.12.2026) ================= -->
+<section class="section" aria-labelledby="modi-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="modi-title">Sieben Spielmodi, <span class="hl">bis zu drei pro Buchung.</span></h2>
+    </div>
+    <!-- Bilder wie /ga/kart/ (img/battle*.webp, battlewanted.webp aus PR #14) -->
+    <div class="modes">
+      <article class="mode mode--neu">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <span class="mode__tag">Neu</span>
+        <h3>BattleWanted</h3>
+        <p>Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Speed</span>
+        <h3>BattleRace</h3>
+        <p>Rennen mit Raketen, Nitro und Ölflecken.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <span class="mode__tag">Teamwork</span>
+        <h3>BattleVirus</h3>
+        <p>Alle gegen das Virus, nur als Team zu stoppen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Team vs. Team</span>
+        <h3>BattleFoot</h3>
+        <p>Fußball mit Karts, Team gegen Team.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlepool.webp" alt="BattlePool: Spieler im Kart zielt auf eine riesige projizierte Kugel" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Präzision</span>
+        <h3>BattlePool</h3>
+        <p>Riesige Kugeln mit dem Kart einlochen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlesnake.webp" alt="BattleSnake: Lachender Fahrer im Kart, beleuchtet von der Projektion" width="768" height="384" loading="lazy" decoding="async">
+        <span class="mode__tag">Reaktion</span>
+        <h3>BattleSnake</h3>
+        <p>Snake in Hallengröße: sammeln, abschneiden.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlecolor.webp" alt="BattleColor: Spieler färbt mit dem Kart Felder auf dem Boden ein" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Taktik</span>
+        <h3>BattleColor</h3>
+        <p>Die meisten Felder einfärben gewinnt.</p>
+      </article>
+    </div>
+    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, wählt die bis zu 3 Spielmodi. In der Buchung seht ihr, ob ein Slot noch frei ist.</span></p>
+  </div>
+</section>
+
+<!-- ================= 7 PREISE ================= -->
+<section class="section section--alt" id="preise" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="price-title">Preise pro Person.</h2>
+      <!-- Gruppentarif ab 20 Personen (Korrektur 09.12.2026, PR #13). Das Briefing nennt noch 10. -->
+      <p class="lead">Für Erwachsene und unter 15 Jahren, 1, 2 oder 3 Spiele. Ab 20 Personen gibt es im Shop automatisch den Gruppentarif.</p>
+    </div>
+    <!-- PLASEO: Hier .pricing aus /ga/kart/ einsetzen (Preistabelle mit Tabs + Preisrechner), Zahlen wie dort (Stand nach PR #13: Gruppentarif ab 20).
+         Im Rechner unter »Jetzt buchen«: »Mehr als 20 Leute oder Firma? Angebot anfragen« mit
+         href="mailto:info@duesseldorf-ratingen.battlekart.com" (laut Briefing, statt Anfrageformular). -->
+  </div>
+</section>
+
+<!-- ================= 8 FÜR GRUPPEN (kein Kindergeburtstag) ================= -->
+<section class="section" aria-labelledby="gruppen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="gruppen-title">Für Gruppen.</h2>
+    </div>
+    <div class="occasions">
+      <article class="card occ">
+        <h3>Firmen &amp; Weihnachtsfeier</h3>
+        <p>Teamevent mit echtem Wettbewerb. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
+        <a class="link js-track" data-cta="occ_b2b_mail" href="mailto:info@duesseldorf-ratingen.battlekart.com">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>JGA</h3>
+        <p>Braut oder Bräutigam gegen den Rest, bis zu 12 Fahrer pro Rennen.</p>
+        <a class="link js-book js-track" data-cta="occ_jga" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Geburtstag für Erwachsene</h3>
+        <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi.</p>
+        <a class="link js-book js-track" data-cta="occ_geburtstag" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Gutscheine</h3>
+        <p>Ein Rennen verschenken. Den Gutschein für Ratingen gibt es direkt online.</p>
+        <a class="link js-track" data-cta="occ_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">Gutschein kaufen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9 BEWERTUNGEN =================
+     Zahlen laut Google-Profil am 09.12.2026: 5,0 Sterne, 80 Rezensionen (placeId ChIJm8oliZbJuEcRxrACm8RJ8fE).
+     Zitate wörtlich aus _geruest/stimmen.json. [TODO plaseo: dort steht noch 77, bitte auf 80 setzen; Zahlen vor dem Start noch einmal prüfen.]
+     Hinweis zur Echtheitsprüfung nach § 5b Abs. 3 UWG wie auf /ga/kart/ vorgesehen. -->
+<section class="section section--alt" aria-labelledby="bewertung-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="bewertung-title"><svg class="stern" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>5,0 Sterne bei Google.</h2>
+      <p class="lead">80 Bewertungen für BattleKart Düsseldorf-Ratingen, drei davon:</p>
+    </div>
+    <div class="stimmen">
+      <blockquote class="card stimme"><p>„Die Anlage ist brandneu, supermodern und wirklich toll gestaltet. Neben der Kartstrecke gibt es zum Beispiel auch Airhockey und einen Kicker […]. Parkplätze sind kostenlos direkt vor der Halle.“</p><footer>Alexander, Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Endlich gibt's in Ratingen mal was Cooles! Kart fahren aber next Level! Das hat eine riesen Spaß gemacht! Verschiedene Spiele gibt's zur Auswahl und auch für Anfänger geeignet!“</p><footer>Olivia K., Oktober 2026</footer></blockquote>
+      <blockquote class="card stimme"><p>„Selten soviel Spaß gehabt und die Leute vor Ort sind total nett und erklären alles super! Unbedingt einen Ausflug wert!“</p><footer>Christina O., Oktober 2026</footer></blockquote>
+    </div>
+    <p class="bewertung__fuss"><a class="js-track" data-cta="bewertung_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener">Alle Bewertungen bei Google lesen</a> · Stand: Dezember 2026. Die Bewertungen stammen von Google, wir prüfen sie nicht auf Echtheit.</p>
+  </div>
+</section>
+
+<!-- ================= 10 FRAGEN ================= -->
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <h2 id="faq-title">Gut zu wissen</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Ist das ein eigenes BattleKart-Center?</summary>
+        <p>Ja. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist ein eigenes Center, eröffnet im Oktober 2026, mit eigener Buchung.</p>
+      </details>
+      <details>
+        <summary>Gelten Gutscheine anderer BattleKart-Hallen hier?</summary>
+        <p>Nein. Gutscheine gelten nur in dem Center, das sie ausgestellt hat. Gutscheine für Ratingen gibt es <a class="js-track" data-cta="faq_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">direkt online</a>.</p>
+      </details>
+      <details>
+        <!-- Sieben Spielmodi wie im Briefing, BattleWanted seit 11/2026 (PR #14). -->
+        <summary>Sind die Spiele dieselben wie in anderen BattleKart-Hallen?</summary>
+        <p>Ja, die Spiele sind bei BattleKart überall gleich. In Ratingen wählt ihr aus sieben Spielmodi, bis zu drei pro Buchung.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert ein Spiel?</summary>
+        <p>15 Minuten, inklusive Ein- und Ausstieg.</p>
+      </details>
+      <details>
+        <summary>Gibt es eine Mindestgröße oder ein Mindestalter?</summary>
+        <p>Wer fährt, muss mindestens 1,45 m groß sein. Ein Mindestalter gibt es nicht.</p>
+      </details>
+      <details>
+        <summary>Brauche ich einen Helm?</summary>
+        <p>Nein. Die Karts haben ein Antikollisionssystem. Vor der Fahrt gibt es eine kurze Einweisung.</p>
+      </details>
+      <details>
+        <summary>Was soll ich anziehen?</summary>
+        <p>Bequeme Kleidung und feste, geschlossene Schuhe. Helle Kleidung vermeidet ihr am besten.</p>
+      </details>
+      <details>
+        <!-- Laut Johannes keine Speisen, nur Getränke (andere Seiten nennen noch »eine kleine Auswahl an Speisen«) -->
+        <summary>Gibt es Essen und Getränke?</summary>
+        <p>Es gibt kalte und heiße Getränke. Von der Bar schaut ihr durch die Glasfront direkt auf die Strecke.</p>
+      </details>
+      <details>
+        <summary>Wo parke ich?</summary>
+        <p>Kostenlos direkt an der Halle. Weitere Parkplätze gibt es direkt hinter der Halle.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 ABSCHLUSS ================= -->
+<section class="section final final--halle" aria-labelledby="final-title">
+  <!-- Hintergrund: Panorama der leeren Halle (_inputs/assets/images/BattleKart Ratingen Panorama.jpg), nur Schmuck -->
+  <picture class="final__bild">
+    <source media="(max-width: 720px)" srcset="/img/ratingen-halle-panorama-mobil.webp" width="750" height="1000">
+    <img src="/img/ratingen-halle-panorama.webp" alt="" width="1800" height="634" loading="lazy" decoding="async">
+  </picture>
+  <div class="wrap">
+    <h2 id="final-title">Slot sichern. <span class="hl">Wer zuerst bucht, wählt die Spiele.</span></h2>
+    <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+    <!-- Öffnungszeiten laut Briefing 09.12.2026. [TODO plaseo: Ferienzeiten stehen noch nicht in js/infos.js bzw. OPEN im Gerüst.] -->
+    <div class="zeiten">
+      <div class="card">
+        <h3>Öffnungszeiten</h3>
+        <ul>
+          <li><span>Montag</span><b>geschlossen</b></li>
+          <li><span>Dienstag bis Donnerstag</span><b>15–21 Uhr</b></li>
+          <li><span>Freitag</span><b>15–22 Uhr</b></li>
+          <li><span>Samstag</span><b>10–22 Uhr</b></li>
+          <li><span>Sonntag</span><b>10–21 Uhr</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>In den Ferien</h3>
+        <ul>
+          <li><span>Montag bis Donnerstag</span><b>10–21 Uhr</b></li>
+          <li><span>Freitag</span><b>10–22 Uhr</b></li>
+          <li><span>Samstag</span><b>10–22 Uhr</b></li>
+          <li><span>Sonntag</span><b>10–21 Uhr</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kontakt-zeile">
+      <p>BattleKart Düsseldorf-Ratingen · Halskestraße 18, 40880 Ratingen · <a class="js-track" data-cta="final_phone" href="tel:+492102445500">02102&nbsp;445500</a></p>
+      <div class="row">
+        <a class="btn btn--ghost js-track" data-cta="final_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
