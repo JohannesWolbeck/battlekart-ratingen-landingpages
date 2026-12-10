@@ -202,12 +202,12 @@
 </section>
 
 <!-- ================= SPIELMODI =================
-     Die sechs Spiele in Ratingen laut battlekart.com/de/duesseldorf-ratingen. Beschreibungen nach den Spielseiten von battlekart.com.
-     Ohne JavaScript stehen alle sechs untereinander, mit JavaScript als Auswahl (Skript im Gerüst, #modi). -->
+     Die sieben Spiele in Ratingen laut battlekart.com/de/duesseldorf-ratingen. Beschreibungen nach den Spielseiten von battlekart.com.
+     Ohne JavaScript stehen alle sieben untereinander, mit JavaScript als Auswahl (Skript im Gerüst, #modi). -->
 <section class="section section--alt modi" id="modi" aria-labelledby="modi-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 id="modi-title">Sechs Spiele, drei pro Buchung.</h2>
+      <h2 id="modi-title">Sieben Spiele, drei pro Buchung.</h2>
       <p class="lead">Manche fahrt ihr jeder gegen jeden, andere nur als Team.</p>
     </div>
     <div class="modi__auswahl" role="tablist" aria-label="Spielmodi">
@@ -217,6 +217,7 @@
       <button type="button" role="tab" id="tab-virus" aria-controls="modus-virus" aria-selected="false">BattleVirus</button>
       <button type="button" role="tab" id="tab-pool" aria-controls="modus-pool" aria-selected="false">BattlePool</button>
       <button type="button" role="tab" id="tab-snake" aria-controls="modus-snake" aria-selected="false">BattleSnake</button>
+      <button type="button" role="tab" id="tab-wanted" aria-controls="modus-wanted" aria-selected="false">BattleWanted</button>
     </div>
     <div class="modi__buehne">
       <article class="modus" id="modus-race" role="tabpanel" aria-labelledby="tab-race">
@@ -265,6 +266,14 @@
           <h3>BattleSnake</h3>
           <p class="modus__art">Jeder gegen jeden</p>
           <p>Sammelt Früchte, und hinter eurem Kart wächst eine Schlange. Wer den Rand oder eine fremde Schlange berührt, verliert alles. Am Ende gewinnt die längste Schlange.</p>
+        </div>
+      </article>
+      <article class="modus" id="modus-wanted" role="tabpanel" aria-labelledby="tab-wanted">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <div class="modus__text">
+          <h3>BattleWanted</h3>
+          <p class="modus__art">Jeder gegen jeden</p>
+          <p>Das neue Spiel: Kopfgeldjagd im Wilden Westen. Jeder bekommt ein Ziel, schaltet es aus, kassiert die Belohnung und jagt das nächste. Aber während ihr zielt, steht euer Name längst auf einer anderen Liste.</p>
         </div>
       </article>
     </div>

@@ -370,6 +370,9 @@ section { position: relative; }
 .mode__tag { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px var(--line-strong); backdrop-filter: blur(4px); }
 .mode h3 { margin-top: 12px; font-size: 2rem; }
 .mode p { margin-top: 6px; color: #DCD8EA; font-size: .95rem; }
+/* BattleWanted (neu seit 11/2026): breite Karte über den übrigen sechs; auf schmalen Bildschirmen normal im Karussell */
+.mode--neu .mode__tag { background: var(--orange); box-shadow: none; }
+@media (min-width: 901px) { .mode--neu { grid-column: 1 / -1; } }
 .modes__note { margin-top: 18px; color: var(--muted); font-size: .95rem; display: flex; gap: 10px; align-items: center; }
 .modes__note svg { width: 20px; height: 20px; color: var(--yellow); flex: none; }
 
@@ -640,12 +643,18 @@ section { position: relative; }
 <section class="section" aria-labelledby="modes-title">
   <div class="wrap">
     <div class="section__head">
-      <span class="kicker">6 Spielmodi</span>
-      <h2 id="modes-title">Nicht nur ein Rennen. <span class="hl">Sechs Arten zu gewinnen.</span></h2>
+      <span class="kicker">7 Spielmodi</span>
+      <h2 id="modes-title">Nicht nur ein Rennen. <span class="hl">Sieben Arten zu gewinnen.</span></h2>
       <p class="lead">Pro Buchung wählt ihr bis zu 3 verschiedene Spielmodi.</p>
     </div>
     <!-- BILDER – VOR LIVEGANG: Originale auf battlekart.com sind 1–3 MB groß. Als WebP (~1200 px, < 200 KB) lokal ablegen. -->
     <div class="modes">
+      <article class="mode mode--neu">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <span class="mode__tag">Neu</span>
+        <h3>BattleWanted</h3>
+        <p>Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</p>
+      </article>
       <article class="mode">
         <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
         <span class="mode__tag">Speed</span>
@@ -825,7 +834,7 @@ section { position: relative; }
       </article>
       <article class="step">
         <div class="step__icon"><svg><use href="#i-trophy"/></svg></div>
-        <h3>6 Spielmodi</h3>
+        <h3>7 Spielmodi</h3>
         <p>Rennen, Fußball, Billard, Snake und mehr. Bis zu 3 verschiedene Modi pro Buchung.</p>
       </article>
     </div>
@@ -1075,7 +1084,7 @@ section { position: relative; }
     },
     alternative: {
       a: 'Kartfahren wie im Videospiel', b: '– ohne Helm in Ratingen.',
-      sub: 'Echte E-Karts, 6 Spielmodi und Power-ups auf dem Boden. Kein Helm, keine Abgase, gleiche Chancen für alle – ab 1,45 m (kein Mindestalter), kostenlos parken direkt vor der Halle.',
+      sub: 'Echte E-Karts, 7 Spielmodi und Power-ups auf dem Boden. Kein Helm, keine Abgase, gleiche Chancen für alle – ab 1,45 m (kein Mindestalter), kostenlos parken direkt vor der Halle.',
       occ: 'alternative'
     },
     standort: {
