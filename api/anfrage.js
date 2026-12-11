@@ -16,13 +16,11 @@ const tls = require('tls');
 const crypto = require('crypto');
 
 const EMPFAENGER_STANDARD = 'info@duesseldorf-ratingen.battlekart.com';
-const ANLAESSE = ['Geburtstag', 'Firmen-/Geschäftsausflug', 'Vereinsausflug', 'Schulausflug', 'JGA'];
 // Runden pro Spieler: 1 bis 6, je 15 Minuten (Johannes 11.12.2026)
 const RUNDEN = { '1': '1 Runde (15 Min.)', '2': '2 Runden (30 Min.)', '3': '3 Runden (45 Min.)',
   '4': '4 Runden (60 Min.)', '5': '5 Runden (75 Min.)', '6': '6 Runden (90 Min.)' };
 // Geschlossene Tage (Johannes 11.12.2026), gleiche Liste wie im Formular-Skript der Seite
 const GESCHLOSSEN = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'];
-const STEUERZEICHEN = /[\u0000-\u001f\u007f]/;
 const EMAIL = /^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[^\s@<>()",;:\\[\]]{2,}$/;
 
 function antwort(res, status, daten) {
@@ -59,23 +57,20 @@ const heuteBerlin = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Eu
 /* Prüfen: gibt { fehler } oder die bereinigten Angaben zurück */
 function pruefen(d) {
   const a = {
-    name: wert(d.name), email: wert(d.email), spieler: wert(d.spieler), runden: wert(d.runden),
-    datum: wert(d.datum), von: wert(d.von), bis: wert(d.bis), anlass: wert(d.anlass),
+    email: wert(d.email), spieler: wert(d.spieler), runden: wert(d.runden), datum: wert(d.datum), start: wert(d.start),
   };
-  if (a.name.length < 2 || a.name.length > 80 || STEUERZEICHEN.test(a.name)) return { fehler: 'Bitte gebt euren Namen an.' };
   if (a.email.length > 120 || !EMAIL.test(a.email)) return { fehler: 'Bitte prüft die E-Mail-Adresse.' };
   const spieler = Number(a.spieler);
   if (!/^\d{1,3}$/.test(a.spieler) || spieler < 1 || spieler > 500) return { fehler: 'Bitte gebt die Anzahl der Spieler an (1 bis 500).' };
   if (!Object.prototype.hasOwnProperty.call(RUNDEN, a.runden)) return { fehler: 'Bitte wählt die Runden pro Spieler.' };
-  if (!ANLAESSE.includes(a.anlass)) return { fehler: 'Bitte wählt einen Anlass.' };
   const tag = new Date(a.datum + 'T12:00:00Z');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.datum) || isNaN(tag) || tag.toISOString().slice(0, 10) !== a.datum) return { fehler: 'Bitte wählt ein Datum.' };
   const heute = heuteBerlin();
   const grenze = String(Number(heute.slice(0, 4)) + 2) + heute.slice(4);
   if (a.datum < heute || a.datum > grenze) return { fehler: 'Bitte wählt ein Datum ab heute.' };
   if (GESCHLOSSEN.includes(a.datum)) return { fehler: 'An diesem Tag haben wir geschlossen. Sucht euch gern einen anderen aus.' };
-  const zeit = /^(1\d|2[0-2]):(00|30)$/;
-  if (!zeit.test(a.von) || !zeit.test(a.bis) || a.von < '10:00' || a.bis > '22:00' || a.bis <= a.von) return { fehler: 'Bitte prüft den Zeitraum.' };
+  // Startzeit 10:00 bis 21:30 in halben Stunden (Johannes 11.12.2026: nur Start, kein Ende)
+  if (!/^(1\d|2[01]):(00|30)$/.test(a.start)) return { fehler: 'Bitte wählt eine Startzeit.' };
   a.spieler = spieler;
   return { angaben: a };
 }
@@ -93,15 +88,13 @@ function datumLang(iso) {
 
 function nachrichtBauen(a, absender, empfaenger) {
   const datum = datumLang(a.datum);
-  const betreff = 'Anfrage ' + a.anlass + ': ' + a.spieler + ' Spieler am ' + datum + ' (' + a.name + ')';
+  const betreff = 'Anfrage: ' + a.spieler + ' Spieler am ' + datum + ', ' + a.start + ' Uhr';
   const text = [
     'Neue Anfrage über die Kampagnenseite /ga/ratingen/',
     '',
-    'Name:               ' + a.name,
     'E-Mail:             ' + a.email,
-    'Anlass:             ' + a.anlass,
     'Datum:              ' + datum,
-    'Zeitraum:           ' + a.von + ' bis ' + a.bis + ' Uhr',
+    'Startzeit:          ' + a.start + ' Uhr',
     'Anzahl Spieler:     ' + a.spieler,
     'Runden pro Spieler: ' + RUNDEN[a.runden],
     '',
@@ -112,7 +105,7 @@ function nachrichtBauen(a, absender, empfaenger) {
   return [
     'From: ' + kopf('BattleKart Anfrage') + ' <' + absender + '>',
     'To: <' + empfaenger + '>',
-    'Reply-To: ' + kopf(a.name) + ' <' + a.email + '>',
+    'Reply-To: <' + a.email + '>',
     'Subject: ' + kopf(betreff),
     'Date: ' + new Date().toUTCString(),
     'Message-ID: <' + crypto.randomUUID() + '@' + domain + '>',

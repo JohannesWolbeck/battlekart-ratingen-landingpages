@@ -628,15 +628,12 @@ section { position: relative; }
 .anfrage__intro { margin-top: 8px; color: var(--muted); }
 .anfrage__felder { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
 .feld { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.feld > span, .feld legend { padding: 0; font-weight: 700; font-size: .9rem; }
-.feld legend { margin-bottom: 6px; }
+.feld > span { padding: 0; font-weight: 700; font-size: .9rem; }
 .feld--breit { grid-column: 1 / -1; }
 .feld input, .feld select { width: 100%; min-height: 46px; padding: 10px 12px; border: 0; border-radius: var(--radius-sm);
   background: rgba(0, 0, 0, .28); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); font: inherit; color-scheme: dark; }
 .feld select option { background: var(--surface); color: var(--text); }
 .feld input:focus-visible, .feld select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
-.zeitraum { display: flex; align-items: center; gap: 10px; color: var(--muted); }
-.zeitraum label { flex: 1; }
 .anfrage__falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .anfrage__fehler { margin-top: 14px; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(224, 48, 30, .15); box-shadow: inset 0 0 0 1px rgba(224, 48, 30, .5); }
 .anfrage .btn { margin-top: 18px; }
@@ -742,7 +739,7 @@ section { position: relative; }
   </div>
   <div class="wrap">
     <div class="hero__content">
-      <h1 id="hero-title">Neu, modern &amp; XXL: <span class="hl">BattleKart-Ratingen</span>, Benchmark in Düsseldorf.</h1>
+      <h1 id="hero-title">Neu, modern &amp; XXL: <span class="hl">BattleKart-Ratingen</span> Highlight in Düsseldorf.</h1>
       <!-- H1 und Einstieg laut Johannes (11.12.2026), wörtlich übernommen: »BattleKart-Ratingen« farbig, Rest weiß.
            Ton: locker, jugendlich, leicht ironisch; Ziel: sofort buchen. -->
       <p class="hero__sub">Eines der größten Kart-Center der Region. Hochmodern, beheizt, klimatisiert. Regelmäßige Aktionen und eine Lounge mit Blick über die komplette Strecke, perfekt, um nach dem Rennen gemeinsam anzustoßen.<br>Wenn nicht hier, wo dann?</p>
@@ -990,7 +987,7 @@ section { position: relative; }
             <li>
               <b>Firmen &amp; Weihnachtsfeier</b>
               <p>Teambuilding, bei dem wirklich alle mitmachen. Wer im Meeting schweigt, fährt hier plötzlich Rakete. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
-              <a class="link js-track" data-cta="occ_b2b_anfrage" href="#anfrage" data-anfrage-anlass="Firmen-/Geschäftsausflug">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+              <a class="link js-track" data-cta="occ_b2b_anfrage" href="#anfrage">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
             </li>
             <li>
               <b>JGA</b>
@@ -1015,21 +1012,11 @@ section { position: relative; }
         <h3 id="anfrage-title">Lieber erst anfragen?</h3>
         <p class="anfrage__intro">Große Runde, Firmenevent oder noch Fragen? Sagt uns, was ihr vorhabt. Wir melden uns innerhalb von 48 Stunden.</p>
         <div class="anfrage__felder">
-          <label class="feld"><span>Name</span><input name="name" type="text" autocomplete="name" required minlength="2" maxlength="80"></label>
-          <label class="feld"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label class="feld feld--breit"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
           <label class="feld"><span>Anzahl Spieler</span><input name="spieler" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="z. B. 14" required></label>
           <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="4">4 Runden (60 Min.)</option><option value="5">5 Runden (75 Min.)</option><option value="6">6 Runden (90 Min.)</option></select></label>
           <label class="feld"><span>Datum</span><input name="datum" type="date" required></label>
-          <label class="feld"><span>Anlass</span><select name="anlass" required><option value="">Bitte wählen</option><option>Geburtstag</option><option>Firmen-/Geschäftsausflug</option><option>Vereinsausflug</option><option>Schulausflug</option><option>JGA</option></select></label>
-          <fieldset class="feld feld--breit">
-            <legend>Zeitraum</legend>
-            <div class="zeitraum">
-              <label><span class="sr-only">Von</span><select name="von" required><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option selected>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></label>
-              <span aria-hidden="true">bis</span>
-              <label><span class="sr-only">Bis</span><select name="bis" required><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
-              <span aria-hidden="true">Uhr</span>
-            </div>
-          </fieldset>
+          <label class="feld"><span>Startzeit</span><select name="start" required><option value="10:00">10:00 Uhr</option><option value="10:30">10:30 Uhr</option><option value="11:00">11:00 Uhr</option><option value="11:30">11:30 Uhr</option><option value="12:00">12:00 Uhr</option><option value="12:30">12:30 Uhr</option><option value="13:00">13:00 Uhr</option><option value="13:30">13:30 Uhr</option><option value="14:00">14:00 Uhr</option><option value="14:30">14:30 Uhr</option><option value="15:00">15:00 Uhr</option><option value="15:30">15:30 Uhr</option><option value="16:00">16:00 Uhr</option><option value="16:30">16:30 Uhr</option><option value="17:00">17:00 Uhr</option><option value="17:30">17:30 Uhr</option><option value="18:00" selected>18:00 Uhr</option><option value="18:30">18:30 Uhr</option><option value="19:00">19:00 Uhr</option><option value="19:30">19:30 Uhr</option><option value="20:00">20:00 Uhr</option><option value="20:30">20:30 Uhr</option><option value="21:00">21:00 Uhr</option><option value="21:30">21:30 Uhr</option></select></label>
         </div>
         <!-- Falle für Spam-Bots: für Menschen unsichtbar, bleibt leer -->
         <div class="anfrage__falle" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -1063,20 +1050,14 @@ section { position: relative; }
       if (/^\d{4}-\d{2}-\d{2}$/.test(heute)) feld('datum').min = heute;
 
       function pruefen() {
-        var d = feld('datum'), von = feld('von'), bis = feld('bis');
+        var d = feld('datum');
         d.setCustomValidity(GESCHLOSSEN.indexOf(d.value) > -1 ? 'An diesem Tag haben wir geschlossen. Sucht euch gern einen anderen aus.' : '');
-        bis.setCustomValidity(bis.value <= von.value ? '»Bis« muss nach »von« liegen.' : '');
       }
-      ['datum', 'von', 'bis'].forEach(function (n) { feld(n).addEventListener('change', pruefen); });
-
-      /* Links »Angebot anfragen« bei den Anlässen wählen den passenden Anlass vor */
-      document.querySelectorAll('[data-anfrage-anlass]').forEach(function (a) {
-        a.addEventListener('click', function () { feld('anlass').value = a.getAttribute('data-anfrage-anlass'); });
-      });
+      feld('datum').addEventListener('change', pruefen);
 
       function angaben() {
         var d = {};
-        ['name', 'email', 'spieler', 'runden', 'datum', 'von', 'bis', 'anlass', 'website'].forEach(function (n) { d[n] = feld(n).value.trim(); });
+        ['email', 'spieler', 'runden', 'datum', 'start', 'website'].forEach(function (n) { d[n] = feld(n).value.trim(); });
         return d;
       }
       function datumLang(iso) {
@@ -1086,21 +1067,21 @@ section { position: relative; }
       function mailLink(d) {
         var runden = feld('runden').options[feld('runden').selectedIndex].text;
         var text = ['Hallo BattleKart-Team,', '', 'wir möchten gern anfragen:', '',
-          'Name: ' + d.name, 'E-Mail: ' + d.email, 'Anlass: ' + d.anlass, 'Datum: ' + datumLang(d.datum),
-          'Zeitraum: ' + d.von + ' bis ' + d.bis + ' Uhr', 'Anzahl Spieler: ' + d.spieler, 'Runden pro Spieler: ' + runden].join('\r\n');
-        return 'mailto:' + ZIEL + '?subject=' + encodeURIComponent('Anfrage ' + d.anlass + ': ' + d.spieler + ' Spieler am ' + datumLang(d.datum))
+          'E-Mail: ' + d.email, 'Datum: ' + datumLang(d.datum), 'Startzeit: ' + d.start + ' Uhr',
+          'Anzahl Spieler: ' + d.spieler, 'Runden pro Spieler: ' + runden].join('\r\n');
+        return 'mailto:' + ZIEL + '?subject=' + encodeURIComponent('Anfrage: ' + d.spieler + ' Spieler am ' + datumLang(d.datum) + ', ' + d.start + ' Uhr')
           + '&body=' + encodeURIComponent(text);
       }
       function zeigen(gesendet, d) {
         document.getElementById('danke-title').textContent = gesendet ? 'Anfrage ist raus!' : 'Fast geschafft!';
         document.getElementById('danke-text').textContent = gesendet
-          ? 'Danke für eure Anfrage, ' + d.name + '. Wir melden uns innerhalb von 48 Stunden bei euch.'
-          : 'Danke für eure Anfrage, ' + d.name + '. Sie steht fertig in eurem Mailprogramm: einmal auf Senden drücken, dann melden wir uns innerhalb von 48 Stunden.';
+          ? 'Danke für eure Anfrage. Wir melden uns innerhalb von 48 Stunden bei euch.'
+          : 'Danke für eure Anfrage. Sie steht fertig in eurem Mailprogramm: einmal auf Senden drücken, dann melden wir uns innerhalb von 48 Stunden.';
         var m = document.getElementById('danke-mail');
         m.hidden = gesendet;
         if (!gesendet) document.getElementById('danke-mail-link').href = mailLink(d);
         window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'lp_anfrage', lp_anfrage: gesendet ? 'gesendet' : 'mailprogramm', lp_anlass: d.anlass, lp_players: +d.spieler });
+        window.dataLayer.push({ event: 'lp_anfrage', lp_anfrage: gesendet ? 'gesendet' : 'mailprogramm', lp_players: +d.spieler });
         if (gesendet) form.reset();
         if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
       }
