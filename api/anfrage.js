@@ -17,7 +17,9 @@ const crypto = require('crypto');
 
 const EMPFAENGER_STANDARD = 'info@duesseldorf-ratingen.battlekart.com';
 const ANLAESSE = ['Geburtstag', 'Firmen-/Geschäftsausflug', 'Vereinsausflug', 'Schulausflug', 'JGA'];
-const RUNDEN = { '1': '1 Runde (15 Min.)', '2': '2 Runden (30 Min.)', '3': '3 Runden (45 Min.)', 'mehr': 'mehr als 3 Runden' };
+// Runden pro Spieler: 1 bis 6, je 15 Minuten (Johannes 11.12.2026)
+const RUNDEN = { '1': '1 Runde (15 Min.)', '2': '2 Runden (30 Min.)', '3': '3 Runden (45 Min.)',
+  '4': '4 Runden (60 Min.)', '5': '5 Runden (75 Min.)', '6': '6 Runden (90 Min.)' };
 // Geschlossene Tage (Johannes 11.12.2026), gleiche Liste wie im Formular-Skript der Seite
 const GESCHLOSSEN = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'];
 const STEUERZEICHEN = /[\u0000-\u001f\u007f]/;

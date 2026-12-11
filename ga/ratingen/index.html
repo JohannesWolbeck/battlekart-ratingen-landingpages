@@ -643,6 +643,32 @@ section { position: relative; }
 .anfrage__hinweis a { color: var(--text); }
 @media (max-width: 480px) { .anfrage { padding: 22px 18px; } .anfrage__felder { grid-template-columns: 1fr; } }
 
+/* ---------- Preise: links Preistabelle + Für Gruppen, rechts Anfrage ---------- */
+.pricing__links { display: grid; gap: 20px; align-content: start; min-width: 0; }
+/* Formular bleibt am Desktop beim Scrollen neben Preistabelle und Gruppen sichtbar */
+@media (min-width: 901px) { .pricing .anfrage { position: sticky; top: calc(var(--header-h) + 16px); } }
+.gruppen { padding: 24px 26px; }
+.gruppen h3 { font-size: 1.5rem; }
+.gruppen__liste { list-style: none; margin: 12px 0 0; padding: 0; }
+.gruppen__liste li { padding: 14px 0; border-top: 1px dashed var(--line-strong); }
+.gruppen__liste li:first-child { border-top: 0; padding-top: 4px; }
+.gruppen__liste li:last-child { padding-bottom: 0; }
+.gruppen__liste b { display: block; font-weight: 800; font-size: 1.05rem; }
+.gruppen__liste p { margin-top: 4px; color: var(--muted); font-size: .95rem; }
+.gruppen__liste a.link { margin-top: 6px; font-weight: 800; text-decoration: none; color: var(--orange-hi); display: inline-flex; align-items: center; gap: 6px; }
+.gruppen__liste a.link:hover { text-decoration: underline; }
+.gruppen__liste a.link svg { width: 16px; height: 16px; }
+
+/* ---------- Gutscheine: eigener, schmaler Block mit Kartenbild ---------- */
+.section--kompakt { padding: clamp(40px, 6vw, 72px) 0; }
+.gutschein { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 20px; }
+.gutschein__bild { display: block; width: 100%; height: auto; }
+.gutschein__text h2 { margin-top: 0; font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+.gutschein__text p { margin-top: 8px; color: var(--muted); }
+.gutschein__text .btn { margin-top: 14px; }
+@media (max-width: 480px) { .gutschein { grid-template-columns: 1fr; } .gutschein__bild { width: 150px; } }
+@media (min-width: 900px) { .gutschein { grid-template-columns: 200px 1fr; gap: 36px; padding: 26px 40px; } }
+
 /* ---------- Danke-Fenster ---------- */
 .danke { width: min(440px, calc(100vw - 32px)); padding: 30px 26px 26px; border: 0; border-radius: var(--radius);
   background: var(--surface); color: var(--text); text-align: center;
@@ -743,7 +769,7 @@ section { position: relative; }
 <div class="factbar">
   <div class="wrap">
     <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
-      <li><b>Neu</b><span>seit Oktober 2026</span></li>
+      <li><b>Neu</b><span>frisch eröffnet in Ratingen</span></li>
       <li><b>Bis 12</b><span>Fahrer pro Runde</span></li>
       <li><b>Gratis</b><span>parken direkt vor der Tür</span></li>
       <li><b>ab 1,45 m</b><span>kein Mindestalter</span></li>
@@ -767,7 +793,7 @@ section { position: relative; }
         <img src="/img/ratingen-arena.webp" alt="Mehrere E-Karts fahren über die projizierte Strecke in der Arena von BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
         <div class="halle__text">
           <h3>Brandneu und durchgestylt</h3>
-          <p>Seit Oktober 2026 offen und von der Strecke bis zur Bar modern gestaltet. Eure Gruppenfotos werden es euch danken.</p>
+          <p>Von der Strecke bis zur Lounge ist hier alles modern gestaltet. Eure Gruppenfotos werden es euch danken, eure Story sowieso.</p>
         </div>
       </article>
       <article class="card halle__punkt">
@@ -935,6 +961,7 @@ section { position: relative; }
       <p class="lead">Für Erwachsene und unter 15 Jahren, 1, 2 oder 3 Spiele. Ab 20 Personen rechnet der Shop den Gruppentarif automatisch. Alles, was größer oder spezieller ist, schickt ihr uns einfach als Anfrage.</p>
     </div>
     <div class="pricing">
+      <div class="pricing__links">
       <!-- Preistabelle (ANPASSEN: muss mit der Center-Seite übereinstimmen) -->
       <div class="card prices">
         <h3>Preis pro Person</h3>
@@ -956,6 +983,29 @@ section { position: relative; }
         <p class="prices__note">Preise pro Person. 1 Spiel = 15 Minuten inkl. Ein- und Ausstieg. Jedes weitere Spiel 17 € (unter 15: 14 €). Größere Gruppe? Ab 20 Personen erhältst du im Shop automatisch den Gruppentarif!</p>
       </div>
 
+        <!-- Für Gruppen: seit 11.12.2026 kein eigener Abschnitt mehr, sondern hier bei Preisen und Anfrage (Johannes) -->
+        <div class="card gruppen">
+          <h3 id="gruppen-title">Für Gruppen. <span class="hl">Je mehr, desto lauter.</span></h3>
+          <ul class="gruppen__liste">
+            <li>
+              <b>Firmen &amp; Weihnachtsfeier</b>
+              <p>Teambuilding, bei dem wirklich alle mitmachen. Wer im Meeting schweigt, fährt hier plötzlich Rakete. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
+              <a class="link js-track" data-cta="occ_b2b_anfrage" href="#anfrage" data-anfrage-anlass="Firmen-/Geschäftsausflug">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>JGA</b>
+              <p>Braut oder Bräutigam gegen den Rest der Truppe. Bis zu 12 Fahrer pro Rennen, keine Gnade.</p>
+              <a class="link js-book js-track" data-cta="occ_jga" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>Geburtstag für Erwachsene</b>
+              <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi und darf trotzdem verlieren.</p>
+              <a class="link js-book js-track" data-cta="occ_geburtstag" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
       <!-- Anfrageformular (Johannes, 11.12.2026). Das Skript unten schickt die Angaben an /api/anfrage (Vercel-Funktion,
            Mail an info@duesseldorf-ratingen.battlekart.com). Ist die Funktion nicht eingerichtet oder schlägt der Versand fehl,
            öffnet sich das Mailprogramm mit allen Angaben. Ohne Skript schickt das Formular per Mailprogramm (action).
@@ -968,7 +1018,7 @@ section { position: relative; }
           <label class="feld"><span>Name</span><input name="name" type="text" autocomplete="name" required minlength="2" maxlength="80"></label>
           <label class="feld"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
           <label class="feld"><span>Anzahl Spieler</span><input name="spieler" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="z. B. 14" required></label>
-          <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="mehr">Mehr als 3</option></select></label>
+          <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="4">4 Runden (60 Min.)</option><option value="5">5 Runden (75 Min.)</option><option value="6">6 Runden (90 Min.)</option></select></label>
           <label class="feld"><span>Datum</span><input name="datum" type="date" required></label>
           <label class="feld"><span>Anlass</span><select name="anlass" required><option value="">Bitte wählen</option><option>Geburtstag</option><option>Firmen-/Geschäftsausflug</option><option>Vereinsausflug</option><option>Schulausflug</option><option>JGA</option></select></label>
           <fieldset class="feld feld--breit">
@@ -1083,33 +1133,17 @@ section { position: relative; }
   </div>
 </section>
 
-<!-- ================= 8 FÜR GRUPPEN (kein Kindergeburtstag) ================= -->
-<section class="section" aria-labelledby="gruppen-title">
+<!-- ================= 8 GUTSCHEINE (eigener Block mit Kartenbild, Johannes 11.12.2026) ================= -->
+<section class="section section--kompakt" aria-labelledby="gutschein-title">
   <div class="wrap">
-    <div class="section__head">
-      <h2 id="gruppen-title">Für Gruppen. <span class="hl">Je mehr, desto lauter.</span></h2>
-    </div>
-    <div class="occasions">
-      <article class="card occ">
-        <h3>Firmen &amp; Weihnachtsfeier</h3>
-        <p>Teambuilding, bei dem wirklich alle mitmachen. Wer im Meeting schweigt, fährt hier plötzlich Rakete. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
-        <a class="link js-track" data-cta="occ_b2b_anfrage" href="#anfrage" data-anfrage-anlass="Firmen-/Geschäftsausflug">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
-      </article>
-      <article class="card occ">
-        <h3>JGA</h3>
-        <p>Braut oder Bräutigam gegen den Rest der Truppe. Bis zu 12 Fahrer pro Rennen, keine Gnade.</p>
-        <a class="link js-book js-track" data-cta="occ_jga" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
-      </article>
-      <article class="card occ">
-        <h3>Geburtstag für Erwachsene</h3>
-        <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi und darf trotzdem verlieren.</p>
-        <a class="link js-book js-track" data-cta="occ_geburtstag" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
-      </article>
-      <article class="card occ">
-        <h3>Gutscheine</h3>
-        <p>Das Geschenk, über das sich garantiert niemand beschwert. Den Gutschein für Ratingen gibt es direkt online.</p>
-        <a class="link js-track" data-cta="occ_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">Gutschein kaufen <svg><use href="#i-arrow"/></svg></a>
-      </article>
+    <div class="card gutschein">
+      <!-- Bild: Gutscheinkarten-Mockup (_inputs/assets/Gift Cards-*.png, freigestellt), 420×453, neu in img/ -->
+      <img class="gutschein__bild" src="/img/gutschein-karten.webp" alt="Zwei gelbe BattleKart-Gutscheinkarten mit roter Schleife" width="420" height="453" loading="lazy" decoding="async">
+      <div class="gutschein__text">
+        <h2 id="gutschein-title">Gutscheine. <span class="hl">Online oder vor Ort.</span></h2>
+        <p>Das Geschenk, über das sich garantiert niemand beschwert. Gutscheine für BattleKart Ratingen gibt es direkt online oder vor Ort in der Halle.</p>
+        <a class="btn btn--ghost js-track" data-cta="gutschein_kaufen" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">Gutschein online kaufen</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1142,11 +1176,11 @@ section { position: relative; }
     <div class="faq">
       <details>
         <summary>Ist das ein eigenes BattleKart-Center?</summary>
-        <p>Ja. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist ein eigenes Center mit eigener Buchung, seit Oktober 2026 am Start.</p>
+        <p>Ja. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist ein eigenes Center mit eigener Buchung.</p>
       </details>
       <details>
         <summary>Gelten Gutscheine anderer BattleKart-Hallen hier?</summary>
-        <p>Leider nein. Gutscheine gelten nur in dem Center, das sie ausgestellt hat. Gutscheine für Ratingen gibt es <a class="js-track" data-cta="faq_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">direkt online</a>.</p>
+        <p>Leider nein. Gutscheine gelten nur in dem Center, das sie ausgestellt hat. Gutscheine für Ratingen gibt es <a class="js-track" data-cta="faq_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">direkt online</a> oder vor Ort in der Halle.</p>
       </details>
       <details>
         <!-- Sieben Spielmodi wie im Briefing, BattleWanted seit 11/2026 (PR #14). -->
