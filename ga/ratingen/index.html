@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Neues BattleKart-Center bei Düsseldorf: Ratingen | BattleKart</title>
-<meta name="description" content="BattleKart Düsseldorf-Ratingen: neue Halle in der Halskestraße 18, seit Oktober 2026. Modern gestaltet, Bar mit Blick auf die Strecke, kostenlose Parkplätze.">
+<meta name="description" content="Neues BattleKart-Center in Ratingen bei Düsseldorf: Lounge mit Blick auf die ganze Strecke, Gratis-Parkplätze, sieben Spielmodi. Jetzt Slot sichern!">
 <!-- Ads-Landingpage: nicht indexieren, damit sie der Center-Seite auf battlekart.com keine Konkurrenz in der organischen Suche macht. Google Ads crawlt die Seite trotzdem. -->
 <!-- Kampagnenseite »MO Ratingen · Suche · Konkurrenz«, Inhalt: _inhalt/ga/ratingen.html (Johannes, PR #15). Gerüst wie /ga/kart/. -->
 <meta name="robots" content="noindex, follow">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0D0A18">
 <link rel="icon" type="image/png" href="/img/logo-bk.png">
 <meta property="og:title" content="Neues BattleKart-Center bei Düsseldorf: Ratingen | BattleKart">
-<meta property="og:description" content="BattleKart Düsseldorf-Ratingen: neue Halle in der Halskestraße 18, seit Oktober 2026. Modern gestaltet, Bar mit Blick auf die Strecke, kostenlose Parkplätze.">
+<meta property="og:description" content="Neues BattleKart-Center in Ratingen bei Düsseldorf: Lounge mit Blick auf die ganze Strecke, Gratis-Parkplätze, sieben Spielmodi. Jetzt Slot sichern!">
 <meta property="og:url" content="https://battlekart-ratingen.de/ga/ratingen/">
 <meta property="og:image" content="https://battlekart-ratingen.de/img/battlekart-strecke.webp">
 <meta property="og:locale" content="de_DE">
@@ -542,23 +542,6 @@ section { position: relative; }
   background: transparent; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
 .consent__btns button:focus-visible { outline: 3px solid #ffb400; outline-offset: 2px; }
 </style>
-<style> unten.
-     Nicht auf die Seite: andere Standorte mit Namen, Vergleiche, Kindergeburtstag, Autobahnen.
-     Offene Punkte stehen als [TODO: …] im Text (Stand 09.12.2026):
-       1. Einstiegstext »Seite (oben)« fehlt im Briefing, bis dahin Vorschlag.
-       2. Beleg für »das größte, modernste« in der Überschrift.
-       3. Einverständnis der zwei Personen auf ratingen-kicker.webp.
-       4. plaseo: _geruest/stimmen.json von 77 auf 80 Bewertungen setzen.
-       5. plaseo: Ferienzeiten in js/infos.js bzw. OPEN im Gerüst nachtragen.
-     Hängt ab von PR #13 (Gruppentarif ab 20, Rechner »Mehr als 20«) und PR #14 (BattleWanted, sieben Spielmodi).
-     Neue Bilder (Fotos aus Ratingen, WebP, je unter 120 KB): img/ratingen-arena.webp, img/ratingen-bar-glasfront.webp,
-     img/ratingen-kicker.webp (je 1200×800), img/ratingen-halle-panorama.webp (1800×634) und
-     img/ratingen-halle-panorama-mobil.webp (750×1000). Sie kommen mit dem PR nach img/.
-     ACHTUNG Skript: Das Anlass-Skript von /ga/kart/ setzt document.getElementById('eyebrow-text').textContent ohne Prüfung.
-     Diese Seite hat kein #eyebrow-text (Ortszeile bleibt fest), sonst bricht der ganze Skriptblock ab (Rechner, Buchungsleiste).
-     Zeile beim Übernehmen weglassen oder mit Prüfung schreiben.
-     ===================================================================== -->
-
 <style>
 /* ---------- Einstieg: Überschrift ist länger als auf /ga/kart/, deshalb kleiner, damit »Jetzt buchen« am Handy oben bleibt ---------- */
 .hero h1 { font-size: clamp(2rem, 8.4vw, 2.5rem); }
@@ -634,6 +617,43 @@ section { position: relative; }
 .final--halle .kontakt-zeile p { text-shadow: 0 1px 10px rgba(13, 10, 24, .9); }
 .final--halle .zeiten .card { background: rgba(13, 10, 24, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
+.zeiten .zeiten__zu { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
+.zeiten .zeiten__zu b { color: var(--orange-hi); }
+
+/* ---------- Anfrageformular (statt Preisrechner, seit 11.12.2026) ---------- */
+.anfrage { padding: 26px; background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 60%);
+  box-shadow: inset 0 0 0 1px rgba(234, 88, 26, .35), 0 30px 60px -30px rgba(234, 88, 26, .35); }
+.anfrage h3 { font-size: 1.5rem; }
+.anfrage__intro { margin-top: 8px; color: var(--muted); }
+.anfrage__felder { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.feld { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.feld > span, .feld legend { padding: 0; font-weight: 700; font-size: .9rem; }
+.feld legend { margin-bottom: 6px; }
+.feld--breit { grid-column: 1 / -1; }
+.feld input, .feld select { width: 100%; min-height: 46px; padding: 10px 12px; border: 0; border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, .28); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); font: inherit; color-scheme: dark; }
+.feld select option { background: var(--surface); color: var(--text); }
+.feld input:focus-visible, .feld select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.zeitraum { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.zeitraum label { flex: 1; }
+.anfrage__falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.anfrage__fehler { margin-top: 14px; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(224, 48, 30, .15); box-shadow: inset 0 0 0 1px rgba(224, 48, 30, .5); }
+.anfrage .btn { margin-top: 18px; }
+.anfrage__hinweis { margin-top: 12px; font-size: .82rem; color: var(--muted); text-align: center; }
+.anfrage__hinweis a { color: var(--text); }
+@media (max-width: 480px) { .anfrage { padding: 22px 18px; } .anfrage__felder { grid-template-columns: 1fr; } }
+
+/* ---------- Danke-Fenster ---------- */
+.danke { width: min(440px, calc(100vw - 32px)); padding: 30px 26px 26px; border: 0; border-radius: var(--radius);
+  background: var(--surface); color: var(--text); text-align: center;
+  box-shadow: inset 0 0 0 1px rgba(234, 88, 26, .45), 0 30px 80px -20px rgba(0, 0, 0, .8); }
+.danke::backdrop { background: rgba(13, 10, 24, .75); backdrop-filter: blur(4px); }
+.danke h3 { font-size: 1.8rem; }
+.danke p { margin-top: 10px; color: var(--muted); }
+.danke__mail { margin-top: 16px; }
+.danke__zusatz { font-size: .92rem; }
+.danke form { margin-top: 20px; }
+
 @media (min-width: 640px) {
   .zeiten { grid-template-columns: 1fr 1fr; }
 }
@@ -699,7 +719,7 @@ section { position: relative; }
       <!-- Einstieg laut Johannes (11.12.2026): eines der größten und wahrscheinlich das modernste Center der Region, gemütlicher
            Gästebereich mit Blick auf die ganze Strecke, regelmäßige Aktionen, beheizt und klimatisiert. Ton: locker, jugendlich,
            leicht ironisch; Ziel: sofort buchen. -->
-      <p class="hero__sub">Eines der größten Center der Region und wahrscheinlich das modernste (wir bleiben bescheiden). Gemütliche Lounge mit Blick über die komplette Strecke, regelmäßig Aktionen und ein kaltes Getränk, während die anderen noch um Platz zwei kämpfen. Beheizt und klimatisiert, versteht sich: Wenn nicht bei BattleKart in Ratingen, wo dann?</p>
+      <p class="hero__sub">Eines der größten Center der Region und wahrscheinlich das modernste. Gemütliche Lounge mit Blick über die komplette Strecke, regelmäßig Aktionen und ein kaltes Getränk, während die anderen noch um Platz zwei kämpfen. Beheizt und klimatisiert, versteht sich: Wenn nicht bei BattleKart in Ratingen, wo dann?</p>
       <div class="hero__cta" id="hero-cta">
         <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
         <a class="hero__link js-track" data-cta="hero_anfahrt" href="#anfahrt">Anfahrt ansehen</a>
@@ -725,9 +745,9 @@ section { position: relative; }
     <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
       <li><b>Neu</b><span>seit Oktober 2026</span></li>
       <li><b>Bis 12</b><span>Fahrer pro Runde</span></li>
-      <li><b>Gratis</b><span>parken direkt vor der Halle</span></li>
+      <li><b>Gratis</b><span>parken direkt vor der Tür</span></li>
       <li><b>ab 1,45 m</b><span>kein Mindestalter</span></li>
-      <li><b>Ohne Helm</b><span>kein Helm nötig</span></li>
+      <li><b>Ohne Helm</b><span>die Frisur bleibt sitzen</span></li>
     </ul>
   </div>
 </div>
@@ -739,23 +759,23 @@ section { position: relative; }
   <div class="wrap">
     <div class="section__head">
       <h2 id="halle-title">Modern gestaltet. <span class="hl">Gemacht zum Bleiben.</span></h2>
-      <p class="lead">Bei uns kommt ihr nicht nur zum Fahren. Die neue Halle in Ratingen ist hochwertig eingerichtet, mit Bar und Blick auf die Strecke. Nehmt euch vor und nach dem Rennen Zeit.</p>
+      <p class="lead">Ein Spiel dauert 15 Minuten. Plant trotzdem mehr Zeit ein: Lounge, Getränke und freie Sicht auf die Strecke machen das Zuschauen fast so spannend wie das Fahren.</p>
     </div>
     <div class="halle">
       <article class="card halle__punkt">
         <!-- Foto: _inputs/assets/images/BattleKart Ratingen-28.jpg, 1200×800, neu in img/ -->
         <img src="/img/ratingen-arena.webp" alt="Mehrere E-Karts fahren über die projizierte Strecke in der Arena von BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
         <div class="halle__text">
-          <h3>Moderne Halle</h3>
-          <p>Im Oktober 2026 neu eröffnet und durchgehend modern gestaltet, von der Strecke bis zur Bar.</p>
+          <h3>Brandneu und durchgestylt</h3>
+          <p>Seit Oktober 2026 offen und von der Strecke bis zur Bar modern gestaltet. Eure Gruppenfotos werden es euch danken.</p>
         </div>
       </article>
       <article class="card halle__punkt">
         <!-- Foto: _inputs/assets/images/DSC02765.JPG, 1200×800, neu in img/ -->
         <img src="/img/ratingen-bar-glasfront.webp" alt="Tische und Sitzbänke vor der großen Glasfront mit Blick auf die Strecke bei BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
         <div class="halle__text">
-          <h3>Bar mit Glasfront</h3>
-          <p>Kalte und heiße Getränke, dazu der Blick durch die Glasfront auf die Strecke. Wer gerade nicht fährt, feuert die anderen an. Zuschauer sind willkommen.</p>
+          <h3>Lounge mit Logenplatz</h3>
+          <p>Kalte und heiße Getränke, bequeme Plätze und durch die Glasfront die komplette Strecke im Blick. Perfekt, um die anderen anzufeuern. Oder auszulachen.</p>
         </div>
       </article>
       <article class="card halle__punkt">
@@ -763,8 +783,8 @@ section { position: relative; }
              [TODO: Einverständnis der beiden zur Veröffentlichung bestätigen, sonst Bild tauschen (z. B. Airhockey, BattleKart Ratingen-8.jpg).] -->
         <img src="/img/ratingen-kicker.webp" alt="Zwei Gäste spielen Kicker im Aufenthaltsbereich von BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
         <div class="halle__text">
-          <h3>Vorher und nachher</h3>
-          <p>Vor dem Start erklärt euch das Team alles, was ihr wissen müsst. Nach dem Rennen bleibt ihr auf ein Getränk, spielt Airhockey oder Kicker und schaut den nächsten Rennen zu.</p>
+          <h3>Vorher, nachher, Revanche</h3>
+          <p>Vor dem Start erklärt euch das Team alles in ein paar Minuten. Danach geht es an Airhockey und Kicker weiter, denn wer auf der Strecke verliert, will irgendwo gewinnen.</p>
         </div>
       </article>
     </div>
@@ -776,7 +796,7 @@ section { position: relative; }
   <div class="wrap">
     <div class="section__head">
       <h2 id="anfahrt-title">Schnell da aus Düsseldorf, Köln <span class="hl">und dem Ruhrgebiet.</span></h2>
-      <p class="lead">Die Halle liegt in Ratingen, zwischen Düsseldorf und dem Ruhrgebiet. Ihr parkt kostenlos direkt an der Halle.</p>
+      <p class="lead">Ratingen liegt genau zwischen Düsseldorf und dem Ruhrgebiet, also für ziemlich viele um die Ecke. Geparkt wird gratis direkt vor der Tür, Parkplatzsuche fällt aus.</p>
     </div>
     <div class="anfahrt">
       <!-- Vereinfachte Grafik, keine echte Karte: Lage nach Koordinaten, Rheinverlauf geglättet -->
@@ -835,13 +855,13 @@ section { position: relative; }
           <li><b>Köln</b><span>ca. 45 Min.</span></li>
           <li><b>Dortmund</b><span>ca. 45 Min.</span></li>
         </ul>
-        <p class="fahrzeiten__hinweis">Fahrzeit mit dem Auto, ungefähr.</p>
+        <p class="fahrzeiten__hinweis">Mit dem Auto, ungefähr und ohne Stau.</p>
         <div class="card map-card" style="margin-top:14px">
           <address>
             <b>BattleKart Düsseldorf-Ratingen</b>
             Halskestraße 18<br>40880 Ratingen
           </address>
-          <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-car"/></svg> Kostenlose Parkplätze direkt an der Halle, weitere direkt dahinter.</p>
+          <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-car"/></svg> Gratis parken direkt an der Halle. Alles voll? Weitere Plätze gibt es direkt dahinter.</p>
           <div class="row">
             <a class="btn btn--ghost js-track" data-cta="anfahrt_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
           </div>
@@ -869,7 +889,7 @@ section { position: relative; }
         <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
         <span class="mode__tag">Speed</span>
         <h3>BattleRace</h3>
-        <p>Rennen mit Raketen, Nitro und Ölflecken.</p>
+        <p>Rennen mit Raketen, Nitro und Ölflecken. Fair ist anders.</p>
       </article>
       <article class="mode">
         <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
@@ -881,28 +901,28 @@ section { position: relative; }
         <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
         <span class="mode__tag">Team vs. Team</span>
         <h3>BattleFoot</h3>
-        <p>Fußball mit Karts, Team gegen Team.</p>
+        <p>Fußball mit Karts, Team gegen Team. Kein Abseits, keine Ausreden.</p>
       </article>
       <article class="mode">
         <img src="/img/battlepool.webp" alt="BattlePool: Spieler im Kart zielt auf eine riesige projizierte Kugel" width="1200" height="800" loading="lazy" decoding="async">
         <span class="mode__tag">Präzision</span>
         <h3>BattlePool</h3>
-        <p>Riesige Kugeln mit dem Kart einlochen.</p>
+        <p>Billard in XXL: riesige Kugeln mit dem Kart einlochen.</p>
       </article>
       <article class="mode">
         <img src="/img/battlesnake.webp" alt="BattleSnake: Lachender Fahrer im Kart, beleuchtet von der Projektion" width="768" height="384" loading="lazy" decoding="async">
         <span class="mode__tag">Reaktion</span>
         <h3>BattleSnake</h3>
-        <p>Snake in Hallengröße: sammeln, abschneiden.</p>
+        <p>Snake in Hallengröße: sammeln, wachsen, andere abschneiden.</p>
       </article>
       <article class="mode">
         <img src="/img/battlecolor.webp" alt="BattleColor: Spieler färbt mit dem Kart Felder auf dem Boden ein" width="1200" height="800" loading="lazy" decoding="async">
         <span class="mode__tag">Taktik</span>
         <h3>BattleColor</h3>
-        <p>Die meisten Felder einfärben gewinnt.</p>
+        <p>Wer die meisten Felder einfärbt, gewinnt. Kunst mit Vollgas.</p>
       </article>
     </div>
-    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, wählt die bis zu 3 Spielmodi. In der Buchung seht ihr, ob ein Slot noch frei ist.</span></p>
+    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, wählt die bis zu drei Spielmodi. Wer zu spät bucht, fährt, was die anderen ausgesucht haben. Ob euer Slot noch frei ist, seht ihr in der Buchung.</span></p>
   </div>
 </section>
 
@@ -910,9 +930,9 @@ section { position: relative; }
 <section class="section section--alt" id="preise" aria-labelledby="price-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 id="price-title">Preise pro Person.</h2>
+      <h2 id="price-title">Preise pro Person. <span class="hl">Oder einfach anfragen.</span></h2>
       <!-- Gruppentarif ab 20 Personen (Korrektur 09.12.2026, PR #13). Das Briefing nennt noch 10. -->
-      <p class="lead">Für Erwachsene und unter 15 Jahren, 1, 2 oder 3 Spiele. Ab 20 Personen gibt es im Shop automatisch den Gruppentarif.</p>
+      <p class="lead">Für Erwachsene und unter 15 Jahren, 1, 2 oder 3 Spiele. Ab 20 Personen rechnet der Shop den Gruppentarif automatisch. Alles, was größer oder spezieller ist, schickt ihr uns einfach als Anfrage.</p>
     </div>
     <div class="pricing">
       <!-- Preistabelle (ANPASSEN: muss mit der Center-Seite übereinstimmen) -->
@@ -936,42 +956,130 @@ section { position: relative; }
         <p class="prices__note">Preise pro Person. 1 Spiel = 15 Minuten inkl. Ein- und Ausstieg. Jedes weitere Spiel 17 € (unter 15: 14 €). Größere Gruppe? Ab 20 Personen erhältst du im Shop automatisch den Gruppentarif!</p>
       </div>
 
-      <!-- Preisrechner: Erwachsene und unter 15 getrennt, jede Person zu ihrem Preis -->
-      <div class="card calc" aria-labelledby="calc-title">
-        <h3 id="calc-title">Was kostet dein Rennen?</h3>
-
-        <span class="calc__label" id="lbl-adults">Wie viele Erwachsene?</span>
-        <div class="stepper" role="group" aria-labelledby="lbl-adults">
-          <button type="button" id="a-minus" aria-label="Ein Erwachsener weniger">−</button>
-          <output id="a-out" aria-live="polite">1<small>Erwachsene</small></output>
-          <button type="button" id="a-plus" aria-label="Ein Erwachsener mehr">+</button>
+      <!-- Anfrageformular (Johannes, 11.12.2026). Das Skript unten schickt die Angaben an /api/anfrage (Vercel-Funktion,
+           Mail an info@duesseldorf-ratingen.battlekart.com). Ist die Funktion nicht eingerichtet oder schlägt der Versand fehl,
+           öffnet sich das Mailprogramm mit allen Angaben. Ohne Skript schickt das Formular per Mailprogramm (action).
+           [TODO plaseo/Ben: Mailzugang in Vercel eintragen, siehe Kopf von api/anfrage.js.]
+           [TODO: Datenschutzerklärung um das Formular ergänzen.] -->
+      <form class="card anfrage" id="anfrage" aria-labelledby="anfrage-title" action="mailto:info@duesseldorf-ratingen.battlekart.com?subject=Anfrage%20BattleKart%20Ratingen" method="post" enctype="text/plain">
+        <h3 id="anfrage-title">Lieber erst anfragen?</h3>
+        <p class="anfrage__intro">Große Runde, Firmenevent oder noch Fragen? Sagt uns, was ihr vorhabt. Wir melden uns innerhalb von 48 Stunden.</p>
+        <div class="anfrage__felder">
+          <label class="feld"><span>Name</span><input name="name" type="text" autocomplete="name" required minlength="2" maxlength="80"></label>
+          <label class="feld"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label class="feld"><span>Anzahl Spieler</span><input name="spieler" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="z. B. 14" required></label>
+          <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="mehr">Mehr als 3</option></select></label>
+          <label class="feld"><span>Datum</span><input name="datum" type="date" required></label>
+          <label class="feld"><span>Anlass</span><select name="anlass" required><option value="">Bitte wählen</option><option>Geburtstag</option><option>Firmen-/Geschäftsausflug</option><option>Vereinsausflug</option><option>Schulausflug</option><option>JGA</option></select></label>
+          <fieldset class="feld feld--breit">
+            <legend>Zeitraum</legend>
+            <div class="zeitraum">
+              <label><span class="sr-only">Von</span><select name="von" required><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option selected>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></label>
+              <span aria-hidden="true">bis</span>
+              <label><span class="sr-only">Bis</span><select name="bis" required><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
+              <span aria-hidden="true">Uhr</span>
+            </div>
+          </fieldset>
         </div>
-
-        <span class="calc__label" id="lbl-kids">Wie viele unter 15 Jahren?</span>
-        <div class="stepper" role="group" aria-labelledby="lbl-kids">
-          <button type="button" id="k-minus" aria-label="Eine Person unter 15 weniger">−</button>
-          <output id="k-out" aria-live="polite">0<small>unter 15</small></output>
-          <button type="button" id="k-plus" aria-label="Eine Person unter 15 mehr">+</button>
-        </div>
-
-        <span class="calc__label" id="lbl-games">Wie viele Spiele?</span>
-        <div class="games" role="radiogroup" aria-labelledby="lbl-games" id="games">
-          <button type="button" role="radio" aria-checked="false" data-games="1"><b>1 Spiel</b><span>15 Min.</span><i></i></button>
-          <button type="button" role="radio" aria-checked="true" data-games="2"><em>Beliebt</em><b>2 Spiele</b><span>30 Min.</span><i></i></button>
-          <button type="button" role="radio" aria-checked="false" data-games="3"><em>Bester Preis</em><b>3 Spiele</b><span>45 Min.</span><i></i></button>
-        </div>
-
-        <div class="calc__result" aria-live="polite">
-          <div class="calc__total" id="c-total">42 €</div>
-          <div class="calc__per"><b id="c-per">42 € p. P.</b><span id="c-time">2 Spiele · 30 Min.</span></div>
-          <p class="calc__vat" id="c-vat">Gesamtpreis für 1 Erwachsenen, inkl. MwSt.</p>
-        </div>
-        <a class="btn btn--block btn--book js-book js-track" data-cta="calc_book" id="c-cta" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">
-          <svg><use href="#i-cal"/></svg>Jetzt buchen
-        </a>
-        <p class="calc__more">Mehr als 20 Leute oder Firma? <a class="js-track" data-cta="calc_mail" href="mailto:info@duesseldorf-ratingen.battlekart.com">Angebot anfragen</a></p>
-      </div>
+        <!-- Falle für Spam-Bots: für Menschen unsichtbar, bleibt leer -->
+        <div class="anfrage__falle" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="anfrage__fehler" id="anfrage-fehler" role="alert" hidden></p>
+        <button class="btn btn--block btn--book js-track" data-cta="anfrage_senden" type="submit"><svg><use href="#i-arrow"/></svg><span>Anfrage senden</span></button>
+        <p class="anfrage__hinweis">Wir nutzen eure Angaben nur, um auf die Anfrage zu antworten. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
+      </form>
     </div>
+
+    <!-- Danke-Fenster nach dem Absenden -->
+    <dialog class="danke" id="anfrage-danke" aria-labelledby="danke-title">
+      <h3 id="danke-title">Anfrage ist raus!</h3>
+      <p id="danke-text">Danke für eure Anfrage. Wir melden uns innerhalb von 48 Stunden bei euch.</p>
+      <p class="danke__mail" id="danke-mail" hidden><a class="btn btn--ghost" id="danke-mail-link" href="mailto:info@duesseldorf-ratingen.battlekart.com">Mailprogramm öffnen</a></p>
+      <p class="danke__zusatz">Bis dahin: schon mal Ausreden fürs Verlieren sammeln.</p>
+      <form method="dialog"><button class="btn btn--book" type="submit">Alles klar</button></form>
+    </dialog>
+
+    <script>
+    /* ---------- Anfrageformular: prüfen, an /api/anfrage schicken, sonst Mailprogramm; danach Danke-Fenster ---------- */
+    (function () {
+      var form = document.getElementById('anfrage');
+      if (!form) return;
+      var ZIEL = 'info@duesseldorf-ratingen.battlekart.com';
+      var GESCHLOSSEN = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'];  // wie in api/anfrage.js
+      var feld = function (n) { return form.elements.namedItem(n); };
+      var fehler = document.getElementById('anfrage-fehler');
+      var dlg = document.getElementById('anfrage-danke');
+      var knopf = form.querySelector('button[type="submit"]'), knopfText = knopf.querySelector('span');
+      var heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(heute)) feld('datum').min = heute;
+
+      function pruefen() {
+        var d = feld('datum'), von = feld('von'), bis = feld('bis');
+        d.setCustomValidity(GESCHLOSSEN.indexOf(d.value) > -1 ? 'An diesem Tag haben wir geschlossen. Sucht euch gern einen anderen aus.' : '');
+        bis.setCustomValidity(bis.value <= von.value ? '»Bis« muss nach »von« liegen.' : '');
+      }
+      ['datum', 'von', 'bis'].forEach(function (n) { feld(n).addEventListener('change', pruefen); });
+
+      /* Links »Angebot anfragen« bei den Anlässen wählen den passenden Anlass vor */
+      document.querySelectorAll('[data-anfrage-anlass]').forEach(function (a) {
+        a.addEventListener('click', function () { feld('anlass').value = a.getAttribute('data-anfrage-anlass'); });
+      });
+
+      function angaben() {
+        var d = {};
+        ['name', 'email', 'spieler', 'runden', 'datum', 'von', 'bis', 'anlass', 'website'].forEach(function (n) { d[n] = feld(n).value.trim(); });
+        return d;
+      }
+      function datumLang(iso) {
+        var t = iso.split('-');
+        return new Date(+t[0], +t[1] - 1, +t[2]).toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+      }
+      function mailLink(d) {
+        var runden = feld('runden').options[feld('runden').selectedIndex].text;
+        var text = ['Hallo BattleKart-Team,', '', 'wir möchten gern anfragen:', '',
+          'Name: ' + d.name, 'E-Mail: ' + d.email, 'Anlass: ' + d.anlass, 'Datum: ' + datumLang(d.datum),
+          'Zeitraum: ' + d.von + ' bis ' + d.bis + ' Uhr', 'Anzahl Spieler: ' + d.spieler, 'Runden pro Spieler: ' + runden].join('\r\n');
+        return 'mailto:' + ZIEL + '?subject=' + encodeURIComponent('Anfrage ' + d.anlass + ': ' + d.spieler + ' Spieler am ' + datumLang(d.datum))
+          + '&body=' + encodeURIComponent(text);
+      }
+      function zeigen(gesendet, d) {
+        document.getElementById('danke-title').textContent = gesendet ? 'Anfrage ist raus!' : 'Fast geschafft!';
+        document.getElementById('danke-text').textContent = gesendet
+          ? 'Danke für eure Anfrage, ' + d.name + '. Wir melden uns innerhalb von 48 Stunden bei euch.'
+          : 'Danke für eure Anfrage, ' + d.name + '. Sie steht fertig in eurem Mailprogramm: einmal auf Senden drücken, dann melden wir uns innerhalb von 48 Stunden.';
+        var m = document.getElementById('danke-mail');
+        m.hidden = gesendet;
+        if (!gesendet) document.getElementById('danke-mail-link').href = mailLink(d);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'lp_anfrage', lp_anfrage: gesendet ? 'gesendet' : 'mailprogramm', lp_anlass: d.anlass, lp_players: +d.spieler });
+        if (gesendet) form.reset();
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      }
+      function perMail(d) {
+        try { window.location.href = mailLink(d); } catch (e) {}
+        zeigen(false, d);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        pruefen();
+        if (!form.reportValidity()) return;
+        var d = angaben();
+        fehler.hidden = true;
+        knopf.disabled = true; knopfText.textContent = 'Wird gesendet …';
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var uhr = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+        var fertig = function () { clearTimeout(uhr); knopf.disabled = false; knopfText.textContent = 'Anfrage senden'; };
+        fetch('/api/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+          .then(function (a) {
+            fertig();
+            if (a.status === 200 && a.j.ok) zeigen(true, d);
+            else if (a.status === 400 && a.j.fehler) { fehler.textContent = a.j.fehler; fehler.hidden = false; }
+            else perMail(d);
+          }, function () { fertig(); perMail(d); });
+      });
+    })();
+    </script>
   </div>
 </section>
 
@@ -979,27 +1087,27 @@ section { position: relative; }
 <section class="section" aria-labelledby="gruppen-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 id="gruppen-title">Für Gruppen.</h2>
+      <h2 id="gruppen-title">Für Gruppen. <span class="hl">Je mehr, desto lauter.</span></h2>
     </div>
     <div class="occasions">
       <article class="card occ">
         <h3>Firmen &amp; Weihnachtsfeier</h3>
-        <p>Teamevent mit echtem Wettbewerb. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
-        <a class="link js-track" data-cta="occ_b2b_mail" href="mailto:info@duesseldorf-ratingen.battlekart.com">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+        <p>Teambuilding, bei dem wirklich alle mitmachen. Wer im Meeting schweigt, fährt hier plötzlich Rakete. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
+        <a class="link js-track" data-cta="occ_b2b_anfrage" href="#anfrage" data-anfrage-anlass="Firmen-/Geschäftsausflug">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="card occ">
         <h3>JGA</h3>
-        <p>Braut oder Bräutigam gegen den Rest, bis zu 12 Fahrer pro Rennen.</p>
+        <p>Braut oder Bräutigam gegen den Rest der Truppe. Bis zu 12 Fahrer pro Rennen, keine Gnade.</p>
         <a class="link js-book js-track" data-cta="occ_jga" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="card occ">
         <h3>Geburtstag für Erwachsene</h3>
-        <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi.</p>
+        <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi und darf trotzdem verlieren.</p>
         <a class="link js-book js-track" data-cta="occ_geburtstag" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="card occ">
         <h3>Gutscheine</h3>
-        <p>Ein Rennen verschenken. Den Gutschein für Ratingen gibt es direkt online.</p>
+        <p>Das Geschenk, über das sich garantiert niemand beschwert. Den Gutschein für Ratingen gibt es direkt online.</p>
         <a class="link js-track" data-cta="occ_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">Gutschein kaufen <svg><use href="#i-arrow"/></svg></a>
       </article>
     </div>
@@ -1014,7 +1122,7 @@ section { position: relative; }
   <div class="wrap">
     <div class="section__head">
       <h2 id="bewertung-title"><svg class="stern" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>5,0 Sterne bei Google.</h2>
-      <p class="lead">80 Bewertungen für BattleKart Düsseldorf-Ratingen, drei davon:</p>
+      <p class="lead">80 Bewertungen und ein Schnitt, bei dem wir selbst kurz nachgezählt haben. Drei davon:</p>
     </div>
     <div class="stimmen">
       <blockquote class="card stimme"><p>„Die Anlage ist brandneu, supermodern und wirklich toll gestaltet. Neben der Kartstrecke gibt es zum Beispiel auch Airhockey und einen Kicker […]. Parkplätze sind kostenlos direkt vor der Halle.“</p><footer>Alexander, Oktober 2026</footer></blockquote>
@@ -1034,20 +1142,20 @@ section { position: relative; }
     <div class="faq">
       <details>
         <summary>Ist das ein eigenes BattleKart-Center?</summary>
-        <p>Ja. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist ein eigenes Center, eröffnet im Oktober 2026, mit eigener Buchung.</p>
+        <p>Ja. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist ein eigenes Center mit eigener Buchung, seit Oktober 2026 am Start.</p>
       </details>
       <details>
         <summary>Gelten Gutscheine anderer BattleKart-Hallen hier?</summary>
-        <p>Nein. Gutscheine gelten nur in dem Center, das sie ausgestellt hat. Gutscheine für Ratingen gibt es <a class="js-track" data-cta="faq_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">direkt online</a>.</p>
+        <p>Leider nein. Gutscheine gelten nur in dem Center, das sie ausgestellt hat. Gutscheine für Ratingen gibt es <a class="js-track" data-cta="faq_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">direkt online</a>.</p>
       </details>
       <details>
         <!-- Sieben Spielmodi wie im Briefing, BattleWanted seit 11/2026 (PR #14). -->
         <summary>Sind die Spiele dieselben wie in anderen BattleKart-Hallen?</summary>
-        <p>Ja, die Spiele sind bei BattleKart überall gleich. In Ratingen wählt ihr aus sieben Spielmodi, bis zu drei pro Buchung.</p>
+        <p>Ja, die Spiele sind bei BattleKart überall gleich. Wer schon geübt hat, hat hier also keine Ausrede. In Ratingen wählt ihr aus sieben Spielmodi, bis zu drei pro Buchung.</p>
       </details>
       <details>
         <summary>Wie lange dauert ein Spiel?</summary>
-        <p>15 Minuten, inklusive Ein- und Ausstieg.</p>
+        <p>15 Minuten, inklusive Ein- und Ausstieg. Klingt kurz, reicht aber locker für die erste Revanche-Forderung.</p>
       </details>
       <details>
         <summary>Gibt es eine Mindestgröße oder ein Mindestalter?</summary>
@@ -1055,20 +1163,20 @@ section { position: relative; }
       </details>
       <details>
         <summary>Brauche ich einen Helm?</summary>
-        <p>Nein. Die Karts haben ein Antikollisionssystem. Vor der Fahrt gibt es eine kurze Einweisung.</p>
+        <p>Nein, die Frisur bleibt. Die Karts haben ein Antikollisionssystem, und vor der Fahrt gibt es eine kurze Einweisung.</p>
       </details>
       <details>
         <summary>Was soll ich anziehen?</summary>
-        <p>Bequeme Kleidung und feste, geschlossene Schuhe. Helle Kleidung vermeidet ihr am besten.</p>
+        <p>Bequeme Kleidung und feste, geschlossene Schuhe. Flip-Flops und High Heels haben Pause. Helle Kleidung vermeidet ihr am besten.</p>
       </details>
       <details>
         <!-- Laut Johannes keine Speisen, nur Getränke (andere Seiten nennen noch »eine kleine Auswahl an Speisen«) -->
         <summary>Gibt es Essen und Getränke?</summary>
-        <p>Es gibt kalte und heiße Getränke. Von der Bar schaut ihr durch die Glasfront direkt auf die Strecke.</p>
+        <p>Getränke gibt es kalt und heiß, mit Blick durch die Glasfront direkt auf die Strecke.</p>
       </details>
       <details>
         <summary>Wo parke ich?</summary>
-        <p>Kostenlos direkt an der Halle. Weitere Parkplätze gibt es direkt hinter der Halle.</p>
+        <p>Kostenlos direkt an der Halle, weitere Plätze direkt dahinter. Parkplatzsuche: fällt aus.</p>
       </details>
     </div>
   </div>
@@ -1084,7 +1192,8 @@ section { position: relative; }
   <div class="wrap">
     <h2 id="final-title">Slot sichern. <span class="hl">Wer zuerst bucht, wählt die Spiele.</span></h2>
     <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
-    <!-- Öffnungszeiten laut Briefing 09.12.2026. [TODO plaseo: Ferienzeiten stehen noch nicht in js/infos.js bzw. OPEN im Gerüst.] -->
+    <!-- Öffnungszeiten laut Briefing 09.12.2026, geschlossene Tage laut Johannes 11.12.2026.
+         [TODO plaseo: Ferienzeiten und geschlossene Tage stehen noch nicht in js/infos.js bzw. OPEN im Gerüst.] -->
     <div class="zeiten">
       <div class="card">
         <h3>Öffnungszeiten</h3>
@@ -1103,6 +1212,10 @@ section { position: relative; }
           <li><span>Freitag</span><b>10–22 Uhr</b></li>
           <li><span>Samstag</span><b>10–22 Uhr</b></li>
           <li><span>Sonntag</span><b>10–21 Uhr</b></li>
+        </ul>
+        <ul class="zeiten__zu" aria-label="Geschlossen">
+          <li><span>24.–26. Dezember 2026</span><b>geschlossen</b></li>
+          <li><span>31. Dezember 2026 und 1. Januar 2027</span><b>geschlossen</b></li>
         </ul>
       </div>
     </div>
@@ -1229,14 +1342,16 @@ section { position: relative; }
     else { if (kids + d < 0 || (d < 0 && total() <= 1)) return; kids += d; }
     render();
   }
-  $('a-minus').addEventListener('click', function () { step('a', -1); });
-  $('a-plus').addEventListener('click', function () { step('a', 1); });
-  $('k-minus').addEventListener('click', function () { step('k', -1); });
-  $('k-plus').addEventListener('click', function () { step('k', 1); });
-  document.querySelectorAll('#games button').forEach(function (btn) {
-    btn.addEventListener('click', function () { games = +btn.dataset.games; render(); });
-  });
-  render();
+  if ($('c-total')) {  // Seite ohne Preisrechner: Anfrageformular statt Rechner
+    $('a-minus').addEventListener('click', function () { step('a', -1); });
+    $('a-plus').addEventListener('click', function () { step('a', 1); });
+    $('k-minus').addEventListener('click', function () { step('k', -1); });
+    $('k-plus').addEventListener('click', function () { step('k', 1); });
+    document.querySelectorAll('#games button').forEach(function (btn) {
+      btn.addEventListener('click', function () { games = +btn.dataset.games; render(); });
+    });
+    render();
+  }
 
   /* ---------- Preis-Tabs ---------- */
   var tabs = document.querySelectorAll('.tabs [role="tab"]');
