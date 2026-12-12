@@ -621,30 +621,8 @@ section { position: relative; }
 .zeiten .zeiten__zu { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
 .zeiten .zeiten__zu b { color: var(--orange-hi); }
 
-/* ---------- Anfrageformular (statt Preisrechner, seit 11.12.2026) ---------- */
-.anfrage { padding: 26px; background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 60%);
-  box-shadow: inset 0 0 0 1px rgba(234, 88, 26, .35), 0 30px 60px -30px rgba(234, 88, 26, .35); }
-.anfrage h3 { font-size: 1.5rem; }
-.anfrage__intro { margin-top: 8px; color: var(--muted); }
-.anfrage__felder { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
-.feld { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.feld > span { padding: 0; font-weight: 700; font-size: .9rem; }
-.feld--breit { grid-column: 1 / -1; }
-.feld input, .feld select { width: 100%; min-height: 46px; padding: 10px 12px; border: 0; border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, .28); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); font: inherit; color-scheme: dark; }
-.feld select option { background: var(--surface); color: var(--text); }
-.feld input:focus-visible, .feld select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
-.anfrage__falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.anfrage__fehler { margin-top: 14px; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(224, 48, 30, .15); box-shadow: inset 0 0 0 1px rgba(224, 48, 30, .5); }
-.anfrage .btn { margin-top: 18px; }
-.anfrage__hinweis { margin-top: 12px; font-size: .82rem; color: var(--muted); text-align: center; }
-.anfrage__hinweis a { color: var(--text); }
-@media (max-width: 480px) { .anfrage { padding: 22px 18px; } .anfrage__felder { grid-template-columns: 1fr; } }
-
-/* ---------- Preise: links Preistabelle + Für Gruppen, rechts Anfrage ---------- */
-.pricing__links { display: grid; gap: 20px; align-content: start; min-width: 0; }
-/* Formular bleibt am Desktop beim Scrollen neben Preistabelle und Gruppen sichtbar */
-@media (min-width: 901px) { .pricing .anfrage { position: sticky; top: calc(var(--header-h) + 16px); } }
+/* ---------- Preise: links Preistabelle, rechts Für Gruppen (an der Stelle des früheren Rechners) ---------- */
+.pricing { align-items: stretch; }  /* beide Kacheln gleich hoch */
 .gruppen { padding: 24px 26px; }
 .gruppen h3 { font-size: 1.5rem; }
 .gruppen__liste { list-style: none; margin: 12px 0 0; padding: 0; }
@@ -666,17 +644,6 @@ section { position: relative; }
 .gutschein__text .btn { margin-top: 14px; }
 @media (max-width: 480px) { .gutschein { grid-template-columns: 1fr; } .gutschein__bild { width: 150px; } }
 @media (min-width: 900px) { .gutschein { grid-template-columns: 200px 1fr; gap: 36px; padding: 26px 40px; } }
-
-/* ---------- Danke-Fenster ---------- */
-.danke { width: min(440px, calc(100vw - 32px)); padding: 30px 26px 26px; border: 0; border-radius: var(--radius);
-  background: var(--surface); color: var(--text); text-align: center;
-  box-shadow: inset 0 0 0 1px rgba(234, 88, 26, .45), 0 30px 80px -20px rgba(0, 0, 0, .8); }
-.danke::backdrop { background: rgba(13, 10, 24, .75); backdrop-filter: blur(4px); }
-.danke h3 { font-size: 1.8rem; }
-.danke p { margin-top: 10px; color: var(--muted); }
-.danke__mail { margin-top: 16px; }
-.danke__zusatz { font-size: .92rem; }
-.danke form { margin-top: 20px; }
 
 @media (min-width: 640px) {
   .zeiten { grid-template-columns: 1fr 1fr; }
@@ -964,7 +931,6 @@ section { position: relative; }
       <p class="lead">Für Erwachsene und unter 15 Jahren, 1, 2 oder 3 Spiele. Ab 20 Personen rechnet der Shop den Gruppentarif automatisch. Alles, was größer oder spezieller ist, schickt ihr uns einfach als Anfrage.</p>
     </div>
     <div class="pricing">
-      <div class="pricing__links">
       <!-- Preistabelle (ANPASSEN: muss mit der Center-Seite übereinstimmen) -->
       <div class="card prices">
         <h3>Preis pro Person</h3>
@@ -986,137 +952,28 @@ section { position: relative; }
         <p class="prices__note">Preise pro Person. 1 Spiel = 15 Minuten inkl. Ein- und Ausstieg. Jedes weitere Spiel 17 € (unter 15: 14 €). Größere Gruppe? Ab 20 Personen erhältst du im Shop automatisch den Gruppentarif!</p>
       </div>
 
-        <!-- Für Gruppen: seit 11.12.2026 kein eigener Abschnitt mehr, sondern hier bei Preisen und Anfrage (Johannes) -->
-        <div class="card gruppen">
-          <h3 id="gruppen-title">Für Gruppen. <span class="hl">Je mehr, desto lauter.</span></h3>
-          <ul class="gruppen__liste">
-            <li>
-              <b>Firmen &amp; Weihnachtsfeier</b>
-              <p>Teambuilding, bei dem wirklich alle mitmachen. Wer im Meeting schweigt, fährt hier plötzlich Rakete. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
-              <a class="link js-track" data-cta="occ_b2b_anfrage" href="#anfrage">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
-            </li>
-            <li>
-              <b>JGA</b>
-              <p>Braut oder Bräutigam gegen den Rest der Truppe. Bis zu 12 Fahrer pro Rennen, keine Gnade.</p>
-              <a class="link js-book js-track" data-cta="occ_jga" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
-            </li>
-            <li>
-              <b>Geburtstag für Erwachsene</b>
-              <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi und darf trotzdem verlieren.</p>
-              <a class="link js-book js-track" data-cta="occ_geburtstag" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
-            </li>
-          </ul>
-        </div>
+      <!-- Für Gruppen: rechts neben der Preistabelle, an der Stelle des Rechners (Johannes, 12.12.2026) -->
+      <div class="card gruppen">
+        <h3 id="gruppen-title">Für Gruppen. <span class="hl">Je mehr, desto lauter.</span></h3>
+        <ul class="gruppen__liste">
+          <li>
+            <b>Firmen &amp; Weihnachtsfeier</b>
+            <p>Teambuilding, bei dem wirklich alle mitmachen. Wer im Meeting schweigt, fährt hier plötzlich Rakete. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
+            <a class="link js-track" data-cta="occ_b2b" href="https://survey.battlekart.com/de/formulier-b2b/?center=duesseldorf-ratingen&amp;countrycode=DEU" target="_blank" rel="noopener">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+          </li>
+          <li>
+            <b>JGA</b>
+            <p>Braut oder Bräutigam gegen den Rest der Truppe. Bis zu 12 Fahrer pro Rennen, keine Gnade.</p>
+            <a class="link js-book js-track" data-cta="occ_jga" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+          </li>
+          <li>
+            <b>Geburtstag für Erwachsene</b>
+            <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi und darf trotzdem verlieren.</p>
+            <a class="link js-book js-track" data-cta="occ_geburtstag" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+          </li>
+        </ul>
       </div>
-
-      <!-- Anfrageformular (Johannes, 11.12.2026). Das Skript unten schickt die Angaben an /api/anfrage (Vercel-Funktion,
-           Mail an info@duesseldorf-ratingen.battlekart.com). Ist die Funktion nicht eingerichtet oder schlägt der Versand fehl,
-           öffnet sich das Mailprogramm mit allen Angaben. Ohne Skript schickt das Formular per Mailprogramm (action).
-           [TODO plaseo/Ben: Mailzugang in Vercel eintragen, siehe Kopf von api/anfrage.js.]
-           [TODO: Datenschutzerklärung um das Formular ergänzen.] -->
-      <form class="card anfrage" id="anfrage" aria-labelledby="anfrage-title" action="mailto:info@duesseldorf-ratingen.battlekart.com?subject=Anfrage%20BattleKart%20Ratingen" method="post" enctype="text/plain">
-        <h3 id="anfrage-title">Lieber erst anfragen?</h3>
-        <p class="anfrage__intro">Große Runde, Firmenevent oder noch Fragen? Sagt uns, was ihr vorhabt. Wir melden uns innerhalb von 48 Stunden.</p>
-        <div class="anfrage__felder">
-          <label class="feld feld--breit"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-          <label class="feld"><span>Anzahl Spieler</span><input name="spieler" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="z. B. 20" required></label>
-          <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="4">4 Runden (60 Min.)</option><option value="5">5 Runden (75 Min.)</option><option value="6">6 Runden (90 Min.)</option></select></label>
-          <label class="feld"><span>Datum</span><input name="datum" type="date" required></label>
-          <label class="feld"><span>Startzeit</span><select name="start" required><option value="10:00">10:00 Uhr</option><option value="10:30">10:30 Uhr</option><option value="11:00">11:00 Uhr</option><option value="11:30">11:30 Uhr</option><option value="12:00">12:00 Uhr</option><option value="12:30">12:30 Uhr</option><option value="13:00">13:00 Uhr</option><option value="13:30">13:30 Uhr</option><option value="14:00">14:00 Uhr</option><option value="14:30">14:30 Uhr</option><option value="15:00">15:00 Uhr</option><option value="15:30">15:30 Uhr</option><option value="16:00">16:00 Uhr</option><option value="16:30">16:30 Uhr</option><option value="17:00">17:00 Uhr</option><option value="17:30">17:30 Uhr</option><option value="18:00" selected>18:00 Uhr</option><option value="18:30">18:30 Uhr</option><option value="19:00">19:00 Uhr</option><option value="19:30">19:30 Uhr</option><option value="20:00">20:00 Uhr</option><option value="20:30">20:30 Uhr</option><option value="21:00">21:00 Uhr</option><option value="21:30">21:30 Uhr</option></select></label>
-        </div>
-        <!-- Falle für Spam-Bots: für Menschen unsichtbar, bleibt leer -->
-        <div class="anfrage__falle" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p class="anfrage__fehler" id="anfrage-fehler" role="alert" hidden></p>
-        <button class="btn btn--block btn--book js-track" data-cta="anfrage_senden" type="submit"><svg><use href="#i-arrow"/></svg><span>Anfrage senden</span></button>
-        <p class="anfrage__hinweis">Wir nutzen eure Angaben nur, um auf die Anfrage zu antworten. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
-      </form>
     </div>
-
-    <!-- Danke-Fenster nach dem Absenden -->
-    <dialog class="danke" id="anfrage-danke" aria-labelledby="danke-title">
-      <h3 id="danke-title">Anfrage ist raus!</h3>
-      <p id="danke-text">Danke für eure Anfrage. Wir melden uns innerhalb von 48 Stunden bei euch.</p>
-      <p class="danke__mail" id="danke-mail" hidden><a class="btn btn--ghost" id="danke-mail-link" href="mailto:info@duesseldorf-ratingen.battlekart.com">Mailprogramm öffnen</a></p>
-      <p class="danke__zusatz">Bis dahin: schon mal Ausreden fürs Verlieren sammeln.</p>
-      <form method="dialog"><button class="btn btn--book" type="submit">Alles klar</button></form>
-    </dialog>
-
-    <script>
-    /* ---------- Anfrageformular: prüfen, an /api/anfrage schicken, sonst Mailprogramm; danach Danke-Fenster ---------- */
-    (function () {
-      var form = document.getElementById('anfrage');
-      if (!form) return;
-      var ZIEL = 'info@duesseldorf-ratingen.battlekart.com';
-      var GESCHLOSSEN = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'];  // wie in api/anfrage.js
-      var feld = function (n) { return form.elements.namedItem(n); };
-      var fehler = document.getElementById('anfrage-fehler');
-      var dlg = document.getElementById('anfrage-danke');
-      var knopf = form.querySelector('button[type="submit"]'), knopfText = knopf.querySelector('span');
-      var heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
-      if (/^\d{4}-\d{2}-\d{2}$/.test(heute)) feld('datum').min = heute;
-
-      function pruefen() {
-        var d = feld('datum');
-        d.setCustomValidity(GESCHLOSSEN.indexOf(d.value) > -1 ? 'An diesem Tag haben wir geschlossen. Sucht euch gern einen anderen aus.' : '');
-      }
-      feld('datum').addEventListener('change', pruefen);
-
-      function angaben() {
-        var d = {};
-        ['email', 'spieler', 'runden', 'datum', 'start', 'website'].forEach(function (n) { d[n] = feld(n).value.trim(); });
-        return d;
-      }
-      function datumLang(iso) {
-        var t = iso.split('-');
-        return new Date(+t[0], +t[1] - 1, +t[2]).toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
-      }
-      function mailLink(d) {
-        var runden = feld('runden').options[feld('runden').selectedIndex].text;
-        var text = ['Hallo BattleKart-Team,', '', 'wir möchten gern anfragen:', '',
-          'E-Mail: ' + d.email, 'Datum: ' + datumLang(d.datum), 'Startzeit: ' + d.start + ' Uhr',
-          'Anzahl Spieler: ' + d.spieler, 'Runden pro Spieler: ' + runden].join('\r\n');
-        return 'mailto:' + ZIEL + '?subject=' + encodeURIComponent('Anfrage: ' + d.spieler + ' Spieler am ' + datumLang(d.datum) + ', ' + d.start + ' Uhr')
-          + '&body=' + encodeURIComponent(text);
-      }
-      function zeigen(gesendet, d) {
-        document.getElementById('danke-title').textContent = gesendet ? 'Anfrage ist raus!' : 'Fast geschafft!';
-        document.getElementById('danke-text').textContent = gesendet
-          ? 'Danke für eure Anfrage. Wir melden uns innerhalb von 48 Stunden bei euch.'
-          : 'Danke für eure Anfrage. Sie steht fertig in eurem Mailprogramm: einmal auf Senden drücken, dann melden wir uns innerhalb von 48 Stunden.';
-        var m = document.getElementById('danke-mail');
-        m.hidden = gesendet;
-        if (!gesendet) document.getElementById('danke-mail-link').href = mailLink(d);
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'lp_anfrage', lp_anfrage: gesendet ? 'gesendet' : 'mailprogramm', lp_players: +d.spieler });
-        if (gesendet) form.reset();
-        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-      }
-      function perMail(d) {
-        try { window.location.href = mailLink(d); } catch (e) {}
-        zeigen(false, d);
-      }
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        pruefen();
-        if (!form.reportValidity()) return;
-        var d = angaben();
-        fehler.hidden = true;
-        knopf.disabled = true; knopfText.textContent = 'Wird gesendet …';
-        var ctrl = window.AbortController ? new AbortController() : null;
-        var uhr = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
-        var fertig = function () { clearTimeout(uhr); knopf.disabled = false; knopfText.textContent = 'Anfrage senden'; };
-        fetch('/api/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
-          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
-          .then(function (a) {
-            fertig();
-            if (a.status === 200 && a.j.ok) zeigen(true, d);
-            else if (a.status === 400 && a.j.fehler) { fehler.textContent = a.j.fehler; fehler.hidden = false; }
-            else perMail(d);
-          }, function () { fertig(); perMail(d); });
-      });
-    })();
-    </script>
   </div>
 </section>
 
