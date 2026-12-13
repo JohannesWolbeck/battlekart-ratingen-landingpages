@@ -18,8 +18,10 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <!-- ================= MESSUNG (seit 30.11.2026) =================
   SEO-Seite: kein Google-Ads-Tag. Bereich »seo« steht fest, der Kanal kommt aus /js/kanal.js.
-  Eigener Zähler (ohne Cookies) läuft immer, PostHog erst nach »Akzeptieren«. -->
+  Eigener Zähler (ohne Cookies) und PostHog laufen immer. Google Analytics 4 (G-WB7H4KZDJL, gleiche Property wie
+  battlekart.com) erst nach »Akzeptieren«, siehe /js/ga4.js. -->
 <script src="/js/kanal.js" data-bereich="seo"></script>
+<script src="/js/ga4.js"></script>
 <link rel="preload" as="image" href="/img/battlekart-strecke.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
@@ -1206,7 +1208,7 @@ var key = null, v = null; /* SEO-Seite: keine Anzeigen-Varianten */
 <script src="/js/infos.js" defer></script>
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
-  <p>Dürfen wir mit PostHog (EU-Server, ohne Cookies) auswerten, wie diese Seite genutzt wird? <a href="/datenschutz/#posthog">Mehr</a></p>
+  <p>Dürfen wir mit Cookies von Google Analytics messen, wie ihr diese Seite nutzt und ob ihr danach bucht? <a href="/datenschutz/#google-analytics">Mehr</a></p>
   <div class="consent__btns">
     <button type="button" data-consent="denied">Ablehnen</button>
     <button type="button" data-consent="granted">Akzeptieren</button>
@@ -1215,12 +1217,12 @@ var key = null, v = null; /* SEO-Seite: keine Anzeigen-Varianten */
 <script>
 (function () {
   var box = document.getElementById('consent');
-  var ph = window.bkPostHog;
-  if (ph && ph.needsChoice()) box.hidden = false;
+  var ga = window.bkGa4;   /* aus /js/ga4.js */
+  if (ga && ga.braucheWahl()) box.hidden = false;
   box.querySelectorAll('[data-consent]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-consent');
-      if (ph) ph.choose(v);
+      if (ga) ga.wahl(v);
       box.hidden = true;
     });
   });

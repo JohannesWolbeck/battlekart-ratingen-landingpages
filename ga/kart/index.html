@@ -56,6 +56,8 @@
     }
   })();
 </script>
+<!-- Google Analytics 4 (gleiche Property wie battlekart.com), nach Einwilligung, siehe /js/ga4.js -->
+<script src="/js/ga4.js"></script>
 <link rel="preload" as="image" href="/img/battlekart-strecke.webp" fetchpriority="high">
 
 <script type="application/ld+json">
@@ -1380,7 +1382,7 @@ section { position: relative; }
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
 <script src="/ga/posthog.js" data-page="kart"></script>
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
-  <p>Dürfen wir mit Cookies von Google messen, ob unsere Anzeigen zu Buchungen führen? <a href="/datenschutz/#google-ads">Mehr</a></p>
+  <p>Dürfen wir mit Cookies von Google (Google Ads und Google Analytics) messen, ob unsere Anzeigen zu Buchungen führen? <a href="/datenschutz/#google-ads">Mehr</a></p>
   <div class="consent__btns">
     <button type="button" data-consent="denied">Ablehnen</button>
     <button type="button" data-consent="granted">Akzeptieren</button>
@@ -1396,7 +1398,7 @@ section { position: relative; }
       var v = b.getAttribute('data-consent');
       try { localStorage.setItem('bk_consent', v); } catch (e) {}
       gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
-      if (v === 'granted') bkLoadTag();
+      if (v === 'granted') { bkLoadTag(); if (window.bkGa4) window.bkGa4.an(); }
       box.hidden = true;
     });
   });
