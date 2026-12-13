@@ -769,8 +769,8 @@ section { position: relative; }
         </div>
       </article>
       <article class="card halle__punkt">
-        <!-- Foto: _inputs/assets/images/DSC02824.JPG, 1200×800, neu in img/. Zwei Personen erkennbar.
-             [TODO: Einverständnis der beiden zur Veröffentlichung bestätigen, sonst Bild tauschen (z. B. Airhockey, BattleKart Ratingen-8.jpg).] -->
+        <!-- Foto: _inputs/assets/images/DSC02824.JPG, 1200×800, neu in img/. Zwei Personen erkennbar,
+             Einverständnis liegt vor (Ben, 13.12.2026). -->
         <img src="/img/ratingen-kicker.webp" alt="Zwei Gäste spielen Kicker im Aufenthaltsbereich von BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
         <div class="halle__text">
           <h3>Vorher, nachher, Revanche</h3>
@@ -1071,7 +1071,7 @@ section { position: relative; }
     <h2 id="final-title">Slot sichern. <span class="hl">Wer zuerst bucht, wählt die Spiele.</span></h2>
     <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
     <!-- Öffnungszeiten laut Briefing 09.12.2026, geschlossene Tage laut Johannes 11.12.2026.
-         [TODO plaseo: Ferienzeiten und geschlossene Tage stehen noch nicht in js/infos.js bzw. OPEN im Gerüst.] -->
+         Diese Seite hat keine Live-Zeile »Heute geöffnet«, die geschlossenen Tage stehen deshalb nur hier im Text. -->
     <div class="zeiten">
       <div class="card">
         <h3>Öffnungszeiten</h3>
@@ -1220,7 +1220,7 @@ section { position: relative; }
     else { if (kids + d < 0 || (d < 0 && total() <= 1)) return; kids += d; }
     render();
   }
-  if ($('c-total')) {  // Seite ohne Preisrechner: Anfrageformular statt Rechner
+  if ($('c-total')) {  // nur auf Seiten mit Preisrechner (/ga/ratingen/ hat keinen)
     $('a-minus').addEventListener('click', function () { step('a', -1); });
     $('a-plus').addEventListener('click', function () { step('a', 1); });
     $('k-minus').addEventListener('click', function () { step('k', -1); });
