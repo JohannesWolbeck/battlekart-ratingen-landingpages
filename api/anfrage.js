@@ -64,7 +64,9 @@ function pruefen(d) {
     runden: wert(d.runden),
     datum: wert(d.datum),
     start: wert(d.start),
+    seite: wert(d.seite),
   };
+  if (!/^\/[a-z0-9/_-]{0,60}$/i.test(a.seite)) a.seite = '/ga/ratingen/';
   if (a.email.length > 120 || !EMAIL.test(a.email)) return { fehler: 'Bitte prüft die E-Mail-Adresse.' };
   const spieler = Number(a.spieler);
   if (!/^\d{1,3}$/.test(a.spieler) || spieler < 1 || spieler > 500) return { fehler: 'Bitte gebt die Anzahl der Spieler an (1 bis 500).' };
@@ -98,7 +100,7 @@ function mailDaten(a, absender, empfaenger) {
   const datum = datumLang(a.datum);
   const subject = 'Anfrage: ' + a.spieler + ' Spieler am ' + datum + ', ' + a.start + ' Uhr';
   const text = [
-    'Neue Anfrage über die Kampagnenseite /ga/ratingen/',
+    'Neue Anfrage über ' + a.seite + ' (battlekart-ratingen.de)',
     '',
     'E-Mail:             ' + a.email,
     'Datum:              ' + datum,

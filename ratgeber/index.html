@@ -261,6 +261,9 @@
     else if (href.indexOf('mailto:') === 0) art = 'mail';
     if (art) zaehle(art, a.dataset.cta);
   });
+  document.addEventListener('bk:anfrage', function (e) {
+    zaehle('anfrage', (e.detail && e.detail.cta) || 'anfrage_senden');
+  });
 
   /* ---------- Menü auf schmalen Bildschirmen auf- und zuklappen ---------- */
   var navToggle = $('nav-toggle'), kopf = $('header');
@@ -461,6 +464,7 @@
 
 <script src="/js/posthog-seo.js"></script>
 <script src="/js/infos.js" defer></script>
+<script src="/js/anfrage.js" defer></script>
 <!-- ================= COOKIE-BANNER (beide Knöpfe gleich stark, wie von Datenschutzbehörden gefordert) ================= -->
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
   <p>Dürfen wir mit Cookies von Google Analytics messen, wie ihr diese Seite nutzt und ob ihr danach bucht? <a href="/datenschutz/#google-analytics">Mehr</a></p>
