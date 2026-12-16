@@ -83,4 +83,12 @@
     window.gtag('event', name, { cta: a.dataset.cta || '', bk_seite: M.seite || location.pathname,
       bk_bereich: M.bereich || '', bk_kanal: M.kanal || '', transport_type: 'beacon', send_to: ID });
   }, true);
+
+  /* Erfolgreiches Absenden des eingebetteten Anfrageformulars (/ga/ratingen/, /jga/) */
+  document.addEventListener('bk:anfrage', function (e) {
+    if (!konfiguriert) return;
+    var cta = (e && e.detail && e.detail.cta) || 'anfrage_senden';
+    window.gtag('event', 'bk_anfrage_klick', { cta: cta, bk_seite: M.seite || location.pathname,
+      bk_bereich: M.bereich || '', bk_kanal: M.kanal || '', transport_type: 'beacon', send_to: ID });
+  });
 })();
