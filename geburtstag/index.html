@@ -10,15 +10,15 @@
   Kopf, Header, Footer, Buchungsleiste, Tracking und Einwilligung kommen immer von hier, aus Tamys Datei nur der Inhalt.
   Tracking und Einwilligung sind aus index.html übernommen (Stand 28.10.2026): Änderungen dort hier nachziehen.
 -->
-<title>Geburtstag feiern bei Düsseldorf: Kart-Battle | BattleKart</title>
-<meta name="description" content="Geburtstag feiern bei Düsseldorf: echte E-Karts in einer virtuellen Spielwelt, bis 12 Fahrer pro Rennen, ohne Führerschein. BattleKart Düsseldorf-Ratingen.">
+<title>Geburtstag feiern Düsseldorf: Action im E-Kart | BattleKart</title>
+<meta name="description" content="Geburtstag feiern bei Düsseldorf: E-Karts in der Videospiel-Welt, ab 22 € pro Person, Lounge mit Bar, gratis parken. Für den 18., 30. und runden Geburtstag.">
 <!-- Unterseiten sollen in die Google-Suche (anders als die Ads-Landingpage index.html mit noindex). -->
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://battlekart-ratingen.de/geburtstag/">
 <meta name="theme-color" content="#0D0A18">
 <link rel="icon" type="image/png" href="/img/logo-bk.png">
-<meta property="og:title" content="Geburtstag feiern bei Düsseldorf: Kart-Battle | BattleKart">
-<meta property="og:description" content="Geburtstag feiern bei Düsseldorf: echte E-Karts in einer virtuellen Spielwelt, bis 12 Fahrer pro Rennen, ohne Führerschein. BattleKart Düsseldorf-Ratingen.">
+<meta property="og:title" content="Geburtstag feiern Düsseldorf: Action im E-Kart | BattleKart">
+<meta property="og:description" content="Geburtstag feiern bei Düsseldorf: E-Karts in der Videospiel-Welt, ab 22 € pro Person, Lounge mit Bar, gratis parken. Für den 18., 30. und runden Geburtstag.">
 <meta property="og:url" content="https://battlekart-ratingen.de/geburtstag/">
 <meta property="og:image" content="https://battlekart-ratingen.de/img/battlekart-strecke.webp">
 <meta property="og:locale" content="de_DE">
@@ -121,24 +121,297 @@
 
 <!-- ================= INHALT (aus Tamys Datei, ohne Skripte, Header und Footer) ================= -->
 <main id="top">
-<section class="kopf" aria-labelledby="kopf-title">
+<style>
+/* Hero läuft wie auf /ga/ratingen/ hinter die Kopfzeile. bauen.mjs setzt diesen Stilblock vor den Hero,
+   deshalb greift die Regel mit :has(.hero:first-child) aus css/seite.css hier nicht.
+   Achtung: in diesem Block keine Tag-Namen in spitzen Klammern schreiben, bauen.mjs sucht den Inhalt danach. */
+main { padding-top: 0; }
+.hero h1 { font-size: clamp(2rem, 8.4vw, 2.5rem); }
+.hero h1 .hl { display: inline; }
+@media (min-width: 900px) { .hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.8rem); } }
+.hero__meta--klein { margin-top: 14px; font-size: .95rem; color: var(--muted); }
+.hero__meta--klein b { font-size: 1.15rem; }
+
+/* ---------- Die Halle: drei Punkte mit Foto ---------- */
+.halle { display: grid; gap: 14px; }
+.halle__punkt { overflow: hidden; }
+.halle__punkt img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.halle__text { padding: 18px 20px 22px; }
+.halle__text h3 { font-size: 1.35rem; }
+.halle__text p { margin-top: 8px; color: var(--muted); }
+.info-list--zwei { margin-top: 14px; }
+
+/* ---------- Anfahrt: Grafik, Fahrzeiten, Adresse ---------- */
+.anfahrt { display: grid; gap: 14px; }
+.karte { margin: 0; padding: 12px; }
+.karte svg { display: block; width: 100%; height: auto; }
+.karte__land { fill: rgba(255, 255, 255, .035); }
+.karte__links { fill: rgba(0, 0, 0, .28); }
+.karte__rhein { fill: none; stroke: #4C8DDB; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.karte__rhein-name { fill: #9CC3F0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.karte__links-name { fill: var(--muted); font-size: 10px; }
+.karte__linie { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.karte__stadt { fill: var(--text); }
+.karte__name { fill: var(--text); font-size: 12.5px; font-weight: 800; }
+.karte__zeit { fill: var(--muted); font-size: 10.5px; }
+.karte__ziel { fill: var(--orange); }
+.karte__ziel-ring { fill: none; stroke: var(--orange); stroke-width: 2; opacity: .5; }
+.karte__ziel-name { fill: #fff; font-family: var(--font-display); font-size: 15px; }
+.karte__name, .karte__zeit, .karte__ziel-name { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.anfahrt .fahrzeiten { margin: 0; grid-template-columns: 1fr; gap: 8px; }
+.anfahrt .fahrzeiten li { padding: 12px 16px; border-bottom: 0; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; }
+.anfahrt .fahrzeiten b { font-weight: 800; }
+.anfahrt .fahrzeiten span { color: var(--muted); font-weight: 400; }
+.fahrzeiten__hinweis { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
+.anfahrt > * { min-width: 0; }
+.anfahrt .map-card { gap: 12px; margin-top: 14px; }
+.anfahrt .map-card .meta { overflow-wrap: anywhere; }
+.anfahrt__text { margin-top: 24px; max-width: 860px; display: grid; gap: 12px; color: var(--muted); }
+.anfahrt__text a { color: var(--text); font-weight: 800; }
+
+/* ---------- Spielmodi: Bildkarten mit Schlagwort wie /ga/ratingen/ ---------- */
+.mode { position: relative; isolation: isolate; min-height: 340px; padding: 22px; justify-content: flex-end; }
+.mode img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; transition: transform .5s ease; }
+/* Verlauf etwas kräftiger als auf /ga/ratingen/, weil die Texte hier länger sind und höher ins Bild reichen */
+.mode::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,10,24,.08) 0%, rgba(13,10,24,.62) 42%, rgba(13,10,24,.94) 100%); }
+.mode:hover img { transform: scale(1.04); }
+.mode__tag { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px var(--line-strong); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.mode h3 { margin: 12px 0 0; font-size: clamp(1.6rem, 2.4vw, 2rem); text-shadow: 0 2px 12px rgba(13,10,24,.7); }
+.mode p { margin: 6px 0 0; color: #DCD8EA; text-shadow: 0 1px 8px rgba(13,10,24,.8); }
+.mode--neu .mode__tag { background: var(--orange); box-shadow: none; }
+@media (min-width: 901px) { .mode--neu { grid-column: 1 / -1; min-height: 300px; } }
+.modes__vor { margin-top: 40px; }
+
+/* ---------- Preise: links Preistabelle + Beispiele, rechts Anfrage (bleibt am Desktop sichtbar) ---------- */
+.pricing__links { display: grid; gap: 20px; align-content: start; min-width: 0; }
+@media (min-width: 901px) { .pricing .anfrage { position: sticky; top: calc(var(--header-h) + 16px); } }
+.gruppen { padding: 24px 26px; }
+.gruppen h3 { font-size: 1.5rem; }
+.gruppen__liste { list-style: none; margin: 12px 0 0; padding: 0; }
+.gruppen__liste li { padding: 14px 0; border-top: 1px dashed var(--line-strong); }
+.gruppen__liste li:first-child { border-top: 0; padding-top: 4px; }
+.gruppen__liste li:last-child { padding-bottom: 0; }
+.gruppen__liste b { display: block; font-weight: 800; font-size: 1.05rem; }
+.gruppen__liste p { margin-top: 4px; color: var(--muted); font-size: .95rem; }
+.gruppen__liste a.link { margin-top: 6px; font-weight: 800; text-decoration: none; color: var(--orange-hi); display: inline-flex; align-items: center; gap: 6px; }
+.gruppen__liste a.link:hover { text-decoration: underline; }
+.gruppen__liste a.link svg { width: 16px; height: 16px; }
+
+/* ---------- Gutschein: eigener, schmaler Block mit Kartenbild ---------- */
+.section--kompakt { padding: clamp(40px, 6vw, 72px) 0; }
+.gutschein { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 20px; }
+.gutschein__bild { display: block; width: 100%; height: auto; }
+.gutschein__text h2 { margin-top: 0; font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+.gutschein__text p { margin-top: 8px; color: var(--muted); }
+.gutschein__text .btn { margin-top: 14px; }
+@media (max-width: 480px) { .gutschein { grid-template-columns: 1fr; } .gutschein__bild { width: 150px; } }
+@media (min-width: 900px) { .gutschein { grid-template-columns: 200px 1fr; gap: 36px; padding: 26px 40px; } }
+
+/* ---------- Abschluss: Panorama der Halle hinter Überschrift, Knöpfen und Kontakt ---------- */
+.final--halle { position: relative; }
+.final__bild { position: absolute; inset: 0; z-index: -2; }
+.final__bild img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .38;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%);
+          mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%); }
+.final--halle::before { background: radial-gradient(60% 80% at 50% 120%, rgba(234, 88, 26, .45) 0%, rgba(234, 88, 26, 0) 70%); }
+.final__knoepfe { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+.final .final__knoepfe .btn, .final .kontakt-zeile .btn { margin-top: 0; }
+.kontakt-zeile { margin-top: 26px; color: var(--muted); }
+.kontakt-zeile a { color: var(--text); }
+.kontakt-zeile .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.final--halle .kontakt-zeile p { text-shadow: 0 1px 10px rgba(13, 10, 24, .9); }
+
+@media (min-width: 900px) {
+  .anfahrt { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .halle { grid-template-columns: repeat(3, 1fr); }
+  .info-list--zwei { grid-template-columns: 1fr 1fr; }
+}
+</style>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
+    <img src="/img/battlekart-strecke.webp" alt="Spieler in E-Karts fahren über die projizierte, neonfarbene Spielstrecke bei BattleKart" width="1200" height="800" fetchpriority="high">
+  </div>
   <div class="wrap">
-    <div>
-      <h1 id="kopf-title">Geburtstag feiern bei Düsseldorf: <span class="hl"><span style="white-space:nowrap">Kart-Battle</span> statt Kneipe.</span></h1>
-      <p class="lead">Bei BattleKart Düsseldorf-Ratingen fahrt ihr echte Elektro-Karts durch eine Spielwelt, die auf den Hallenboden projiziert wird. Das Geburtstagskind wählt die Spielmodi, alle anderen versuchen, es trotzdem zu schlagen.</p>
-      <div class="kopf__cta" id="hero-cta">
-        <a class="btn btn--book js-book js-track" data-cta="kopf_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
-        <a class="js-track" data-cta="kopf_preise" href="#preise">Preise und Zeiten</a>
+    <div class="hero__content">
+      <h1 id="hero-title">Geburtstag feiern bei Düsseldorf: <span class="hl">Action im E-Kart statt Kneipentisch.</span></h1>
+      <p class="hero__sub">Ihr sucht eine Idee für die Geburtstagsfeier, bei der nicht nur gegessen und geredet wird? Bei BattleKart Düsseldorf-Ratingen fahrt ihr echte Elektro-Karts durch eine Spielwelt, die auf den Hallenboden projiziert wird – mit Raketen, Nitro und Ölflecken.</p>
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+        <a class="hero__link js-track" data-cta="hero_anfrage" href="#anfrage">Gruppe anfragen</a>
+      </div>
+      <p class="hero__meta hero__meta--klein"><b>ab 22 €</b> <span>pro Person</span> · <span>15 Min. pro Spiel</span> · <span>bis zu 12 Fahrer</span></p>
+    </div>
+  </div>
+</section>
+
+
+<div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
+  <div class="wrap">
+    <div class="hero-clip__frame">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts fahren über die projizierte Spielstrecke bei BattleKart" width="640" height="360" loading="lazy" decoding="async">
+      <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+</div>
+
+
+<div class="factbar">
+  <div class="wrap">
+    <ul class="facts" aria-label="Das Wichtigste für eure Geburtstagsfeier auf einen Blick">
+      <li><b>Bis 12</b><span>Fahrer gleichzeitig pro Rennen</span></li>
+      <li><b>15–20 Min.</b><span>bis zur Düsseldorfer Altstadt</span></li>
+      <li><b>Gratis</b><span>parken direkt vor der Halle</span></li>
+      <li><b>Ab 1,45 m</b><span>Körpergröße, mehr zählt nicht</span></li>
+      <li><b>100 % Indoor</b><span>wetterfest, ohne Helm &amp; Abgase</span></li>
+    </ul>
+  </div>
+</div>
+
+
+<section class="section" aria-labelledby="gruppen-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="gruppen-title">Geburtstag feiern mal anders: <span class="hl">vom 18. bis zum runden Geburtstag.</span></h2>
+      <p class="lead">Restaurant, Kneipe, Wohnzimmer – die meisten Geburtstage laufen gleich ab. Wer Ideen für eine Geburtstagsfeier sucht, an die sich die Gäste später wirklich erinnern, braucht eine Aktivität, bei der alle sofort mitmachen können. Genau dafür ist das Kart-Battle gemacht.</p>
+      <p class="lead">Das Geburtstagskind wählt die Spielmodi, alle anderen versuchen, es trotzdem zu schlagen. 100 % Indoor, ohne Helm, ohne Führerschein und nur rund 15 bis 20 Minuten von der Düsseldorfer Altstadt entfernt. Vier Geburtstagsfeier-Ideen für Erwachsene, je nach Runde:</p>
+    </div>
+    <div class="occasions">
+      <article class="card occ">
+        <h3>18. Geburtstag: der erste große Auftritt</h3>
+        <p>Ihr sucht Ideen für den 18. Geburtstag, die mehr hergeben als eine Party im Keller? Hier tritt der ganze Freundeskreis gegeneinander an – einen Führerschein braucht dafür niemand. Nach dem letzten Rennen wird in der Lounge angestoßen, danach geht es weiter in die Stadt.</p>
+      </article>
+      <article class="card occ">
+        <h3>30. Geburtstag: Wettkampf mit den besten Freunden</h3>
+        <p>Zum 30. Geburtstag kommen oft Schulfreunde, Kollegen und Partner zusammen, die sich kaum kennen. Ein gemeinsames Turnier bricht das Eis schneller als jede Vorstellungsrunde: Nach dem ersten BattleRace hat jeder eine Rechnung offen.</p>
+      </article>
+      <article class="card occ">
+        <h3>40., 50. und jeder runde Geburtstag</h3>
+        <p>Auch beim runden Geburtstag muss es kein Saal mit Büfett sein. Die Karts fahren leise, elektrisch und ohne Abgase, das Tempo ist für Einsteiger gemacht. Wer lieber zuschaut, sitzt hinter der Glasfront in der Lounge und sieht jedes Rennen.</p>
+      </article>
+      <article class="card occ">
+        <h3>Gemischte Runden: Freunde, Familie, Kollegen</h3>
+        <p>Geübte Fahrer und komplette Anfänger in einer Gruppe? Kein Problem. Gespielt wird mit Power-ups statt reiner Bestzeit – eine gut gezielte Rakete in der letzten Kurve dreht das ganze Rennen. So bleibt es für alle bis zum Schluss spannend.</p>
+      </article>
+    </div>
+    <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Action-Geburtstag ohne Vorbereitung:</strong> Ihr müsst nichts dekorieren, nichts aufbauen und nichts aufräumen. Slot buchen, Gäste einladen, 15 bis 20 Minuten vorher da sein – den Rest übernimmt das Team vor Ort.</span></p>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="location-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="location-title">Wo den Geburtstag feiern? <span class="hl">Was ihr hier bekommt – und was nicht.</span></h2>
+      <p class="lead">Wer nach einer Location für den Geburtstag in Düsseldorf sucht, landet schnell bei Sälen mit Raummiete. Wir sind etwas anderes: eine Aktivität mit Lounge, kein Festsaal. Damit ihr richtig plant, hier die ehrliche Übersicht.</p>
+    </div>
+    <div class="halle">
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-arena.webp" alt="Blick auf die projizierte BattleKart-Strecke in der neuen Halle in Ratingen bei Düsseldorf" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Programm statt Raummiete</h3>
+          <p>Ihr bucht Spiele pro Person, keinen Raum. Das macht die Feier planbar: Bei zehn Gästen und drei Spielen wisst ihr vorher auf den Euro genau, was der Nachmittag kostet.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-bar-glasfront.webp" alt="Bar- und Lounge-Bereich mit direktem Blick durch die Glasfront auf die BattleKart-Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Zuschauen kostet nichts</h3>
+          <p>Großeltern, Schwangere oder Gäste ohne Lust aufs Fahren sehen von der Lounge aus durch die Glasfront auf die gesamte Strecke und sind trotzdem mitten in der Feier.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-kicker.webp" alt="Kicker-Tisch in der Lounge von BattleKart Ratingen für die Zeit vor und nach dem Rennen" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Lounge mit Bar, Kicker und Airhockey</h3>
+          <p>Vor und nach dem Rennen sitzt ihr in der Lounge zusammen. Dort gibt es kalte und heiße Getränke sowie eine kleine Auswahl an Speisen und Snacks.</p>
+        </div>
+      </article>
+    </div>
+    <ul class="info-list info-list--zwei">
+      <li>
+        <svg><use href="#i-cal"/></svg>
+        <div><h3>Am Wochenende früh buchen</h3><p>Freitagnachmittage und Samstage sind schnell voll. Steht der Termin fest, sichert euch den Slot am besten einige Wochen vorher – online oder per Anfrage.</p></div>
+      </li>
+      <li>
+        <svg><use href="#i-clock"/></svg>
+        <div><h3>Kein Tanzsaal bis in die Nacht</h3><p>Wer nach dem Rennen groß essen oder tanzen möchte, verbindet uns mit einem Restaurant oder einer Bar in Düsseldorf. Das Kart-Battle ist dann der gemeinsame Start in den Abend.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section" id="anfahrt" aria-labelledby="ort-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="ort-title">In Ratingen, östlich des Rheins – <span class="hl">schnell aus Düsseldorf, Essen &amp; Duisburg.</span></h2>
+      <p class="lead">BattleKart Düsseldorf-Ratingen liegt in Ratingen, direkt nordöstlich von Düsseldorf. Aus der Düsseldorfer Innenstadt, vom Flughafen sowie aus Essen, Mülheim, Duisburg und Wuppertal sind eure Gäste ohne Rheinbrücke in wenigen Minuten vor Ort. Ideal, wenn ihr den Geburtstag mit Freunden aus Essen, Duisburg und ganz NRW feiert.</p>
+    </div>
+    <div class="anfahrt">
+      
+      <figure class="card karte">
+        <svg viewBox="0 0 360 300" role="img" aria-label="Schematische Karte: Lage von BattleKart Ratingen zu Düsseldorf, Duisburg, Mülheim, Essen und Wuppertal, mit Fahrzeiten.">
+          <rect class="karte__land" x="0" y="0" width="360" height="300" rx="12"/>
+          <path class="karte__links" d="M0 0 H75.5 L81.2 40.5 L86.3 72.9 L71.1 119.4 L89.4 169.2 L91.5 210 L102.5 229 L91.5 248 L130.9 279.6 L152.6 300 H0 Z"/>
+          <text class="karte__links-name" x="8" y="285">linke Rheinseite</text>
+          <path class="karte__rhein" d="M75.5 0 L81.2 40.5 L86.3 72.9 L71.1 119.4 L89.4 169.2 L91.5 210 L102.5 229 L91.5 248 L130.9 279.6 L152.6 300"/>
+          <text class="karte__rhein-name" transform="translate(60 152) rotate(-90)">Rhein</text>
+          
+          <line class="karte__linie" x1="116.8" y1="234" x2="140" y2="165"/>
+          <line class="karte__linie" x1="105.3" y1="58" x2="140" y2="165"/>
+          <line class="karte__linie" x1="163" y1="63" x2="140" y2="165"/>
+          <line class="karte__linie" x1="231.2" y1="39.7" x2="140" y2="165"/>
+          <line class="karte__linie" x1="303.2" y1="205.5" x2="140" y2="165"/>
+          
+          <circle class="karte__stadt" cx="116.8" cy="234" r="4.5"/>
+          <text class="karte__name" x="126" y="247">Düsseldorf</text>
+          <text class="karte__zeit" x="126" y="260">Altstadt ca. 15–20 Min.</text>
+          <circle class="karte__stadt" cx="105.3" cy="58" r="4.5"/>
+          <text class="karte__name" x="91" y="34">Duisburg</text>
+          <text class="karte__zeit" x="91" y="47">ca. 20 Min.</text>
+          <circle class="karte__stadt" cx="163" cy="63" r="4.5"/>
+          <text class="karte__name" x="157" y="36">Mülheim</text>
+          <text class="karte__zeit" x="157" y="49">ca. 15 Min.</text>
+          <circle class="karte__stadt" cx="231.2" cy="39.7" r="4.5"/>
+          <text class="karte__name" x="241" y="37">Essen</text>
+          <text class="karte__zeit" x="241" y="50">ca. 20 Min.</text>
+          <circle class="karte__stadt" cx="303.2" cy="205.5" r="4.5"/>
+          <text class="karte__name" x="303.2" y="226" text-anchor="middle">Wuppertal</text>
+          <text class="karte__zeit" x="303.2" y="239" text-anchor="middle">ca. 25 Min.</text>
+          
+          <circle class="karte__ziel-ring" cx="140" cy="165" r="15"/>
+          <circle class="karte__ziel" cx="140" cy="165" r="8"/>
+          <text class="karte__ziel-name" x="166" y="156">BattleKart Ratingen</text>
+        </svg>
+      </figure>
+      <div>
+        <ul class="fahrzeiten" aria-label="Ungefähre Fahrzeiten mit dem Auto oder Taxi">
+          <li><b>Düsseldorf Flughafen</b><span>ca. 10 Min.</span></li>
+          <li><b>Düsseldorf Altstadt</b><span>ca. 15–20 Min.</span></li>
+          <li><b>Mülheim an der Ruhr</b><span>ca. 15 Min.</span></li>
+          <li><b>Essen (über A52)</b><span>ca. 20 Min.</span></li>
+          <li><b>Duisburg</b><span>ca. 20 Min.</span></li>
+          <li><b>Wuppertal</b><span>ca. 25 Min.</span></li>
+        </ul>
+        <p class="fahrzeiten__hinweis">Mit dem Auto oder Taxi, ungefähr und ohne Stau.</p>
+        <div class="card map-card">
+          <address>
+            <b>BattleKart Düsseldorf-Ratingen</b>
+            Halskestraße 18<br>40880 Ratingen
+          </address>
+          <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-car"/></svg> Gratis parken direkt vor der Halle.</p>
+          <p class="meta">Fragen zur Geburtstagsplanung? <a class="js-track" data-cta="ort_phone" href="tel:+492102445500">02102&nbsp;445500</a> oder <a href="mailto:info@duesseldorf-ratingen.battlekart.com">info@duesseldorf-ratingen.battlekart.com</a></p>
+          <div class="row">
+            <a class="btn btn--ghost js-track" data-cta="ort_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+            <a class="btn btn--book js-book js-track" data-cta="ort_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Slot buchen</a>
+          </div>
+        </div>
       </div>
     </div>
-    <img src="/img/battlefoot.webp" alt="Mehrere E-Karts spielen bei BattleKart Fußball mit einem projizierten Ball" width="1200" height="800" fetchpriority="high">
-    <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
-      <li><b>Bis 12</b><span>Fahrer pro Rennen</span></li>
-      <li><b>15 Min.</b><span>pro Spiel inkl. Ein- und Ausstieg</span></li>
-      <li><b>ab 1,45 m</b><span>Körpergröße, kein Mindestalter</span></li>
-      <li><b>0</b><span>Führerschein oder Erfahrung nötig</span></li>
-      <li><b>Bis 3</b><span>Spielmodi pro Buchung</span></li>
-    </ul>
+    <div class="anfahrt__text">
+      <p>Die Halle wurde im Oktober 2026 neu eröffnet. Kostenlose Parkplätze stehen direkt vor der Tür. Kommt ihr ohne Auto, erreicht ihr uns per Taxi oder Uber ab der Altstadt oder über die S-Bahn-Haltestelle Ratingen Ost bzw. Ratingen West plus kurze Bus- oder Taxifahrt.</p>
+      <p>Alle Details zum Center, zu Öffnungszeiten und freien Slots stehen bei <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen</a> auf battlekart.com.</p>
+    </div>
   </div>
 </section>
 
@@ -146,69 +419,196 @@
 <section class="section section--alt" aria-labelledby="spiele-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 id="spiele-title">Drei Spiele für die Geburtstagsrunde.</h2>
-      <p class="lead">BattleKart hat sieben Spielmodi. Pro Buchung wählt ihr bis zu drei davon. Diese drei versteht jeder sofort.</p>
+      <h2 id="spiele-title">Was kann man am Geburtstag machen? <span class="hl">Sieben Spiele, bis zu drei pro Buchung.</span></h2>
+      <p class="lead">BattleKart ist kein Rennen im Kreis, sondern ein Videospiel, in dem ihr selbst im Kart sitzt. Pro Buchung wählt ihr bis zu drei der sieben Spielmodi. BattleRace, BattleColor und BattleSnake versteht jede Geburtstagsrunde sofort:</p>
     </div>
     <div class="modes">
+      <article class="mode mode--neu">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <span class="mode__tag">Neu</span>
+        <h3>BattleWanted</h3>
+        <p>Das Fangspiel auf der Bahn: Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</p>
+      </article>
       <article class="mode">
         <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Speed</span>
         <h3>BattleRace</h3>
-        <p>Rennen mit Raketen, Nitro und Ölflecken.</p>
+        <p>Rennen mit Raketen, Nitro und Ölflecken. Der Klassiker zum Einstieg – und der Modus, in dem alle am liebsten das Geburtstagskind abschießen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlecolor.webp" alt="BattleColor: Spieler färbt mit dem Kart Felder auf dem Boden ein" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Taktik</span>
+        <h3>BattleColor</h3>
+        <p>Ihr färbt mit euren Karts möglichst viele Felder in der eigenen Farbe ein – im Team oder jeder für sich. Tempo ist hier weniger wichtig als Übersicht, ideal für gemischte Runden.</p>
       </article>
       <article class="mode">
         <img src="/img/battlesnake.webp" alt="BattleSnake: Lachender Fahrer im Kart, beleuchtet von der Projektion" width="768" height="384" loading="lazy" decoding="async">
+        <span class="mode__tag">Reaktion</span>
         <h3>BattleSnake</h3>
-        <p>Snake in Hallengröße: sammeln, abschneiden.</p>
+        <p>Snake in Hallengröße: Früchte sammeln, die eigene Schlange wachsen lassen und den anderen den Weg abschneiden. Wer das Handyspiel kennt, ist sofort drin.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <span class="mode__tag">Teamwork</span>
+        <h3>BattleVirus</h3>
+        <p>Alle gegen ein wachsendes Virus, das sich nur als Team stoppen lässt.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Team vs. Team</span>
+        <h3>BattleFoot</h3>
+        <p>Fußball mit Karts, Team gegen Team – zum Beispiel alle gegen die Mannschaft des Geburtstagskinds.</p>
       </article>
       <article class="mode">
         <img src="/img/battlepool.webp" alt="BattlePool: Spieler im Kart zielt auf eine riesige projizierte Kugel" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Präzision</span>
         <h3>BattlePool</h3>
-        <p>Riesige Kugeln mit dem Kart einlochen.</p>
+        <p>Billard mit Karts: riesige Kugeln mit dem Kart einlochen.</p>
       </article>
     </div>
-    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, legt die bis zu drei Spielmodi fest. In der Buchung seht ihr, ob ein Slot noch frei ist.</span></p>
-    <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich. Ihr gebt Gas, bremst und lenkt selbst über die virtuelle Strecke.</span></p>
+    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, legt die Spielmodi fest. Ob euer Wunschtermin noch frei ist, seht ihr in der Buchung.</span></p>
+    <p class="lead modes__vor">Drei Geburtstagsaktivitäten in der Halle, mit denen aus den Spielen ein kleines Turnier wird:</p>
+    <div class="steps" style="margin-top:24px">
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-star"/></svg></div>
+        <h3>Challenge 1: Alle gegen das Geburtstagskind</h3>
+        <p>Im BattleRace zählt nur eine Frage: Wer landet vor der Hauptperson? Wer es schafft, darf sich später das erste Getränk aussuchen – wer nicht, gibt eines aus.</p>
+      </article>
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-kart"/></svg></div>
+        <h3>Challenge 2: Geburtstags-Cup über drei Spiele</h3>
+        <p>Kombiniert BattleRace, BattleColor und BattleSnake zu einer Gesamtwertung. Nach jedem Spiel seht ihr die Platzierung auf dem Bildschirm und rechnet die Punkte zusammen.</p>
+      </article>
+      <article class="step">
+        <div class="step__icon"><svg><use href="#i-check"/></svg></div>
+        <h3>Challenge 3: Siegerfoto &amp; Geschenkübergabe</h3>
+        <p>Direkt nach dem letzten Rennen steht die Rangliste fest – der passende Moment für das Gruppenfoto, das Ständchen und die Geschenke in der Lounge.</p>
+      </article>
+    </div>
+    <p class="notice"><svg><use href="#i-check"/></svg><span><strong>Kein Simulator, keine VR-Brille.</strong> Das Kart fährt wirklich. Ihr gebt Gas, bremst und lenkt selbst über die virtuelle Strecke – ganz ohne Schwindelgefühl.</span></p>
   </div>
 </section>
 
 
-<section class="section" aria-labelledby="ablauf-title">
+<section class="section" id="preise" aria-labelledby="preise-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 id="ablauf-title">So läuft der Geburtstag ab.</h2>
+      <h2 id="preise-title">Was kostet die Geburtstagsfeier <span class="hl">bei Düsseldorf?</span></h2>
+      <p class="lead">Ihr zahlt pro Person und Spiel (15 Minuten inkl. Ein- und Ausstieg) – ein festes Paket braucht ihr nicht. Ab 20 Personen rechnet der Shop automatisch den Gruppentarif. Für große Runden oder eine Exklusivbuchung nutzt ihr direkt das Anfrageformular.</p>
     </div>
-    <div class="onsite">
-      <ul class="info-list">
-        <li>
-          <svg><use href="#i-cal"/></svg>
-          <div><h3>Online buchen</h3><p>Datum, Uhrzeit und Spielerzahl wählt ihr in der Buchung. Wer bucht, legt auch die Spielmodi fest.</p></div>
-        </li>
-        <li>
-          <svg><use href="#i-kart"/></svg>
-          <div><h3>Bis 12 Fahrer pro Rennen</h3><p>Seid ihr mehr als 12, verteilt ihr euch auf mehrere Spiele. Wer gerade nicht fährt, schaut aus der Halle oder vom Gastrobereich zu.</p></div>
-        </li>
-        <li>
-          <svg><use href="#i-clock"/></svg>
-          <div><h3>15 Minuten pro Spiel</h3><p>Ein- und Ausstieg sind darin enthalten. Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace dazu.</p></div>
-        </li>
-        <li>
-          <svg><use href="#i-shield"/></svg>
-          <div><h3>Kein Helm, kein Führerschein</h3><p>Kurze Einweisung, Gurt an, los. Die Karts bremsen vor einem Zusammenstoß in der Regel von selbst.</p></div>
-        </li>
-        <li>
-          <svg><use href="#i-check"/></svg>
-          <div><h3>Was anziehen?</h3><p>Bequeme Kleidung und feste, geschlossene Schuhe. Die Karts wirbeln etwas Staub auf, das weiße Outfit bleibt besser zu Hause.</p></div>
-        </li>
-        <li>
-          <svg><use href="#i-cup"/></svg>
-          <div><h3>Getränke und Snacks</h3><p>Kalte und heiße Getränke gibt es vor Ort, dazu eine kleine Auswahl an Speisen.</p></div>
-        </li>
-      </ul>
-      <div class="card prices" id="preise">
-        <h3>Was kostet der Geburtstag?</h3>
-        <p class="prices__note">Ein Spiel dauert 15 Minuten und wird pro Person berechnet. Ab 20 Personen gilt der Gruppenpreis, die Buchung berechnet ihn von selbst. Die aktuellen Preise und die Öffnungszeiten stehen bei BattleKart Düsseldorf-Ratingen auf battlekart.com.</p>
-        <a class="prices__link js-track" data-cta="preise_center" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Preise und Öffnungszeiten ansehen</a><br>
-        <a class="btn btn--book js-book js-track" data-cta="preise_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+    <div class="pricing">
+      <div class="pricing__links">
+        <div class="card prices">
+          <h3>Preis pro Person (Standardtarif)</h3>
+          <ul class="price-list">
+            <li><span>1. Spiel (15 Min.)</span><b>22 €</b></li>
+            <li><span>2. Spiel <em class="save">+ Bonusrunde</em></span><b>20 €</b></li>
+            <li><span>Jedes weitere Spiel</span><b>17 €</b></li>
+          </ul>
+          <p class="prices__note">2 Spiele = 42 € p. P. (inkl. 1 Zusatzrunde BattleRace, wenn dieselben Spieler direkt nacheinander fahren). 3 Spiele = 59 € p. P. Ab 20 Personen gilt automatisch der Gruppentarif im Buchungsshop.</p>
+          <a class="btn btn--book btn--block js-book js-track" data-cta="preise_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1" style="margin-top:18px"><svg><use href="#i-cal"/></svg>Direkt online buchen</a>
+          <p class="prices__note" style="text-align:center"><a class="prices__link js-track" data-cta="preise_center" href="https://www.battlekart.com/de/duesseldorf-ratingen#practical-info">Alle aktuellen Tarife &amp; Öffnungszeiten auf battlekart.com</a></p>
+        </div>
+
+        <div class="card gruppen" aria-label="Beispielrechnungen für typische Geburtstagsrunden">
+          <h3>Geburtstag für Erwachsene. <span class="hl">Drei Beispielrechnungen.</span></h3>
+          <ul class="gruppen__liste">
+            <li>
+              <b>Kleine Runde (6 Personen · 2 Spiele)</b>
+              <p>Alle fahren gemeinsam in einem Slot · 42 € p. P. · 252 € gesamt · ca. 45–60 Min. Aufenthalt inkl. Einweisung.</p>
+              <a class="link js-book js-track" data-cta="beispiel_klein" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>Freundeskreis (10 Personen · 3 Spiele)</b>
+              <p>Geburtstags-Cup mit drei Spielmodi · 59 € p. P. · 590 € gesamt · ca. 75–90 Min. inkl. kurzer Pause &amp; Siegerfoto.</p>
+              <a class="link js-book js-track" data-cta="beispiel_freunde" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>Großer runder Geburtstag (20+ Personen)</b>
+              <p>Wechsel-Rennen in zwei Gruppen, automatischer Gruppentarif im Shop oder die Halle exklusiv auf Anfrage.</p>
+              <a class="link js-track" data-cta="beispiel_gross" href="#anfrage">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      
+      <form class="card anfrage" id="anfrage" data-seite="geburtstag" aria-labelledby="anfrage-title" action="mailto:info@duesseldorf-ratingen.battlekart.com?subject=Geburtstags-Anfrage%20BattleKart%20Ratingen" method="post" enctype="text/plain">
+        <h3 id="anfrage-title">Geburtstagsrunde oder Exklusivbuchung anfragen</h3>
+        <p class="anfrage__intro">Ihr feiert mit einer größeren Runde, wollt die Halle für euch allein oder zuerst einen Wunschtermin klären? Schickt uns kurz die Eckdaten – wir melden uns innerhalb von 48 Stunden.</p>
+        <div class="anfrage__felder">
+          <label class="feld feld--breit"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label class="feld"><span>Anzahl Spieler</span><input name="spieler" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="z. B. 10" required></label>
+          <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="4">4 Runden (60 Min.)</option><option value="5">5 Runden (75 Min.)</option><option value="6">6 Runden (90 Min.)</option></select></label>
+          <label class="feld"><span>Wunschdatum</span><input name="datum" type="date" required></label>
+          <label class="feld"><span>Startzeit</span><select name="start" required><option value="10:00">10:00 Uhr</option><option value="10:30">10:30 Uhr</option><option value="11:00">11:00 Uhr</option><option value="11:30">11:30 Uhr</option><option value="12:00">12:00 Uhr</option><option value="12:30">12:30 Uhr</option><option value="13:00">13:00 Uhr</option><option value="13:30">13:30 Uhr</option><option value="14:00">14:00 Uhr</option><option value="14:30">14:30 Uhr</option><option value="15:00">15:00 Uhr</option><option value="15:30">15:30 Uhr</option><option value="16:00" selected>16:00 Uhr</option><option value="16:30">16:30 Uhr</option><option value="17:00">17:00 Uhr</option><option value="17:30">17:30 Uhr</option><option value="18:00">18:00 Uhr</option><option value="18:30">18:30 Uhr</option><option value="19:00">19:00 Uhr</option><option value="19:30">19:30 Uhr</option><option value="20:00">20:00 Uhr</option><option value="20:30">20:30 Uhr</option><option value="21:00">21:00 Uhr</option><option value="21:30">21:30 Uhr</option></select></label>
+        </div>
+        <div class="anfrage__falle" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="anfrage__fehler" id="anfrage-fehler" role="alert" hidden></p>
+        <button class="btn btn--block btn--book js-track" data-cta="anfrage_senden" type="submit"><svg><use href="#i-arrow"/></svg><span>Anfrage senden</span></button>
+        <p class="anfrage__hinweis">Wir nutzen eure Angaben nur für die Antwort auf eure Geburtstags-Anfrage. Mehr dazu im <a href="/datenschutz/#anfrageformular">Datenschutz</a>.</p>
+      </form>
+    </div>
+
+    <dialog class="danke" id="anfrage-danke" aria-labelledby="danke-title">
+      <h3 id="danke-title">Anfrage ist raus!</h3>
+      <p id="danke-text">Danke für eure Geburtstags-Anfrage. Wir melden uns innerhalb von 48 Stunden bei euch.</p>
+      <p class="danke__mail" id="danke-mail" hidden><a class="btn btn--ghost" id="danke-mail-link" href="mailto:info@duesseldorf-ratingen.battlekart.com">Mailprogramm öffnen</a></p>
+      <p class="danke__zusatz">Bis dahin: schon mal überlegen, wer das Geburtstagskind gewinnen lässt.</p>
+      <form method="dialog"><button class="btn btn--book" type="submit">Alles klar</button></form>
+    </dialog>
+  </div>
+</section>
+
+
+<section class="section section--alt" aria-labelledby="planung-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="planung-title">So plant ihr den Geburtstag: <span class="hl">erst Rennen, dann Restaurant oder Altstadt.</span></h2>
+      <p class="lead">Das Kart-Battle ist der Programmpunkt, über den am Abend alle reden. Mit diesem Zeitplan baut ihr es entspannt in eure Geburtstagsfeier ein – ob als Unternehmung am Nachmittag oder als Auftakt für die Geburtstagsparty in Düsseldorf.</p>
+    </div>
+    <ol class="zeitplan">
+      <li>
+        <span class="zeitplan__zeit">16:00 Uhr</span>
+        <div>
+          <h3>Ankommen, einchecken &amp; kurze Einweisung</h3>
+          <p>Ihr parkt kostenlos direkt vor der Halle in Ratingen oder kommt per Taxi oder S-Bahn aus Düsseldorf. Jacken, Taschen und Geschenke bleiben in der Lounge, dann erklärt das Team in wenigen Minuten Kart und Spielregeln.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">16:30 Uhr</span>
+        <div>
+          <h3>2 bis 3 Spiele auf der Strecke (inkl. Bonusrunde)</h3>
+          <p>Zum Aufwärmen ein BattleRace, danach BattleColor oder BattleSnake und zum Schluss die Revanche. Wichtig für die Planung: Vor dem Fahren gilt 0,0 Promille – angestoßen wird direkt danach.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">17:30 Uhr</span>
+        <div>
+          <h3>Anstoßen, Geschenke &amp; Kicker in der Lounge</h3>
+          <p>Hinter der großen Glasfront mit Blick auf die Bahn stoßt ihr auf das Geburtstagskind an, macht euer Gruppenfoto und legt noch eine Runde Kicker oder Airhockey nach.</p>
+        </div>
+      </li>
+      <li>
+        <span class="zeitplan__zeit">18:30 Uhr</span>
+        <div>
+          <h3>Weiter zum Essen nach Düsseldorf</h3>
+          <p>In rund 15 bis 20 Minuten seid ihr in der Stadt: zum Abendessen im MedienHafen oder in Little Tokyo und danach in die Altstadt. Der sportliche Teil des Geburtstags ist damit bei jedem Wetter sicher – auch wenn ihr im Winter feiert.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="section section--kompakt" aria-labelledby="gutschein-title">
+  <div class="wrap">
+    <div class="card gutschein">
+      <img class="gutschein__bild" src="/img/gutschein-karten.webp" alt="Zwei gelbe BattleKart-Gutscheinkarten mit roter Schleife" width="420" height="453" loading="lazy" decoding="async">
+      <div class="gutschein__text">
+        <h2 id="gutschein-title">Noch kein Geschenk? <span class="hl">Das Rennen verschenken.</span></h2>
+        <p>Mit einem <a href="/gutschein/">Gutschein</a> schenkt ihr dem Geburtstagskind das Rennen – der Betrag ist frei wählbar und kommt sofort als PDF per E-Mail.</p>
+        <a class="btn btn--ghost js-track" data-cta="gutschein_seite" href="/gutschein/">Gutschein verschenken</a>
       </div>
     </div>
   </div>
@@ -245,72 +645,79 @@
 </section>
 
 
-<section class="section" aria-labelledby="ort-title">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 id="ort-title">In Ratingen, östlich des Rheins.</h2>
-    </div>
-    <div class="onsite">
-      <div class="text">
-        <p>BattleKart Düsseldorf-Ratingen liegt in Ratingen, nordöstlich von Düsseldorf. Aus Düsseldorf, Duisburg, Mülheim und Essen kommen eure Gäste an, ohne den Rhein zu überqueren.</p>
-        <p>Die Halle wurde im Oktober 2026 eröffnet. Karts und Technik sind entsprechend neu.</p>
-        <p>Alles zum Center, zu Preisen und Öffnungszeiten steht bei <a href="https://www.battlekart.com/de/duesseldorf-ratingen">BattleKart Düsseldorf-Ratingen</a> auf battlekart.com.</p>
-      </div>
-      <div class="card map-card">
-        <address>
-          <b>BattleKart Düsseldorf-Ratingen</b>
-          Halskestraße 18<br>40880 Ratingen
-        </address>
-        <p class="meta">Fragen zum Geburtstag? <a class="js-track" data-cta="ort_phone" href="tel:+492102445500">02102&nbsp;445500</a> oder <a href="mailto:info@duesseldorf-ratingen.battlekart.com">E-Mail</a></p>
-        <div class="row">
-          <a class="btn btn--ghost js-track" data-cta="ort_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="section section--alt" aria-labelledby="faq-title">
+<section class="section" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section__head section__head--center">
-      <h2 id="faq-title">Häufige Fragen zum Geburtstag</h2>
+      <h2 id="faq-title">Häufige Fragen zum Geburtstag feiern bei Düsseldorf</h2>
     </div>
     <div class="faq">
       <details>
-        <summary>Mit wie vielen Gästen können wir feiern?</summary>
-        <p>Bis zu 12 Spieler fahren gleichzeitig. Größere Runden verteilen sich auf mehrere Spiele. Ab 20 Personen gilt der Gruppenpreis.</p>
+        <summary>Mit wie vielen Gästen können wir Geburtstag feiern?</summary>
+        <p>Bis zu 12 Spieler fahren gleichzeitig auf der Strecke. Größere Runden verteilen sich auf mehrere Spiele im Wechsel. Ab 20 Personen gilt im Buchungsshop automatisch der Gruppenpreis. Wollt ihr die Halle für euch allein, fragt die exklusive Nutzung über das Anfrageformular oder telefonisch unter 02102 445500 an.</p>
+      </details>
+      <details>
+        <summary>Was kostet die Geburtstagsfeier pro Person?</summary>
+        <p>Das erste Spiel (15 Minuten inkl. Ein- und Ausstieg) kostet 22 € pro Person, das zweite Spiel 20 € (42 € für zwei Spiele inkl. Bonusrunde BattleRace) und jedes weitere Spiel 17 € (59 € für drei Spiele). Ab 20 Personen berechnet der Shop automatisch den Gruppentarif.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert ein Spiel – und wie viel Zeit sollten wir einplanen?</summary>
+        <p>Ein Spiel dauert 15 Minuten, Ein- und Ausstieg eingerechnet. Für einen Geburtstag empfehlen wir zwei oder drei Spiele: Mit Einweisung, kurzer Pause und Siegerfoto seid ihr dann etwa 60 bis 90 Minuten beschäftigt. Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace zusätzlich.</p>
+      </details>
+      <details>
+        <summary>Für welche Geburtstage eignet sich BattleKart?</summary>
+        <p>Für alle, bei denen die Gäste gemeinsam etwas erleben sollen: den 18. Geburtstag mit dem Freundeskreis, den 30. Geburtstag mit Freunden und Kollegen oder den runden 40. und 50. Geburtstag mit Familie. Weil mit Power-ups gespielt wird, haben Anfänger dieselben Chancen wie geübte Fahrer.</p>
       </details>
       <details>
         <summary>Können auch jüngere Gäste mitfahren?</summary>
-        <p>Ja, wenn sie mindestens 1,45 m groß sind. Ein Mindestalter gibt es nicht. Die Karts sind Einsitzer, Doppelsitzer gibt es nicht.</p>
-      </details>
-      <details>
-        <summary>Wie lange dauert ein Spiel?</summary>
-        <p>Ein Spiel dauert 15 Minuten, Ein- und Ausstieg eingerechnet. Kommt etwas früher, vor der ersten Fahrt gibt es eine kurze Einweisung.</p>
+        <p>Ja, sobald sie mindestens 1,45 m groß sind – es zählt nur die Körpergröße. Die Karts sind Einsitzer, jeder fährt also selbst. Wer kleiner ist, schaut von der Lounge aus zu.</p>
       </details>
       <details>
         <summary>Braucht jemand Erfahrung oder einen Führerschein?</summary>
-        <p>Nein. Die Steuerung ist einfach und wird vor Ort erklärt. BattleKart ist für Anfänger und Fortgeschrittene geeignet.</p>
+        <p>Nein. Gas, Bremse, Lenkrad – die Steuerung wird vor dem Start kurz erklärt. BattleKart eignet sich genauso für komplette Anfänger wie für geübte Fahrer.</p>
       </details>
       <details>
-        <summary>Gibt es Getränke und Essen?</summary>
-        <p>Ja. Es gibt kalte und heiße Getränke und eine kleine Auswahl an Speisen.</p>
+        <summary>Dürfen wir vor dem Fahren schon anstoßen?</summary>
+        <p>Nein, vor und während der Fahrt gilt aus Sicherheitsgründen 0,0 Promille. Unser Tipp: Legt das Rennen an den Anfang der Feier und stoßt direkt nach dem letzten Spiel in der Lounge auf das Geburtstagskind an.</p>
+      </details>
+      <details>
+        <summary>Gibt es Getränke und Essen vor Ort?</summary>
+        <p>Ja. In der Lounge mit Blick auf die Strecke gibt es kalte und heiße Getränke sowie eine kleine Auswahl an Speisen und Snacks. Für ein ausführliches Geburtstagsessen plant ihr am besten anschließend ein Restaurant in Düsseldorf oder Ratingen ein.</p>
+      </details>
+      <details>
+        <summary>Können wir eine Torte oder Deko mitbringen?</summary>
+        <p>Sprecht das bitte vor eurem Termin kurz mit dem Team ab – per Anfrageformular, E-Mail oder telefonisch unter 02102 445500. So wisst ihr vorher, was in der Lounge möglich ist.</p>
+      </details>
+      <details>
+        <summary>Können Gäste zuschauen, die nicht mitfahren?</summary>
+        <p>Ja, kostenlos. Vom Lounge- und Gastrobereich hinter der Glasfront habt ihr freien Blick auf die gesamte Strecke, und auch in der Halle gibt es einen Zuschauerbereich. Schwangere können aus Sicherheitsgründen nicht selbst fahren, sind als Zuschauerinnen aber herzlich willkommen.</p>
+      </details>
+      <details>
+        <summary>Was ziehen wir an – brauchen wir einen Helm?</summary>
+        <p>Einen Helm braucht ihr nicht. Zieht bequeme Kleidung und unbedingt feste, geschlossene Schuhe an – offene Schuhe oder hohe Absätze sind im Kart nicht erlaubt. Brille oder Kontaktlinsen sind kein Problem.</p>
+      </details>
+      <details>
+        <summary>Können wir den Geburtstag auch bei Regen oder im Winter feiern?</summary>
+        <p>Ja. BattleKart findet zu 100 % Indoor statt, die Feier ist also komplett wetterunabhängig. Kostenlose Parkplätze liegen direkt vor der Tür.</p>
+      </details>
+      <details>
+        <summary>Kann ich das Rennen als Überraschung verschenken?</summary>
+        <p>Ja. Entweder bucht ihr den Slot heimlich und bringt das Geburtstagskind einfach mit, oder ihr verschenkt einen Gutschein mit frei wählbarem Betrag – er kommt sofort als PDF per E-Mail.</p>
       </details>
       <details>
         <summary>Müssen wir vorher buchen?</summary>
-        <p>Wir empfehlen immer die Onlinebuchung, besonders am Wochenende und für Gruppen. Bei Verspätung kann die Teilnahme je nach Auslastung nicht garantiert werden.</p>
+        <p>Wir empfehlen immer die Onlinebuchung, besonders am Wochenende und für Gruppen. Kommt am besten 15 bis 20 Minuten vor eurem Slot, damit genug Zeit für Check-in und Einweisung bleibt.</p>
       </details>
     </div>
-    <p class="book-hint" style="text-align:center">Weitere Antworten stehen in den <a href="https://www.battlekart.com/de/duesseldorf-ratingen#faqs">Fragen und Antworten auf der Center-Seite</a>.</p>
+    <p class="book-hint" style="text-align:center">Weitere Antworten stehen in den <a href="https://www.battlekart.com/de/duesseldorf-ratingen#faqs">Fragen und Antworten auf der Center-Seite</a> oder im <a href="/ratgeber/vor-dem-ersten-rennen/">Ratgeber vor dem ersten Rennen</a>.</p>
   </div>
 </section>
 
 
-<section class="section" aria-labelledby="mehr-title">
+<section class="section section--alt" aria-labelledby="mehr-title">
   <div class="wrap">
     <div class="section__head">
       <h2 id="mehr-title">Auch für</h2>
+      <p class="lead">Alle Anlässe und Spielmodi im Überblick findet ihr auf der <a href="/">Startseite</a>.</p>
     </div>
     <div class="occasions occasions--more">
       <article class="card occ">
@@ -333,11 +740,24 @@
 </section>
 
 
-<section class="section final" aria-labelledby="final-title">
+<section class="section final final--halle" aria-labelledby="final-title">
+  <picture class="final__bild">
+    <source media="(max-width: 720px)" srcset="/img/ratingen-halle-panorama-mobil.webp" width="750" height="1000">
+    <img src="/img/ratingen-halle-panorama.webp" alt="Panoramablick in die BattleKart-Halle in Ratingen" width="1800" height="634" loading="lazy" decoding="async">
+  </picture>
   <div class="wrap">
     <h2 id="final-title">Wer zuerst bucht, <span class="hl">wählt die Spiele.</span></h2>
-    <p class="lead">Datum, Uhrzeit und Spielmodi legt ihr selbst fest. Für Gruppen und am Wochenende lohnt es sich, früh zu buchen.</p>
-    <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+    <p class="lead">Sichert euch den Slot für eure Geburtstagsfeier in Ratingen bei Düsseldorf – direkt online oder als Gruppenanfrage für große Runden.</p>
+    <div class="final__knoepfe">
+      <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+      <a class="btn btn--ghost js-track" data-cta="final_anfrage" href="#anfrage">Gruppe anfragen</a>
+    </div>
+    <div class="kontakt-zeile">
+      <p>BattleKart Düsseldorf-Ratingen · Halskestraße 18, 40880 Ratingen · <a class="js-track" data-cta="final_phone" href="tel:+492102445500">02102&nbsp;445500</a></p>
+      <div class="row">
+        <a class="btn btn--ghost js-track" data-cta="final_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+      </div>
+    </div>
   </div>
 </section>
 <script type="application/ld+json">
@@ -345,12 +765,20 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Mit wie vielen Gästen können wir feiern?", "acceptedAnswer": { "@type": "Answer", "text": "Bis zu 12 Spieler fahren gleichzeitig. Größere Runden verteilen sich auf mehrere Spiele. Ab 20 Personen gilt der Gruppenpreis." } },
-    { "@type": "Question", "name": "Können auch jüngere Gäste mitfahren?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, wenn sie mindestens 1,45 m groß sind. Ein Mindestalter gibt es nicht. Die Karts sind Einsitzer." } },
-    { "@type": "Question", "name": "Wie lange dauert ein Spiel?", "acceptedAnswer": { "@type": "Answer", "text": "Ein Spiel dauert 15 Minuten, Ein- und Ausstieg eingerechnet. Vor der ersten Fahrt gibt es eine kurze Einweisung." } },
-    { "@type": "Question", "name": "Braucht jemand Erfahrung oder einen Führerschein?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Steuerung ist einfach und wird vor Ort erklärt." } },
-    { "@type": "Question", "name": "Gibt es Getränke und Essen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Es gibt kalte und heiße Getränke und eine kleine Auswahl an Speisen." } },
-    { "@type": "Question", "name": "Müssen wir vorher buchen?", "acceptedAnswer": { "@type": "Answer", "text": "Die Onlinebuchung wird immer empfohlen, besonders am Wochenende und für Gruppen." } }
+    { "@type": "Question", "name": "Mit wie vielen Gästen können wir Geburtstag feiern?", "acceptedAnswer": { "@type": "Answer", "text": "Bis zu 12 Spieler fahren gleichzeitig auf der Strecke. Größere Runden verteilen sich auf mehrere Spiele im Wechsel. Ab 20 Personen gilt im Buchungsshop automatisch der Gruppenpreis. Die exklusive Nutzung der Halle gibt es auf Anfrage." } },
+    { "@type": "Question", "name": "Was kostet die Geburtstagsfeier pro Person?", "acceptedAnswer": { "@type": "Answer", "text": "Das erste Spiel (15 Minuten inkl. Ein- und Ausstieg) kostet 22 € pro Person, das zweite Spiel 20 € (42 € für zwei Spiele inkl. Bonusrunde BattleRace) und jedes weitere Spiel 17 € (59 € für drei Spiele). Ab 20 Personen berechnet der Shop automatisch den Gruppentarif." } },
+    { "@type": "Question", "name": "Wie lange dauert ein Spiel – und wie viel Zeit sollten wir einplanen?", "acceptedAnswer": { "@type": "Answer", "text": "Ein Spiel dauert 15 Minuten, Ein- und Ausstieg eingerechnet. Für einen Geburtstag empfehlen wir zwei oder drei Spiele; mit Einweisung, kurzer Pause und Siegerfoto seid ihr etwa 60 bis 90 Minuten beschäftigt. Fahren dieselben Spieler zwei Spiele direkt nacheinander, gibt es eine Runde BattleRace zusätzlich." } },
+    { "@type": "Question", "name": "Für welche Geburtstage eignet sich BattleKart?", "acceptedAnswer": { "@type": "Answer", "text": "Für alle, bei denen die Gäste gemeinsam etwas erleben sollen: den 18. Geburtstag mit dem Freundeskreis, den 30. Geburtstag mit Freunden und Kollegen oder den runden 40. und 50. Geburtstag mit Familie. Weil mit Power-ups gespielt wird, haben Anfänger dieselben Chancen wie geübte Fahrer." } },
+    { "@type": "Question", "name": "Können auch jüngere Gäste mitfahren?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, sobald sie mindestens 1,45 m groß sind – es zählt nur die Körpergröße. Die Karts sind Einsitzer, jeder fährt also selbst." } },
+    { "@type": "Question", "name": "Braucht jemand Erfahrung oder einen Führerschein?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Steuerung ist einfach und wird vor dem Start kurz erklärt. BattleKart eignet sich für Anfänger und geübte Fahrer gleichermaßen." } },
+    { "@type": "Question", "name": "Dürfen wir vor dem Fahren schon anstoßen?", "acceptedAnswer": { "@type": "Answer", "text": "Nein, vor und während der Fahrt gilt aus Sicherheitsgründen 0,0 Promille. Nach dem letzten Spiel könnt ihr in der Lounge auf das Geburtstagskind anstoßen." } },
+    { "@type": "Question", "name": "Gibt es Getränke und Essen vor Ort?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. In der Lounge mit Blick auf die Strecke gibt es kalte und heiße Getränke sowie eine kleine Auswahl an Speisen und Snacks. Für ein ausführliches Geburtstagsessen plant ihr am besten anschließend ein Restaurant ein." } },
+    { "@type": "Question", "name": "Können wir eine Torte oder Deko mitbringen?", "acceptedAnswer": { "@type": "Answer", "text": "Sprecht das bitte vor eurem Termin kurz mit dem Team ab – per Anfrageformular, E-Mail oder telefonisch unter 02102 445500." } },
+    { "@type": "Question", "name": "Können Gäste zuschauen, die nicht mitfahren?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, kostenlos. Vom Lounge- und Gastrobereich hinter der Glasfront habt ihr freien Blick auf die gesamte Strecke. Schwangere können aus Sicherheitsgründen nicht selbst fahren, sind als Zuschauerinnen aber willkommen." } },
+    { "@type": "Question", "name": "Was ziehen wir an – brauchen wir einen Helm?", "acceptedAnswer": { "@type": "Answer", "text": "Einen Helm braucht ihr nicht. Bequeme Kleidung und feste, geschlossene Schuhe sind Pflicht; offene Schuhe oder hohe Absätze sind im Kart nicht erlaubt." } },
+    { "@type": "Question", "name": "Können wir den Geburtstag auch bei Regen oder im Winter feiern?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. BattleKart findet zu 100 % Indoor statt, die Feier ist komplett wetterunabhängig. Kostenlose Parkplätze liegen direkt vor der Tür." } },
+    { "@type": "Question", "name": "Kann ich das Rennen als Überraschung verschenken?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Entweder bucht ihr den Slot heimlich und bringt das Geburtstagskind mit, oder ihr verschenkt einen Gutschein mit frei wählbarem Betrag, der sofort als PDF per E-Mail kommt." } },
+    { "@type": "Question", "name": "Müssen wir vorher buchen?", "acceptedAnswer": { "@type": "Answer", "text": "Die Onlinebuchung wird immer empfohlen, besonders am Wochenende und für Gruppen. Kommt am besten 15 bis 20 Minuten vor eurem Slot." } }
   ]
 }
 </script>
