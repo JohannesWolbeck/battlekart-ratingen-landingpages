@@ -1,0 +1,721 @@
+<head>
+<title>Go-Kart Duisburg &amp; Mülheim: Indoor-Kartbahn | BattleKart</title>
+<meta name="description" content="Das nächste BattleKart für Duisburg und Mülheim: rund 25 bzw. 22 Minuten bis zur Indoor-Halle in Ratingen. Sieben Spielmodi, Lounge, gratis parken.">
+
+<!-- =====================================================================
+     /go-kart-duisburg/ – Ortsseite »speziell für SEO« (Johannes 21.12.2026), Gestaltung und Inhalt wie /ga/ratingen/.
+     Anders als die Vorlage: H1, Anfahrt (nur Duisburg und Mülheim), drei Alt-Texte mit Stadt und Fahrzeit, title, description,
+     Linkzeile zu Nachbarseiten und Ratgeber »Kartbahn NRW«, GEO-Ergänzungen (Definitionssatz, Fahrzeit-Kachel,
+     Ortsfragen, Öffnungszeiten als Text, WebPage-JSON-LD). Hauptbegriff: »duisburg kart«.
+     Nicht in Menü, Fuß, Startseite oder bestehenden Seiten verlinken, nur in die Sitemap.
+     »Nächstes BattleKart« ist hier erlaubt (stimmt für beide Städte).
+     Aufbau wie /geburtstag/ (seo): kein Skript in der Quelle, Hero-Video und Anfrageformular (js/anfrage.js) aus dem Gerüst.
+     Grundlage: seo-seitenplan.md und seo-keyword-zuordnung.csv (Projektordner Claude SEO &amp; SEA, Stand 2026-12-21).
+     ===================================================================== -->
+<style>
+/* Hero läuft wie auf /ga/ratingen/ hinter die Kopfzeile. bauen.mjs setzt diesen Stilblock vor den Hero,
+   deshalb greift die Regel mit :has(.hero:first-child) aus css/seite.css hier nicht.
+   Achtung: in diesem Block keine Tag-Namen in spitzen Klammern schreiben, bauen.mjs sucht den Inhalt danach. */
+main { padding-top: 0; }
+.hero h1 { font-size: clamp(2rem, 8.4vw, 2.5rem); }
+.hero h1 .hl { display: inline; }
+@media (min-width: 900px) { .hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.8rem); } }
+.hero__meta--klein { margin-top: 14px; font-size: .95rem; color: var(--muted); }
+.hero__meta--klein b { font-size: 1.15rem; }
+
+/* ---------- Die Halle: drei Punkte mit Foto ---------- */
+.halle { display: grid; gap: 14px; }
+.halle__punkt { overflow: hidden; }
+.halle__punkt img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.halle__text { padding: 18px 20px 22px; }
+.halle__text h3 { font-size: 1.35rem; }
+.halle__text p { margin-top: 8px; color: var(--muted); }
+.info-list--zwei { margin-top: 14px; }
+
+/* ---------- Anfahrt: Grafik, Fahrzeiten, Adresse ---------- */
+.anfahrt { display: grid; gap: 14px; }
+.karte { margin: 0; padding: 12px; }
+.karte svg { display: block; width: 100%; height: auto; }
+.karte__land { fill: rgba(255, 255, 255, .035); }
+.karte__links { fill: rgba(0, 0, 0, .28); }
+.karte__rhein { fill: none; stroke: #4C8DDB; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.karte__rhein-name { fill: #9CC3F0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.karte__links-name { fill: var(--muted); font-size: 10px; }
+.karte__linie { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.karte__stadt { fill: var(--text); }
+.karte__name { fill: var(--text); font-size: 12.5px; font-weight: 800; }
+.karte__zeit { fill: var(--muted); font-size: 10.5px; }
+.karte__ziel { fill: var(--orange); }
+.karte__ziel-ring { fill: none; stroke: var(--orange); stroke-width: 2; opacity: .5; }
+.karte__ziel-name { fill: #fff; font-family: var(--font-display); font-size: 15px; }
+.karte__name, .karte__zeit, .karte__ziel-name { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.anfahrt .fahrzeiten { margin: 0; grid-template-columns: 1fr; gap: 8px; }
+.anfahrt .fahrzeiten li { padding: 12px 16px; border-bottom: 0; border-radius: var(--radius-sm); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; }
+.anfahrt .fahrzeiten b { font-weight: 800; }
+.anfahrt .fahrzeiten span { color: var(--muted); font-weight: 400; }
+.fahrzeiten__hinweis { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
+.anfahrt > * { min-width: 0; }
+.anfahrt .map-card { gap: 12px; margin-top: 14px; }
+.anfahrt .map-card .meta { overflow-wrap: anywhere; }
+.anfahrt__text { margin-top: 24px; max-width: 860px; display: grid; gap: 12px; color: var(--muted); }
+.anfahrt__text a { color: var(--text); font-weight: 800; }
+
+/* ---------- Spielmodi: Bildkarten mit Schlagwort wie /ga/ratingen/ ---------- */
+.mode { position: relative; isolation: isolate; min-height: 340px; padding: 22px; justify-content: flex-end; }
+.mode img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; transition: transform .5s ease; }
+/* Verlauf etwas kräftiger als auf /ga/ratingen/, weil die Texte hier länger sind und höher ins Bild reichen */
+.mode::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,10,24,.08) 0%, rgba(13,10,24,.62) 42%, rgba(13,10,24,.94) 100%); }
+.mode:hover img { transform: scale(1.04); }
+.mode__tag { align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px var(--line-strong); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.mode h3 { margin: 12px 0 0; font-size: clamp(1.6rem, 2.4vw, 2rem); text-shadow: 0 2px 12px rgba(13,10,24,.7); }
+.mode p { margin: 6px 0 0; color: #DCD8EA; text-shadow: 0 1px 8px rgba(13,10,24,.8); }
+.mode--neu .mode__tag { background: var(--orange); box-shadow: none; }
+@media (min-width: 901px) { .mode--neu { grid-column: 1 / -1; min-height: 300px; } }
+.modes__vor { margin-top: 40px; }
+
+/* ---------- Preise: links Preistabelle + Beispiele, rechts Anfrage (bleibt am Desktop sichtbar) ---------- */
+.pricing__links { display: grid; gap: 20px; align-content: start; min-width: 0; }
+@media (min-width: 901px) { .pricing .anfrage { position: sticky; top: calc(var(--header-h) + 16px); } }
+.gruppen { padding: 24px 26px; }
+.gruppen h3 { font-size: 1.5rem; }
+.gruppen__liste { list-style: none; margin: 12px 0 0; padding: 0; }
+.gruppen__liste li { padding: 14px 0; border-top: 1px dashed var(--line-strong); }
+.gruppen__liste li:first-child { border-top: 0; padding-top: 4px; }
+.gruppen__liste li:last-child { padding-bottom: 0; }
+.gruppen__liste b { display: block; font-weight: 800; font-size: 1.05rem; }
+.gruppen__liste p { margin-top: 4px; color: var(--muted); font-size: .95rem; }
+.gruppen__liste a.link { margin-top: 6px; font-weight: 800; text-decoration: none; color: var(--orange-hi); display: inline-flex; align-items: center; gap: 6px; }
+.gruppen__liste a.link:hover { text-decoration: underline; }
+.gruppen__liste a.link svg { width: 16px; height: 16px; }
+
+/* ---------- Gutschein: eigener, schmaler Block mit Kartenbild ---------- */
+.section--kompakt { padding: clamp(40px, 6vw, 72px) 0; }
+.gutschein { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 20px; }
+.gutschein__bild { display: block; width: 100%; height: auto; }
+.gutschein__text h2 { margin-top: 0; font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+.gutschein__text p { margin-top: 8px; color: var(--muted); }
+.gutschein__text .btn { margin-top: 14px; }
+@media (max-width: 480px) { .gutschein { grid-template-columns: 1fr; } .gutschein__bild { width: 150px; } }
+@media (min-width: 900px) { .gutschein { grid-template-columns: 200px 1fr; gap: 36px; padding: 26px 40px; } }
+
+/* ---------- Abschluss: Panorama der Halle hinter Überschrift, Knöpfen und Kontakt ---------- */
+.final--halle { position: relative; }
+.final__bild { position: absolute; inset: 0; z-index: -2; }
+.final__bild img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .38;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%);
+          mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 60%, transparent 90%); }
+.final--halle::before { background: radial-gradient(60% 80% at 50% 120%, rgba(234, 88, 26, .45) 0%, rgba(234, 88, 26, 0) 70%); }
+.final__knoepfe { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+.final .final__knoepfe .btn, .final .kontakt-zeile .btn { margin-top: 0; }
+.kontakt-zeile { margin-top: 26px; color: var(--muted); }
+.kontakt-zeile a { color: var(--text); }
+.kontakt-zeile .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.final--halle .kontakt-zeile p { text-shadow: 0 1px 10px rgba(13, 10, 24, .9); }
+
+@media (min-width: 900px) {
+  .anfahrt { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .halle { grid-template-columns: repeat(3, 1fr); }
+  .info-list--zwei { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Ortsseiten: Linkzeile unter den Fahrzeiten ---------- */
+.fahrzeiten__mehr { margin: 10px 0 0; color: var(--muted); font-size: .92rem; }
+.fahrzeiten__mehr a { color: var(--text); font-weight: 800; }
+
+/* ---------- Ortsseiten: Preistabelle ohne Reiter (kein Skript in der Quelle), beide Listen sichtbar ---------- */
+.prices__kat { margin-top: 18px; font-weight: 800; }
+.prices__kat + .price-list { margin-top: 4px; }
+
+/* ---------- Ortsseiten: Öffnungszeiten als Text im Abschluss (GEO), Werte wie /ga/ratingen/ ---------- */
+.zeiten { margin: 28px auto 0; max-width: 760px; display: grid; gap: 14px; text-align: left; }
+.zeiten .card { padding: 20px 22px; }
+.zeiten h3 { font-size: 1.15rem; }
+.zeiten ul { list-style: none; margin: 10px 0 0; padding: 0; color: var(--muted); }
+.zeiten li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.zeiten li b { color: var(--text); font-weight: 600; }
+.zeiten__stand { margin-top: 12px; color: var(--muted); font-size: .88rem; text-align: center; }
+.final--halle .zeiten .card { background: rgba(13, 10, 24, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@media (min-width: 640px) { .zeiten { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+
+<main>
+<!-- ================= EINSTIEG (Video hinter dem Text wie /ga/ratingen/) ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
+    <img src="/img/battlekart-strecke.webp" alt="E-Karts auf der projizierten Spielstrecke bei BattleKart in Ratingen, nur 25 Minuten von Duisburg" width="1200" height="800" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <div class="hero__content">
+      <h1 id="hero-title">Go-Kart für Duisburg und Mülheim: <span class="hl">das nächste BattleKart.</span></h1>
+      <!-- Erster Satz: Definitionssatz für KI-Suchen (seo-seitenplan.md 7.1), danach der Einstieg der Vorlage wörtlich -->
+      <p class="hero__sub">BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts und Spielen, die auf die Strecke projiziert werden, rund 22 Autominuten von Mülheim an der Ruhr und 25 von Duisburg. Eines der größten Kart-Center der Region. Hochmodern, beheizt, klimatisiert. Regelmäßige Aktionen und eine Lounge mit Blick über die komplette Strecke, perfekt, um nach dem Rennen gemeinsam anzustoßen.<br>Wenn nicht hier, wo dann?</p>
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+        <a class="hero__link js-track" data-cta="hero_anfahrt" href="#anfahrt">Anfahrt ansehen</a>
+      </div>
+      <p class="hero__meta hero__meta--klein"><b>ab 22 €</b> <span>pro Person</span> · <span>15 Min. pro Spiel</span> · <span>bis zu 12 Fahrer</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIDEO HANDY (nur bis 720 px Breite), wie /ga/ratingen/ ================= -->
+<div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
+  <div class="wrap">
+    <div class="hero-clip__frame">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts auf der projizierten Spielstrecke bei BattleKart in Ratingen, nur 25 Minuten von Duisburg" width="640" height="360" loading="lazy" decoding="async">
+      <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= KURZ-FAKTEN (erste Kachel: Fahrzeit aus der Stadt, GEO 7.2) ================= -->
+<div class="factbar">
+  <div class="wrap">
+    <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
+      <li><b>22 Min.</b><span>aus Mülheim mit dem Auto</span></li>
+      <li><b>Bis 12</b><span>Fahrer pro Runde</span></li>
+      <li><b>Gratis</b><span>parken an der Halle</span></li>
+      <li><b>ab 1,45 m</b><span>kein Mindestalter</span></li>
+      <li><b>Ohne Helm</b><span>die Frisur bleibt sitzen</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= DIE HALLE ================= -->
+<section class="section" aria-labelledby="halle-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="halle-title">Modern gestaltet. <span class="hl">Gemacht zum Bleiben.</span></h2>
+      <p class="lead">Ein Spiel bei BattleKart in Ratingen dauert 15 Minuten. Plant trotzdem mehr Zeit ein: Lounge, Getränke und freie Sicht auf die Strecke machen das Zuschauen fast so spannend wie das Fahren.</p>
+    </div>
+    <div class="halle">
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-arena.webp" alt="Indoor-Kartbahn in Ratingen: mehrere E-Karts auf der projizierten Strecke, nur 22 Minuten von Mülheim" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Brandneu und durchgestylt</h3>
+          <p>Von der Strecke bis zur Lounge ist hier alles modern gestaltet. Eure Gruppenfotos werden es euch danken, eure Story sowieso.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-bar-glasfront.webp" alt="Lounge mit Glasfront und Blick auf die Kartbahn in Ratingen, schnell erreichbar aus Duisburg und Mülheim" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Lounge mit Logenplatz</h3>
+          <p>Kalte und heiße Getränke, bequeme Plätze und durch die Glasfront die komplette Strecke im Blick. Perfekt, um die anderen anzufeuern. Oder auszulachen.</p>
+        </div>
+      </article>
+      <article class="card halle__punkt">
+        <img src="/img/ratingen-kicker.webp" alt="Zwei Gäste spielen Kicker im Aufenthaltsbereich von BattleKart Düsseldorf-Ratingen" width="1200" height="800" loading="lazy" decoding="async">
+        <div class="halle__text">
+          <h3>Vorher, nachher, Revanche</h3>
+          <p>Vor dem Start erklärt euch das Team alles in ein paar Minuten. Danach geht es an Airhockey und Kicker weiter, denn wer auf der Strecke verliert, will irgendwo gewinnen.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANFAHRT (nur Duisburg und Mülheim) ================= -->
+<section class="section section--alt" id="anfahrt" aria-labelledby="anfahrt-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="anfahrt-title">Aus Duisburg und Mülheim <span class="hl">schnell in Ratingen.</span></h2>
+      <p class="lead">Aus Mülheim an der Ruhr fahrt ihr rund 22 Minuten, aus Duisburg rund 25 Minuten mit dem Auto zu BattleKart in Ratingen. Gratis parken an der Halle inklusive.</p>
+    </div>
+    <div class="anfahrt">
+      <!-- Vereinfachte Grafik, keine echte Karte: Lage nach Koordinaten, Rheinverlauf geglättet (Karte von /ga/ratingen/, nur die Städte dieser Seite).
+           Beschriftung über aria-label: bauen.mjs entfernt Titel-Elemente aus dem Inhalt. -->
+      <figure class="card karte">
+        <svg viewBox="0 0 360 360" role="img" aria-label="Schematische Karte: Lage von BattleKart Ratingen zu Duisburg und Mülheim, mit Fahrzeiten.">
+          <rect class="karte__land" x="0" y="0" width="360" height="360" rx="12"/>
+          <path class="karte__links" d="M0 0 H19.8 L27.6 55.4 L30.8 76 L21.2 105.6 L32.8 137.3 L34.1 163.2 L41.1 175.3 L34.1 187.4 L59.1 207.5 L74.3 221.8 L75.9 245.5 L95.7 264 L110.5 285.1 L110.5 308.9 L107.6 327.4 L115.5 360 H0 Z"/>
+          <text class="karte__links-name" x="8" y="292">linke Rheinseite</text>
+          <path class="karte__rhein" d="M19.8 0 L27.6 55.4 L30.8 76 L21.2 105.6 L32.8 137.3 L34.1 163.2 L41.1 175.3 L34.1 187.4 L59.1 207.5 L74.3 221.8 L75.9 245.5 L95.7 264 L110.5 285.1 L110.5 308.9 L107.6 327.4 L115.5 360"/>
+          <text class="karte__rhein-name" transform="translate(124 316) rotate(-90)">Rhein</text>
+          <line class="karte__linie" x1="42.9" y1="66.5" x2="64.9" y2="134.6"/>
+          <line class="karte__linie" x1="79.5" y1="69.7" x2="64.9" y2="134.6"/>
+          <circle class="karte__stadt" cx="42.9" cy="66.5" r="4.5"/>
+          <text class="karte__name" x="42.9" y="41.5" text-anchor="middle">Duisburg</text>
+          <text class="karte__zeit" x="42.9" y="54.5" text-anchor="middle">ca. 25 Min.</text>
+          <circle class="karte__stadt" cx="79.5" cy="69.7" r="4.5"/>
+          <text class="karte__name" x="87.5" y="85.7">Mülheim</text>
+          <text class="karte__zeit" x="87.5" y="98.7">ca. 22 Min.</text>
+          <circle class="karte__ziel-ring" cx="64.9" cy="134.6" r="15"/>
+          <circle class="karte__ziel" cx="64.9" cy="134.6" r="8"/>
+          <text class="karte__ziel-name" x="85.9" y="150.6">BattleKart Ratingen</text>
+        </svg>
+      </figure>
+      <div>
+        <!-- Fahrzeiten laut Johannes, mit dem Auto (Stand 11.12.2026) -->
+        <ul class="fahrzeiten" aria-label="Fahrzeit mit dem Auto">
+          <li><b>Mülheim an der Ruhr</b><span>ca. 22 Min.</span></li>
+          <li><b>Duisburg</b><span>ca. 25 Min.</span></li>
+        </ul>
+        <p class="fahrzeiten__hinweis">Mit dem Auto, ungefähr und ohne Stau. Stand: Dezember 2026.</p>
+        <!-- Linkzeile »speziell für SEO«: nur neue SEO-Seiten und Ratgeber-Knoten (seo-seitenplan.md 6.3) -->
+        <p class="fahrzeiten__mehr">Ihr kommt von woanders? Fahrzeiten aus <a class="js-track" data-cta="anfahrt_nachbar" href="/kart-fahren-essen/">Essen</a> und <a class="js-track" data-cta="anfahrt_ratgeber" href="/ratgeber/kartbahn-nrw/">vielen weiteren Städten in NRW</a>.</p>
+        <div class="card map-card">
+          <address>
+            <b>BattleKart Düsseldorf-Ratingen</b>
+            Halskestraße 18<br>40880 Ratingen
+          </address>
+          <p class="meta"><svg width="18" height="18" style="vertical-align:-3px"><use href="#i-car"/></svg> Gratis parken an der Halle.</p>
+          <div class="row">
+            <a class="btn btn--ghost js-track" data-cta="anfahrt_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPIELMODI ================= -->
+<section class="section" aria-labelledby="modi-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="modi-title">Sieben Spielmodi, <span class="hl">bis zu drei pro Buchung.</span></h2>
+    </div>
+    <div class="modes">
+      <article class="mode mode--neu">
+        <img src="/img/battlewanted.webp" alt="BattleWanted: Karts auf der projizierten Western-Spielfläche mit Dynamit und Geldsack, um ein Kart leuchtet ein grüner Zielkreis" width="1200" height="600" loading="lazy" decoding="async">
+        <span class="mode__tag">Neu</span>
+        <h3>BattleWanted</h3>
+        <p>Ziel jagen, Belohnung kassieren, Dynamit ausweichen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlekart-strecke.webp" alt="Mehrere E-Karts im BattleRace-Modus auf der projizierten Strecke" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Speed</span>
+        <h3>BattleRace</h3>
+        <p>Rennen mit Raketen, Nitro und Ölflecken. Fair ist anders.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlevirus.webp" alt="BattleVirus: Spielerin feuert im Kart eine Rakete ab, ihr Team folgt ihr" width="1024" height="512" loading="lazy" decoding="async">
+        <span class="mode__tag">Teamwork</span>
+        <h3>BattleVirus</h3>
+        <p>Alle gegen das Virus, nur als Team zu stoppen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlefoot.webp" alt="BattleFoot: Mehrere Karts spielen Fußball mit einem projizierten Ball" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Team vs. Team</span>
+        <h3>BattleFoot</h3>
+        <p>Fußball mit Karts, Team gegen Team. Kein Abseits, keine Ausreden.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlepool.webp" alt="BattlePool: Spieler im Kart zielt auf eine riesige projizierte Kugel" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Präzision</span>
+        <h3>BattlePool</h3>
+        <p>Billard in XXL: riesige Kugeln mit dem Kart einlochen.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlesnake.webp" alt="BattleSnake: Lachender Fahrer im Kart, beleuchtet von der Projektion" width="768" height="384" loading="lazy" decoding="async">
+        <span class="mode__tag">Reaktion</span>
+        <h3>BattleSnake</h3>
+        <p>Snake in Hallengröße: sammeln, wachsen, andere abschneiden.</p>
+      </article>
+      <article class="mode">
+        <img src="/img/battlecolor.webp" alt="BattleColor: Spieler färbt mit dem Kart Felder auf dem Boden ein" width="1200" height="800" loading="lazy" decoding="async">
+        <span class="mode__tag">Taktik</span>
+        <h3>BattleColor</h3>
+        <p>Wer die meisten Felder einfärbt, gewinnt. Kunst mit Vollgas.</p>
+      </article>
+    </div>
+    <p class="modes__note"><svg><use href="#i-star"/></svg><span>Wer einen Slot zuerst bucht, wählt die bis zu drei Spielmodi. Wer zu spät bucht, fährt, was die anderen ausgesucht haben. Ob euer Slot noch frei ist, seht ihr in der Buchung.</span></p>
+  </div>
+</section>
+
+<!-- ================= PREISE + GRUPPEN + ANFRAGE (links Preise und Gruppen, rechts Formular) =================
+     Preise wie /ga/ratingen/ (Tabelle von /ga/kart/). Ohne Skript keine Reiter: beide Listen stehen sichtbar da. -->
+<section class="section section--alt" id="preise" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="price-title">Preise pro Person. <span class="hl">Oder einfach anfragen.</span></h2>
+      <p class="lead">Preise bei BattleKart in Ratingen gibt es für Erwachsene und unter 15 Jahren, für 1, 2 oder 3 Spiele. Ab 20 Personen rechnet der Shop den Gruppentarif automatisch. Alles, was größer oder spezieller ist, schickt ihr uns einfach als Anfrage.</p>
+    </div>
+    <div class="pricing">
+      <div class="pricing__links">
+        <div class="card prices">
+          <h3>Preis pro Person</h3>
+          <p class="prices__kat">Erwachsene</p>
+          <ul class="price-list">
+            <li><span>1 Spiel · 15 Min.</span><b>22 €</b></li>
+            <li><span>2 Spiele · 30 Min. <em class="save">spart 2 €</em></span><b>42 €</b></li>
+            <li><span>3 Spiele · 45 Min. <em class="save">spart 7 €</em></span><b>59 €</b></li>
+          </ul>
+          <p class="prices__kat">Unter 15</p>
+          <ul class="price-list">
+            <li><span>1 Spiel · 15 Min.</span><b>18 €</b></li>
+            <li><span>2 Spiele · 30 Min. <em class="save">spart 2 €</em></span><b>34 €</b></li>
+            <li><span>3 Spiele · 45 Min. <em class="save">spart 6 €</em></span><b>48 €</b></li>
+          </ul>
+          <p class="prices__note">Preise pro Person. 1 Spiel = 15 Minuten inkl. Ein- und Ausstieg. Jedes weitere Spiel 17 € (unter 15: 14 €). Größere Gruppe? Ab 20 Personen erhältst du im Shop automatisch den Gruppentarif!</p>
+        </div>
+
+        <div class="card gruppen">
+          <h3 id="gruppen-title">Für Gruppen. <span class="hl">Je mehr, desto lauter.</span></h3>
+          <ul class="gruppen__liste">
+            <li>
+              <b>Firmen &amp; Weihnachtsfeier</b>
+              <p>Teambuilding, bei dem wirklich alle mitmachen. Wer im Meeting schweigt, fährt hier plötzlich Rakete. Für größere Gruppen gibt es die Halle auf Anfrage auch exklusiv.</p>
+              <a class="link js-track" data-cta="occ_b2b_anfrage" href="#anfrage">Angebot anfragen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>JGA</b>
+              <p>Braut oder Bräutigam gegen den Rest der Truppe. Bis zu 12 Fahrer pro Rennen, keine Gnade.</p>
+              <a class="link js-book js-track" data-cta="occ_jga" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <b>Geburtstag für Erwachsene</b>
+              <p>Kart-Battle statt Kneipe. Das Geburtstagskind wählt die Spielmodi und darf trotzdem verlieren.</p>
+              <a class="link js-book js-track" data-cta="occ_geburtstag" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1">Jetzt buchen <svg><use href="#i-arrow"/></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Anfrageformular wie /ga/ratingen/ (Versand über /api/anfrage mit Resend, sonst Mailprogramm; Skript js/anfrage.js aus dem Gerüst) -->
+      <form class="card anfrage" id="anfrage" data-seite="go-kart-duisburg" aria-labelledby="anfrage-title" action="mailto:info@duesseldorf-ratingen.battlekart.com?subject=Anfrage%20BattleKart%20Ratingen" method="post" enctype="text/plain">
+        <h3 id="anfrage-title">Lieber erst anfragen?</h3>
+        <p class="anfrage__intro">Große Runde, Firmenevent oder noch Fragen? Sagt uns, was ihr vorhabt. Wir melden uns innerhalb von 48 Stunden.</p>
+        <div class="anfrage__felder">
+          <label class="feld feld--breit"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label class="feld"><span>Anzahl Spieler</span><input name="spieler" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="z. B. 20" required></label>
+          <label class="feld"><span>Runden pro Spieler</span><select name="runden" required><option value="1">1 Runde (15 Min.)</option><option value="2" selected>2 Runden (30 Min.)</option><option value="3">3 Runden (45 Min.)</option><option value="4">4 Runden (60 Min.)</option><option value="5">5 Runden (75 Min.)</option><option value="6">6 Runden (90 Min.)</option></select></label>
+          <label class="feld"><span>Datum</span><input name="datum" type="date" required></label>
+          <label class="feld"><span>Startzeit</span><select name="start" required><option value="10:00">10:00 Uhr</option><option value="10:30">10:30 Uhr</option><option value="11:00">11:00 Uhr</option><option value="11:30">11:30 Uhr</option><option value="12:00">12:00 Uhr</option><option value="12:30">12:30 Uhr</option><option value="13:00">13:00 Uhr</option><option value="13:30">13:30 Uhr</option><option value="14:00">14:00 Uhr</option><option value="14:30">14:30 Uhr</option><option value="15:00">15:00 Uhr</option><option value="15:30">15:30 Uhr</option><option value="16:00">16:00 Uhr</option><option value="16:30">16:30 Uhr</option><option value="17:00">17:00 Uhr</option><option value="17:30">17:30 Uhr</option><option value="18:00" selected>18:00 Uhr</option><option value="18:30">18:30 Uhr</option><option value="19:00">19:00 Uhr</option><option value="19:30">19:30 Uhr</option><option value="20:00">20:00 Uhr</option><option value="20:30">20:30 Uhr</option><option value="21:00">21:00 Uhr</option><option value="21:30">21:30 Uhr</option></select></label>
+        </div>
+        <div class="anfrage__falle" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="anfrage__fehler" id="anfrage-fehler" role="alert" hidden></p>
+        <button class="btn btn--block btn--book js-track" data-cta="anfrage_senden" type="submit"><svg><use href="#i-arrow"/></svg><span>Anfrage senden</span></button>
+        <p class="anfrage__hinweis">Wir nutzen eure Angaben nur, um auf die Anfrage zu antworten. Mehr dazu im <a href="/datenschutz/#anfrageformular">Datenschutz</a>.</p>
+      </form>
+    </div>
+
+    <dialog class="danke" id="anfrage-danke" aria-labelledby="danke-title">
+      <h3 id="danke-title">Anfrage ist raus!</h3>
+      <p id="danke-text">Danke für eure Anfrage. Wir melden uns innerhalb von 48 Stunden bei euch.</p>
+      <p class="danke__mail" id="danke-mail" hidden><a class="btn btn--ghost" id="danke-mail-link" href="mailto:info@duesseldorf-ratingen.battlekart.com">Mailprogramm öffnen</a></p>
+      <p class="danke__zusatz">Bis dahin: schon mal Ausreden fürs Verlieren sammeln.</p>
+      <form method="dialog"><button class="btn btn--book" type="submit">Alles klar</button></form>
+    </dialog>
+  </div>
+</section>
+
+<!-- ================= GUTSCHEINE ================= -->
+<section class="section section--kompakt" aria-labelledby="gutschein-title">
+  <div class="wrap">
+    <div class="card gutschein">
+      <img class="gutschein__bild" src="/img/gutschein-karten.webp" alt="Zwei gelbe BattleKart-Gutscheinkarten mit roter Schleife" width="420" height="453" loading="lazy" decoding="async">
+      <div class="gutschein__text">
+        <h2 id="gutschein-title">Gutscheine. <span class="hl">Online oder vor Ort.</span></h2>
+        <p>Das Geschenk, über das sich garantiert niemand beschwert. Gutscheine für BattleKart Ratingen gibt es direkt online oder vor Ort in der Halle.</p>
+        <a class="btn btn--ghost js-track" data-cta="gutschein_kaufen" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">Gutschein online kaufen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEWERTUNGEN (Zitate wie /ga/ratingen/: Olivia, Christina, Alexander) ================= -->
+<bk-vertrauen stimmen="freunde"></bk-vertrauen>
+
+<!-- ================= FRAGEN (zuerst die Ortsfragen, GEO 7.4, dann die neun Fragen der Vorlage wörtlich) ================= -->
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <h2 id="faq-title">Gut zu wissen</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Wie lange fahre ich von Duisburg oder Mülheim zu BattleKart in Ratingen?</summary>
+        <p>Aus Duisburg rund 25 Minuten und aus Mülheim an der Ruhr rund 22 Minuten, jeweils mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle.</p>
+      </details>
+      <details>
+        <summary>Wo ist das nächste BattleKart für Duisburg und Mülheim?</summary>
+        <p>In Ratingen. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist das nächste BattleKart für Duisburg und Mülheim an der Ruhr, mit sieben Spielmodi und einer Lounge mit Blick auf die Strecke.</p>
+      </details>
+      <details>
+        <summary>Was kann man mit einer Gruppe aus Duisburg und Mülheim in Ratingen unternehmen?</summary>
+        <p>Kart fahren im Videospiel: Bei BattleKart in Ratingen fahren bis zu 12 Personen pro Spiel mit E-Karts, die Spiele werden auf die Strecke projiziert. Danach geht es in die Lounge mit Blick auf die Strecke oder an Airhockey und Kicker. Ab 20 Personen rechnet der Shop den Gruppentarif automatisch.</p>
+      </details>
+      <details>
+        <summary>Ist das ein eigenes BattleKart-Center?</summary>
+        <p>Ja. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist ein eigenes Center mit eigener Buchung.</p>
+      </details>
+      <details>
+        <summary>Gelten Gutscheine anderer BattleKart-Hallen hier?</summary>
+        <p>Leider nein. Gutscheine gelten nur in dem Center, das sie ausgestellt hat. Gutscheine für Ratingen gibt es <a class="js-track" data-cta="faq_gutschein" href="https://www.battlekart.com/de/duesseldorf-ratingen/giftcards">direkt online</a> oder vor Ort in der Halle.</p>
+      </details>
+      <details>
+        <summary>Sind die Spiele dieselben wie in anderen BattleKart-Hallen?</summary>
+        <p>Ja, die Spiele sind bei BattleKart überall gleich. Wer schon geübt hat, hat hier also keine Ausrede. In Ratingen wählt ihr aus sieben Spielmodi, bis zu drei pro Buchung.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert ein Spiel?</summary>
+        <p>15 Minuten, inklusive Ein- und Ausstieg. Klingt kurz, reicht aber locker für die erste Revanche-Forderung.</p>
+      </details>
+      <details>
+        <summary>Gibt es eine Mindestgröße oder ein Mindestalter?</summary>
+        <p>Wer fährt, muss mindestens 1,45 m groß sein. Ein Mindestalter gibt es nicht.</p>
+      </details>
+      <details>
+        <summary>Brauche ich einen Helm?</summary>
+        <p>Nein, die Frisur bleibt. Die Karts haben ein Antikollisionssystem, und vor der Fahrt gibt es eine kurze Einweisung.</p>
+      </details>
+      <details>
+        <summary>Was soll ich anziehen?</summary>
+        <p>Bequeme Kleidung und feste, geschlossene Schuhe. Flip-Flops und High Heels haben Pause.</p>
+      </details>
+      <details>
+        <summary>Gibt es Essen und Getränke?</summary>
+        <p>Getränke gibt es kalt und heiß, mit Blick durch die Glasfront direkt auf die Strecke.</p>
+      </details>
+      <details>
+        <summary>Wo parke ich?</summary>
+        <p>Gratis an der Halle.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUCH FÜR (Links ins bestehende Angebot sind erlaubt) ================= -->
+<section class="section section--alt" aria-labelledby="mehr-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="mehr-title">Auch für</h2>
+      <p class="lead">Alle Anlässe und Spielmodi im Überblick findet ihr auf der <a class="js-track" data-cta="mehr_start" href="/">Startseite</a>.</p>
+    </div>
+    <div class="occasions occasions--more">
+      <article class="card occ">
+        <h3>JGA</h3>
+        <p>Braut oder Bräutigam gegen den Rest, bis zu 12 Fahrer pro Rennen.</p>
+        <a class="link js-track" data-cta="mehr_jga" href="/jga/">JGA planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Teamevent</h3>
+        <p>Firmenevent, Betriebsausflug oder Weihnachtsfeier, vom kleinen Team bis über 100 Teilnehmer.</p>
+        <a class="link js-track" data-cta="mehr_teamevent" href="/teamevent/">Teamevent planen <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card occ">
+        <h3>Geburtstag</h3>
+        <p>Vom 18. bis zum runden Geburtstag: Das Geburtstagskind wählt die Spielmodi.</p>
+        <a class="link js-track" data-cta="mehr_geburtstag" href="/geburtstag/">Geburtstag feiern <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABSCHLUSS (Panorama wie /ga/ratingen/, Öffnungszeiten als Text für KI-Suchen, GEO 7.2) ================= -->
+<section class="section final final--halle" aria-labelledby="final-title">
+  <picture class="final__bild">
+    <source media="(max-width: 720px)" srcset="/img/ratingen-halle-panorama-mobil.webp" width="750" height="1000">
+    <img src="/img/ratingen-halle-panorama.webp" alt="Panoramablick in die BattleKart-Halle in Ratingen" width="1800" height="634" loading="lazy" decoding="async">
+  </picture>
+  <div class="wrap">
+    <h2 id="final-title">Slot sichern. <span class="hl">Wer zuerst bucht, wählt die Spiele.</span></h2>
+    <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
+    <!-- Öffnungszeiten laut Teil E des Prompts (Google-Profil). Einzelne geschlossene Tage bewusst nicht, die veralten. -->
+    <div class="zeiten">
+      <div class="card">
+        <h3>Öffnungszeiten</h3>
+        <ul>
+          <li><span>Montag</span><b>geschlossen</b></li>
+          <li><span>Dienstag bis Donnerstag</span><b>15–21 Uhr</b></li>
+          <li><span>Freitag</span><b>15–22 Uhr</b></li>
+          <li><span>Samstag</span><b>10–22 Uhr</b></li>
+          <li><span>Sonntag</span><b>10–21 Uhr</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>In den Ferien</h3>
+        <ul>
+          <li><span>Montag bis Donnerstag</span><b>10–21 Uhr</b></li>
+          <li><span>Freitag</span><b>10–22 Uhr</b></li>
+          <li><span>Samstag</span><b>10–22 Uhr</b></li>
+          <li><span>Sonntag</span><b>10–21 Uhr</b></li>
+        </ul>
+      </div>
+    </div>
+    <p class="zeiten__stand">Stand: Dezember 2026.</p>
+    <div class="kontakt-zeile">
+      <p>BattleKart Düsseldorf-Ratingen · Halskestraße 18, 40880 Ratingen · <a class="js-track" data-cta="final_phone" href="tel:+492102445500">02102&nbsp;445500</a></p>
+      <div class="row">
+        <a class="btn btn--ghost js-track" data-cta="final_route" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.305046,6.836556" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Route planen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Wie lange fahre ich von Duisburg oder Mülheim zu BattleKart in Ratingen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aus Duisburg rund 25 Minuten und aus Mülheim an der Ruhr rund 22 Minuten, jeweils mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wo ist das nächste BattleKart für Duisburg und Mülheim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Ratingen. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist das nächste BattleKart für Duisburg und Mülheim an der Ruhr, mit sieben Spielmodi und einer Lounge mit Blick auf die Strecke."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was kann man mit einer Gruppe aus Duisburg und Mülheim in Ratingen unternehmen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kart fahren im Videospiel: Bei BattleKart in Ratingen fahren bis zu 12 Personen pro Spiel mit E-Karts, die Spiele werden auf die Strecke projiziert. Danach geht es in die Lounge mit Blick auf die Strecke oder an Airhockey und Kicker. Ab 20 Personen rechnet der Shop den Gruppentarif automatisch."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ist das ein eigenes BattleKart-Center?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. BattleKart Düsseldorf-Ratingen in der Halskestraße 18 ist ein eigenes Center mit eigener Buchung."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gelten Gutscheine anderer BattleKart-Hallen hier?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Leider nein. Gutscheine gelten nur in dem Center, das sie ausgestellt hat. Gutscheine für Ratingen gibt es direkt online oder vor Ort in der Halle."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sind die Spiele dieselben wie in anderen BattleKart-Hallen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja, die Spiele sind bei BattleKart überall gleich. Wer schon geübt hat, hat hier also keine Ausrede. In Ratingen wählt ihr aus sieben Spielmodi, bis zu drei pro Buchung."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie lange dauert ein Spiel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "15 Minuten, inklusive Ein- und Ausstieg. Klingt kurz, reicht aber locker für die erste Revanche-Forderung."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gibt es eine Mindestgröße oder ein Mindestalter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wer fährt, muss mindestens 1,45 m groß sein. Ein Mindestalter gibt es nicht."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Brauche ich einen Helm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein, die Frisur bleibt. Die Karts haben ein Antikollisionssystem, und vor der Fahrt gibt es eine kurze Einweisung."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was soll ich anziehen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bequeme Kleidung und feste, geschlossene Schuhe. Flip-Flops und High Heels haben Pause."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gibt es Essen und Getränke?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Getränke gibt es kalt und heiß, mit Blick durch die Glasfront direkt auf die Strecke."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wo parke ich?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gratis an der Halle."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Go-Kart Duisburg & Mülheim: Indoor-Kartbahn | BattleKart",
+ "description": "Das nächste BattleKart für Duisburg und Mülheim: rund 25 bzw. 22 Minuten bis zur Indoor-Halle in Ratingen. Sieben Spielmodi, Lounge, gratis parken.",
+ "url": "https://battlekart-ratingen.de/go-kart-duisburg/",
+ "inLanguage": "de-DE",
+ "dateModified": "2026-12-21",
+ "about": {
+  "@type": "EntertainmentBusiness",
+  "name": "BattleKart Düsseldorf-Ratingen",
+  "url": "https://www.battlekart.com/de/duesseldorf-ratingen",
+  "telephone": "+49 2102 445500",
+  "image": "https://battlekart-ratingen.de/img/battlekart-strecke.webp",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "Halskestraße 18",
+   "postalCode": "40880",
+   "addressLocality": "Ratingen",
+   "addressCountry": "DE"
+  },
+  "geo": {
+   "@type": "GeoCoordinates",
+   "latitude": 51.305046,
+   "longitude": 6.836556
+  },
+  "openingHoursSpecification": [
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Tuesday",
+     "Wednesday",
+     "Thursday"
+    ],
+    "opens": "15:00",
+    "closes": "21:00"
+   },
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Friday",
+    "opens": "15:00",
+    "closes": "22:00"
+   },
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Saturday",
+    "opens": "10:00",
+    "closes": "22:00"
+   },
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Sunday",
+    "opens": "10:00",
+    "closes": "21:00"
+   }
+  ]
+ },
+ "mentions": [
+  {
+   "@type": "City",
+   "name": "Duisburg"
+  },
+  {
+   "@type": "City",
+   "name": "Mülheim an der Ruhr"
+  }
+ ]
+}
+</script>
+</main>
