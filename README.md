@@ -125,7 +125,11 @@ Ben 01.12.2026: »Stadt eine Preise und Zeiten Seite zu machen würde ich das eh
 - `api/google.js` (Vercel-Funktion, `GET /api/google`) holt aus dem Google-Profil Note, Anzahl der Bewertungen, die »Bewertung der Woche« und die Öffnungszeiten.
 - Bewertung der Woche: die neueste Bewertung mit mindestens 4 Sternen und Text unter den bis zu fünf, die Google liefert (nach Relevanz). Sie wechselt montags.
 - Öffnungszeiten der nächsten sieben Tage, je Tag in dieser Reihenfolge: Sonderöffnungszeiten im Google-Profil, feste Schließtage (`GESCHLOSSEN`, wie `api/anfrage.js`), NRW-Feiertag oder NRW-Schulferien (dann Ferienzeiten), sonst die regulären Zeiten von Google.
-- `js/google.js` setzt die Daten ein, erst wenn Bewertungen oder Öffnungszeiten in Sicht kommen. `js/infos.js` lädt es nur auf Seiten mit `data-google`-Haken (bisher nur die Ortsseiten). Alle anderen Seiten bleiben unverändert.
+- `js/google.js` setzt die Daten ein, erst wenn Bewertungen oder Öffnungszeiten in Sicht kommen. `js/infos.js` lädt es auf allen Seiten mit Gerüst (und /gutschein/), die Seiten unter `/ga/` mit Bewertungen oder Öffnungszeiten (`/ga/ratingen/`, `/ga/kart/`, `/ga/gutscheine/`) binden es selbst ein.
+- Wo es wirkt (Fork-Branch `kernaenderungen-bestehende-seiten`, 22.12.2026, nur wo der Abschnitt schon da war):
+  - Bewertungen mit Stern und Live-Daten (`data-google="bewertungen"`): Ortsseiten, Startseite, JGA, Teamevent, Geburtstag, Über uns, /ga/ratingen/. Stil in `css/seite.css`.
+  - Öffnungszeiten-Abschnitt mit Woche (`data-google="zeiten"`): Ortsseiten und /ga/ratingen/.
+  - Quick Infos und »Heute geöffnet« (`#today-open` auf /ga/kart/ und /ga/gutscheine/): `GET /api/google?nur=zeiten`. Dieser Aufruf fragt Google **nicht**, sondern liefert die festen Zeiten mit NRW-Ferien, Feiertagen und Schließtagen (bis Mitternacht im CDN). Abgerufen wird erst, wenn die Quick Infos aufgehen bzw. die Zeile in Sicht kommt. Abweichende Tage stehen in den Quick Infos mit Datum.
 - Ohne Schlüssel oder wenn Google nicht antwortet: feste Zeiten plus Ferien und Feiertage, die Bewertungen bleiben wie in `_geruest/stimmen.json`. Der feste Text steht immer im HTML (wichtig für KI-Suchen ohne JavaScript).
 
 **Einrichtung (einmalig, Admin)**
@@ -143,7 +147,7 @@ Ben 01.12.2026: »Stadt eine Preise und Zeiten Seite zu machen würde ich das eh
 
 **Kosten** (Google-Preisliste, Stand 22.12.2026)
 - Ein Abruf mit Bewertungen zählt als »Place Details Enterprise + Atmosphere«: 1.000 Abrufe im Monat kostenlos, danach 25 US-Dollar je 1.000.
-- Jeder Seitenaufruf, bei dem Bewertungen oder Öffnungszeiten in Sicht kommen, ist ein Abruf (Zwischenspeichern ist nicht erlaubt, siehe unten). Mit 32 pro Tag bleibt es kostenlos. Ist das Kontingent aufgebraucht, antwortet Google mit 429 und die Seiten zeigen für den Rest des Tages die festen Werte.
+- Jeder Seitenaufruf, bei dem Bewertungen oder ein Öffnungszeiten-Abschnitt in Sicht kommen, ist ein Abruf (Zwischenspeichern ist nicht erlaubt, siehe unten). Das gilt für alle Seiten mit Bewertungen zusammen, auch Startseite und /ga/ratingen/. Mit 32 pro Tag bleibt es kostenlos. Ist das Kontingent aufgebraucht, antwortet Google mit 429 und die Seiten zeigen für den Rest des Tages die festen Werte (Ferien und Feiertage stimmen trotzdem). Quick Infos und »Heute geöffnet« zählen nicht mit.
 - Wer mehr Live-Abrufe will, hebt das Tageskontingent an und zahlt ab dem 1.001. Abruf im Monat.
 
 **Google-Vorgaben (schon eingebaut, Richtlinien der Places API, Stand 22.12.2026)**
