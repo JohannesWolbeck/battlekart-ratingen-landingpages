@@ -5,6 +5,8 @@
    - Öffnungszeiten (data-google="zeiten"): reguläre Zeiten von Google, die nächsten sieben Tage mit NRW-Ferien,
      Feiertagen und Schließtagen, dazu die Quick Infos (window.BK_ZEITEN)
    Ohne Antwort bleibt der feste Text der Seite stehen. Texte von Google nur als Text einsetzen, nie als HTML.
+   Google-Vorgaben: Quelle »Google Maps« (nicht übersetzen), Autor mit Link, Link zur Bewertung auf Google Maps,
+   Hinweis, wie die Bewertung ausgewählt wird. Abruf erst, wenn Bewertungen oder Öffnungszeiten in Sicht kommen.
    ========================================================= */
 (function () {
   'use strict';
@@ -23,6 +25,12 @@
   }
   function spanne(z) { return z ? uhr(z[0]) + '–' + uhr(z[1]) + ' Uhr' : 'geschlossen'; }
   function datumText(iso) { var t = iso.split('-'); return t[2] + '.' + t[1] + '.'; }
+  function maps() { var s = el('span', 'Google Maps'); s.setAttribute('translate', 'no'); return s; }
+  function satz(teile) { // Text und Knoten zu einem Absatzinhalt
+    var f = document.createDocumentFragment();
+    teile.forEach(function (t) { f.appendChild(typeof t === 'string' ? document.createTextNode(t) : t); });
+    return f;
+  }
 
   /* ---------- Bewertungen ---------- */
   function bewertungen(b) {
@@ -31,11 +39,18 @@
     var h2 = box.querySelector('#vertrauen-title'), lead = box.querySelector('.section__head .lead');
     if (h2 && b.sterne) h2.textContent = b.sterne + ' Sterne bei Google.';
     if (lead && b.anzahl) lead.textContent = b.anzahl + ' Bewertungen, drei davon:';
-    var w = b.woche, karte = box.querySelector('.stimmen .stimme');
+    var w = b.woche, karte = box.querySelector('.stimmen .stimme'), raster = box.querySelector('.stimmen');
+    if (raster && !box.querySelector('.google-quelle')) {
+      var q = el('p', null, 'google-quelle');
+      q.appendChild(satz(w ? ['Note, Anzahl und die Bewertung der Woche live von ', maps(),
+        '. Gezeigt wird die neueste Bewertung mit mindestens vier Sternen aus den Bewertungen, die Google als relevanteste liefert. Sie wechselt montags.']
+        : ['Note und Anzahl live von ', maps(), '.']));
+      raster.parentNode.insertBefore(q, raster.nextSibling);
+    }
     if (!w || !karte) return;
     var neu = document.createElement('blockquote');
     neu.className = karte.className;
-    neu.appendChild(el('p', 'Neueste Bewertung bei Google', 'stimme__neu'));
+    neu.appendChild(el('p', 'Bewertung der Woche', 'stimme__neu'));
     neu.appendChild(el('p', '„' + w.text + '“'));
     var fuss = document.createElement('footer');
     if (w.autorLink) {
@@ -48,7 +63,8 @@
     if (w.monat) fuss.appendChild(document.createTextNode(', ' + w.monat));
     if (w.link) {
       fuss.appendChild(document.createTextNode(' · '));
-      var l = el('a', 'bei Google ansehen');
+      var l = el('a');
+      l.appendChild(satz(['auf ', maps(), ' ansehen']));
       l.href = w.link; l.target = '_blank'; l.rel = 'nofollow noopener';
       fuss.appendChild(l);
     }
@@ -112,18 +128,32 @@
     quickInfos(z.tage);
     var hinweis = document.querySelector('[data-google="stand"]');
     if (hinweis && stand) {
-      hinweis.textContent = (quelle === 'google' ? 'Öffnungszeiten laut Google-Profil, abgerufen am ' : 'Stand: ') +
-        datumText(stand) + stand.slice(0, 4) + '. In den NRW-Ferien und an Feiertagen gelten die Ferienzeiten.';
+      var tag = datumText(stand) + stand.slice(0, 4), rest = '. In den NRW-Ferien und an Feiertagen gelten die Ferienzeiten.';
+      hinweis.textContent = '';
+      hinweis.appendChild(satz(quelle === 'google' ? ['Öffnungszeiten laut ', maps(), ', Stand ' + tag + rest] : ['Stand: ' + tag + rest]));
     }
   }
 
+  function lade() {
+    fetch('/api/google', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.ok) return;
+        bewertungen(d.bewertungen);
+        zeiten(d.zeiten, d.quelle, d.stand);
+      })
+      .catch(function () { /* fester Text bleibt */ });
+  }
+
+  // Erst abrufen, wenn Bewertungen oder Öffnungszeiten in Sicht kommen: spart Abrufe bei Google (Kontingent, Kosten)
   if (!window.fetch) return;
-  fetch('/api/google', { headers: { Accept: 'application/json' } })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d || !d.ok) return;
-      bewertungen(d.bewertungen);
-      zeiten(d.zeiten, d.quelle, d.stand);
-    })
-    .catch(function () { /* fester Text bleibt */ });
+  var ziele = document.querySelectorAll('[data-google="bewertungen"], [data-google="zeiten"]');
+  if (!ziele.length) return;
+  if (!('IntersectionObserver' in window)) { lade(); return; }
+  var beobachter = new IntersectionObserver(function (eintraege) {
+    if (!eintraege.some(function (e) { return e.isIntersecting; })) return;
+    beobachter.disconnect();
+    lade();
+  }, { rootMargin: '400px 0px' });
+  ziele.forEach(function (z) { beobachter.observe(z); });
 })();

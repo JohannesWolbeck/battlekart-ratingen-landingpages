@@ -18,8 +18,11 @@
        2. feste Schließtage (GESCHLOSSEN, gleiche Liste wie api/anfrage.js)
        3. NRW-Feiertag oder NRW-Schulferien: Ferienzeiten (FERIEN_ZEITEN)
        4. sonst die regulären Zeiten aus dem Google-Profil (ohne Schlüssel: REGULAER)
-   Zwischenspeicher: einen Tag im Vercel-CDN, damit Google nur selten abgefragt wird (Kosten, Nutzungsbedingungen).
-   Keine Abhängigkeiten, keine Speicherung. */
+   Keine Zwischenspeicherung der Google-Daten: Die Nutzungsbedingungen der Places API erlauben das nur für die
+   Place-ID (Stand 22.12.2026). Die Kosten begrenzt ein Tageskontingent in der Google Cloud (Empfehlung: 32 Abrufe
+   pro Tag = kostenloses Monatskontingent von 1.000). Ist es erschöpft, antwortet Google mit 429 und die Funktion
+   liefert die festen Werte. js/google.js fragt erst, wenn Bewertungen oder Öffnungszeiten in Sicht kommen.
+   Keine Abhängigkeiten, keine Speicherung. Anleitung für die Einrichtung: README, Abschnitt »Live-Daten von Google«. */
 'use strict';
 
 const PLACE_ID = process.env.GOOGLE_PLACE_ID || 'ChIJm8oliZbJuEcRxrACm8RJ8fE';
@@ -201,9 +204,9 @@ module.exports = async (req, res) => {
     };
   }
 
-  // Einen Tag im CDN, danach im Hintergrund erneuern. Ohne Google-Daten nur eine Stunde.
-  res.setHeader('Cache-Control', g ? 'public, max-age=0, s-maxage=86400, stale-while-revalidate=86400'
-    : 'public, max-age=0, s-maxage=3600');
+  // Google-Daten nie zwischenspeichern (Nutzungsbedingungen). Feste Werte eine Stunde im CDN, das schont auch
+  // das Kontingent, wenn Google gerade nicht antwortet.
+  res.setHeader('Cache-Control', g ? 'private, no-store' : 'public, max-age=0, s-maxage=3600');
   res.statusCode = 200;
   return res.end(JSON.stringify({
     ok: true,
