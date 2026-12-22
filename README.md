@@ -118,3 +118,10 @@ Ben 01.12.2026: »Stadt eine Preise und Zeiten Seite zu machen würde ich das eh
 - Menü: »Tickets« klappt auf (Online buchen, Preise & Öffnungszeiten auf battlekart.com, Gutschein). Gleich im Gerüst und in `gutschein/index.html`.
 - Quick Infos: Lasche am rechten Rand, am Handy der i-Knopf in der unteren Leiste. Inhalt und Öffnungszeiten stehen nur in `js/infos.js` (Stile in `css/nav.css`). Keine Preise, nur der Link zu battlekart.com.
 - Öffnungszeiten (Google-Profil 01.12.2026): Mo geschlossen, Di–Do 15–21, Fr 15–22, Sa 10–22, So 10–21. Ändern sie sich: `js/infos.js`, `var OPEN` im Gerüst, in `gutschein/` und `ga/`, Schema-Daten in `ga/`.
+
+## Live-Daten von Google auf den Ortsseiten (22.12.2026, Johannes, Fork-Branch `seo-ortsseiten-prio1`)
+
+- `api/google.js` (Vercel-Funktion, `GET /api/google`): Note, Anzahl und »Bewertung der Woche« aus dem Google-Profil, dazu die Öffnungszeiten der nächsten sieben Tage. Reihenfolge je Tag: Sonderöffnungszeiten im Google-Profil, feste Schließtage (wie `api/anfrage.js`), NRW-Feiertag oder NRW-Schulferien (dann Ferienzeiten), sonst reguläre Zeiten von Google. Ferienordnung NRW bis April 2030 eingetragen, Feiertage werden berechnet.
+- Einrichtung: in der Google Cloud »Places API (New)« freischalten, API-Schlüssel nur für diese API zulassen, in Vercel als `GOOGLE_PLACES_KEY` eintragen und neu deployen. Antwort liegt einen Tag im CDN (wenige Abrufe im Monat). Ohne Schlüssel kommen nur die festen Zeiten plus Ferien und Feiertage, die Bewertungen bleiben wie in `stimmen.json`.
+- `js/google.js` setzt die Daten ein. `js/infos.js` lädt es nur auf Seiten mit `data-google`-Haken nach (bisher nur die Ortsseiten), alle anderen Seiten bleiben unverändert. Ohne Antwort bleibt der feste Text stehen (wichtig für KI-Suchen, die kein Skript ausführen).
+- Bewertungsblock der Ortsseiten: `<div data-google="bewertungen">` um `<bk-vertrauen>`, Stern vor der Note per Stil im Inhalt.

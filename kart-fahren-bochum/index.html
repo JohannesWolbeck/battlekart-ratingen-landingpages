@@ -244,6 +244,19 @@ main { padding-top: 0; }
 .zeiten li b { color: var(--text); font-weight: 600; }
 .zeiten__stand { margin-top: 12px; color: var(--muted); font-size: .88rem; text-align: center; }
 .final--halle .zeiten .card { background: rgba(13, 10, 24, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.zeiten__woche { grid-column: 1 / -1; }
+.zeiten__woche li span em { margin-left: 6px; color: var(--yellow); font-style: normal; font-size: .85rem; font-weight: 700; }
+.zeiten__woche li.ist-heute span, .zeiten__woche li.ist-heute b { color: var(--text); font-weight: 800; }
+
+/* ---------- Ortsseiten: Bewertungen mit Stern (Johannes 22.12.2026) und neuester Bewertung von Google ---------- */
+.vertrauen h2::before {
+  content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .28em; vertical-align: -.06em;
+  background: var(--yellow);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.7 9.2l7.2-.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.7 9.2l7.2-.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.stimme__neu { margin: 0 0 -6px; color: var(--yellow); font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.stimme footer a { color: inherit; }
 @media (min-width: 640px) { .zeiten { grid-template-columns: 1fr 1fr; } }
 </style>
 <section class="hero" aria-labelledby="hero-title">
@@ -254,7 +267,7 @@ main { padding-top: 0; }
     <div class="hero__content">
       <h1 id="hero-title">Kart fahren für Bochum und Herne: <span class="hl">neu, modern &amp; XXL.</span></h1>
       
-      <p class="hero__sub">BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts und Spielen, die auf die Strecke projiziert werden, rund 33 Autominuten von Bochum. Eines der größten Kart-Center der Region. Hochmodern, beheizt, klimatisiert. Regelmäßige Aktionen und eine Lounge mit Blick über die komplette Strecke, perfekt, um nach dem Rennen gemeinsam anzustoßen.<br>Wenn nicht hier, wo dann?</p>
+      <p class="hero__sub">BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts und Spielen, die auf die Strecke projiziert werden, rund 33 Autominuten von Bochum und 38 von Herne. Eines der größten Kart-Center der Region. Hochmodern, beheizt, klimatisiert. Regelmäßige Aktionen und eine Lounge mit Blick über die komplette Strecke, perfekt, um nach dem Rennen gemeinsam anzustoßen.<br>Wenn nicht hier, wo dann?</p>
       <div class="hero__cta" id="hero-cta">
         <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
         <a class="hero__link js-track" data-cta="hero_anfahrt" href="#anfahrt">Anfahrt ansehen</a>
@@ -296,7 +309,7 @@ main { padding-top: 0; }
     </div>
     <div class="halle">
       <article class="card halle__punkt">
-        <img src="/img/ratingen-arena.webp" alt="Indoor-Kartbahn für Herne: mehrere E-Karts auf der projizierten Strecke in Ratingen" width="1200" height="800" loading="lazy" decoding="async">
+        <img src="/img/ratingen-arena.webp" alt="Indoor-Kartbahn in Ratingen: mehrere E-Karts auf der projizierten Strecke, rund 38 Minuten von Herne" width="1200" height="800" loading="lazy" decoding="async">
         <div class="halle__text">
           <h3>Brandneu und durchgestylt</h3>
           <p>Von der Strecke bis zur Lounge ist hier alles modern gestaltet. Eure Gruppenfotos werden es euch danken, eure Story sowieso.</p>
@@ -325,7 +338,7 @@ main { padding-top: 0; }
   <div class="wrap">
     <div class="section__head">
       <h2 id="anfahrt-title">Aus Bochum und Herne <span class="hl">schnell in Ratingen.</span></h2>
-      <p class="lead">Aus Bochum fahrt ihr rund 33 Minuten mit dem Auto zu BattleKart in Ratingen, Herne liegt gleich nebenan. Gratis parken an der Halle inklusive.</p>
+      <p class="lead">Aus Bochum fahrt ihr rund 33 Minuten, aus Herne rund 38 Minuten mit dem Auto zu BattleKart in Ratingen. Gratis parken an der Halle inklusive.</p>
     </div>
     <div class="anfahrt">
       
@@ -341,7 +354,6 @@ main { padding-top: 0; }
           <circle class="karte__stadt" cx="190.1" cy="41.2" r="4.5"/>
           <text class="karte__name" x="199.1" y="46.2">Bochum</text>
           <text class="karte__zeit" x="199.1" y="59.2">ca. 33 Min.</text>
-          
           <circle class="karte__stadt" cx="189.5" cy="11.0" r="4.5"/>
           <text class="karte__name" x="198.5" y="16.0">Herne</text>
           <text class="karte__zeit" x="198.5" y="29.0">ca. 38 Min.</text>
@@ -354,7 +366,7 @@ main { padding-top: 0; }
         
         <ul class="fahrzeiten" aria-label="Fahrzeit mit dem Auto">
           <li><b>Bochum</b><span>ca. 33 Min.</span></li>
-          <li><b>Herne</b><span>ca. 38 Min. [TODO: bestätigen]</span></li>
+          <li><b>Herne</b><span>ca. 38 Min.</span></li>
         </ul>
         <p class="fahrzeiten__hinweis">Mit dem Auto, ungefähr und ohne Stau. Stand: Dezember 2026.</p>
         
@@ -519,6 +531,7 @@ main { padding-top: 0; }
 </section>
 
 
+<div data-google="bewertungen">
 <section class="section section--alt vertrauen" aria-labelledby="vertrauen-title">
   <div class="wrap">
     <div class="section__head">
@@ -548,6 +561,7 @@ main { padding-top: 0; }
     <p class="vertrauen__betreiber">BattleKart Düsseldorf-Ratingen ist ein Center der belgischen Marke BattleKart. Betrieben wird es von der BattleKart Ratingen GmbH. Dahinter steht das Team von Sven Mußmann, das in Minden auch die Spielewelt Mindocino und den Trampolinpark MegaBounce führt. <a href="/ueber-uns/">Wer hinter der Halle steht</a></p>
   </div>
 </section>
+</div>
 
 
 <section class="section" aria-labelledby="faq-title">
@@ -558,7 +572,7 @@ main { padding-top: 0; }
     <div class="faq">
       <details>
         <summary>Wie lange fahre ich von Bochum oder Herne zu BattleKart in Ratingen?</summary>
-        <p>Aus Bochum rund 33 Minuten und aus Herne rund 38 Minuten [TODO: bestätigen], jeweils mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle.</p>
+        <p>Aus Bochum rund 33 Minuten und aus Herne rund 38 Minuten, jeweils mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle.</p>
       </details>
       <details>
         <summary>Was kann man mit einer Gruppe aus Bochum und Herne in Ratingen unternehmen?</summary>
@@ -645,10 +659,10 @@ main { padding-top: 0; }
     <h2 id="final-title">Slot sichern. <span class="hl">Wer zuerst bucht, wählt die Spiele.</span></h2>
     <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
     
-    <div class="zeiten">
+    <div class="zeiten" data-google="zeiten">
       <div class="card">
         <h3>Öffnungszeiten</h3>
-        <ul>
+        <ul data-google="regulaer">
           <li><span>Montag</span><b>geschlossen</b></li>
           <li><span>Dienstag bis Donnerstag</span><b>15–21 Uhr</b></li>
           <li><span>Freitag</span><b>15–22 Uhr</b></li>
@@ -657,16 +671,20 @@ main { padding-top: 0; }
         </ul>
       </div>
       <div class="card">
-        <h3>In den Ferien</h3>
-        <ul>
+        <h3>In den NRW-Ferien und an Feiertagen</h3>
+        <ul data-google="ferien">
           <li><span>Montag bis Donnerstag</span><b>10–21 Uhr</b></li>
           <li><span>Freitag</span><b>10–22 Uhr</b></li>
           <li><span>Samstag</span><b>10–22 Uhr</b></li>
           <li><span>Sonntag</span><b>10–21 Uhr</b></li>
         </ul>
       </div>
+      <div class="card zeiten__woche" data-google="woche" hidden>
+        <h3>Die nächsten sieben Tage</h3>
+        <ul></ul>
+      </div>
     </div>
-    <p class="zeiten__stand">Stand: Dezember 2026.</p>
+    <p class="zeiten__stand" data-google="stand">Stand: Dezember 2026.</p>
     <div class="kontakt-zeile">
       <p>BattleKart Düsseldorf-Ratingen · Halskestraße 18, 40880 Ratingen · <a class="js-track" data-cta="final_phone" href="tel:+492102445500">02102&nbsp;445500</a></p>
       <div class="row">
@@ -685,7 +703,7 @@ main { padding-top: 0; }
    "name": "Wie lange fahre ich von Bochum oder Herne zu BattleKart in Ratingen?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Aus Bochum rund 33 Minuten und aus Herne rund 38 Minuten [TODO: bestätigen], jeweils mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle."
+    "text": "Aus Bochum rund 33 Minuten und aus Herne rund 38 Minuten, jeweils mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle."
    }
   },
   {
@@ -787,7 +805,7 @@ main { padding-top: 0; }
  "description": "Kart fahren für Bochum und Herne: neue Indoor-Halle in Ratingen mit sieben Spielmodi, Lounge mit Blick auf die Strecke und gratis Parkplätzen.",
  "url": "https://battlekart-ratingen.de/kart-fahren-bochum/",
  "inLanguage": "de-DE",
- "dateModified": "2026-12-21",
+ "dateModified": "2026-12-22",
  "about": {
   "@type": "EntertainmentBusiness",
   "name": "BattleKart Düsseldorf-Ratingen",

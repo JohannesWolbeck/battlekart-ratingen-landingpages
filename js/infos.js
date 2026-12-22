@@ -100,4 +100,13 @@
   feld.querySelector('.infos__zu').addEventListener('click', schliesse);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { schliesse(); schliesseMenue(); } });
   document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target)) schliesse(); });
+
+  /* ---------- Live-Daten von Google (Johannes 22.12.2026) ----------
+     Nur auf Seiten mit data-google-Haken (bisher die Ortsseiten): js/google.js nachladen. Alle anderen Seiten bleiben unverändert. */
+  if (document.querySelector('[data-google]')) {
+    var g = document.createElement('script');
+    g.src = '/js/google.js';
+    g.defer = true;
+    document.head.appendChild(g);
+  }
 })();

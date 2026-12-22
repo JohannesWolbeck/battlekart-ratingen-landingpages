@@ -1,6 +1,6 @@
 <head>
-<title>Kartbahn Dortmund: Indoor-Kart, 45 Min. entfernt | BattleKart</title>
-<meta name="description" content="Kartbahn für Dortmund: In rund 45 Minuten seid ihr in der neuen Indoor-Halle in Ratingen. Sieben Spielmodi, Lounge mit Blick auf die Strecke, gratis parken.">
+<title>Kartbahn Dortmund: Indoor-Kart, 47 Min. entfernt | BattleKart</title>
+<meta name="description" content="Kartbahn für Dortmund: In rund 47 Minuten seid ihr in der neuen Indoor-Halle in Ratingen. Sieben Spielmodi, Lounge mit Blick auf die Strecke, gratis parken.">
 
 <!-- =====================================================================
      /kartbahn-dortmund/ – Ortsseite »speziell für SEO« (Johannes 21.12.2026), Gestaltung und Inhalt wie /ga/ratingen/.
@@ -10,7 +10,7 @@
      Nicht in Menü, Fuß, Startseite oder bestehenden Seiten verlinken, nur in die Sitemap.
      Ratingen hier nie »nächstes BattleKart« nennen, andere Center nie mit Namen.
      Aufbau wie /geburtstag/ (seo): kein Skript in der Quelle, Hero-Video und Anfrageformular (js/anfrage.js) aus dem Gerüst.
-     Grundlage: seo-seitenplan.md und seo-keyword-zuordnung.csv (Projektordner Claude SEO &amp; SEA, Stand 2026-12-21).
+     Grundlage: seo-seitenplan.md und seo-keyword-zuordnung.csv (Projektordner Claude SEO &amp; SEA, Stand 2026-12-22).
      ===================================================================== -->
 <style>
 /* Hero läuft wie auf /ga/ratingen/ hinter die Kopfzeile. bauen.mjs setzt diesen Stilblock vor den Hero,
@@ -135,6 +135,19 @@ main { padding-top: 0; }
 .zeiten li b { color: var(--text); font-weight: 600; }
 .zeiten__stand { margin-top: 12px; color: var(--muted); font-size: .88rem; text-align: center; }
 .final--halle .zeiten .card { background: rgba(13, 10, 24, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.zeiten__woche { grid-column: 1 / -1; }
+.zeiten__woche li span em { margin-left: 6px; color: var(--yellow); font-style: normal; font-size: .85rem; font-weight: 700; }
+.zeiten__woche li.ist-heute span, .zeiten__woche li.ist-heute b { color: var(--text); font-weight: 800; }
+
+/* ---------- Ortsseiten: Bewertungen mit Stern (Johannes 22.12.2026) und neuester Bewertung von Google ---------- */
+.vertrauen h2::before {
+  content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .28em; vertical-align: -.06em;
+  background: var(--yellow);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.7 9.2l7.2-.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.7 9.2l7.2-.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.stimme__neu { margin: 0 0 -6px; color: var(--yellow); font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.stimme footer a { color: inherit; }
 @media (min-width: 640px) { .zeiten { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
@@ -143,13 +156,13 @@ main { padding-top: 0; }
 <!-- ================= EINSTIEG (Video hinter dem Text wie /ga/ratingen/) ================= -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media" id="hero-media" data-video="/img/hero-ratingen.mp4">
-    <img src="/img/battlekart-strecke.webp" alt="E-Karts auf der projizierten Spielstrecke bei BattleKart in Ratingen, rund 45 Minuten von Dortmund" width="1200" height="800" fetchpriority="high">
+    <img src="/img/battlekart-strecke.webp" alt="E-Karts auf der projizierten Spielstrecke bei BattleKart in Ratingen, rund 47 Minuten von Dortmund" width="1200" height="800" fetchpriority="high">
   </div>
   <div class="wrap">
     <div class="hero__content">
-      <h1 id="hero-title">Kartbahn für Dortmund: <span class="hl">45 Minuten, die sich lohnen.</span></h1>
+      <h1 id="hero-title">Kartbahn für Dortmund: <span class="hl">47 Minuten, die sich lohnen.</span></h1>
       <!-- Erster Satz: Definitionssatz für KI-Suchen (seo-seitenplan.md 7.1), danach der Einstieg der Vorlage wörtlich -->
-      <p class="hero__sub">BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts und Spielen, die auf die Strecke projiziert werden, rund 45 Autominuten von Dortmund. Eines der größten Kart-Center der Region. Hochmodern, beheizt, klimatisiert. Regelmäßige Aktionen und eine Lounge mit Blick über die komplette Strecke, perfekt, um nach dem Rennen gemeinsam anzustoßen.<br>Wenn nicht hier, wo dann?</p>
+      <p class="hero__sub">BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts und Spielen, die auf die Strecke projiziert werden, rund 47 Autominuten von Dortmund. Eines der größten Kart-Center der Region. Hochmodern, beheizt, klimatisiert. Regelmäßige Aktionen und eine Lounge mit Blick über die komplette Strecke, perfekt, um nach dem Rennen gemeinsam anzustoßen.<br>Wenn nicht hier, wo dann?</p>
       <div class="hero__cta" id="hero-cta">
         <a class="btn btn--book js-book js-track" data-cta="hero_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
         <a class="hero__link js-track" data-cta="hero_anfahrt" href="#anfahrt">Anfahrt ansehen</a>
@@ -163,7 +176,7 @@ main { padding-top: 0; }
 <div class="hero-clip" id="hero-clip" data-video="/img/hero-ratingen-mobil.mp4">
   <div class="wrap">
     <div class="hero-clip__frame">
-      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts auf der projizierten Spielstrecke bei BattleKart in Ratingen, rund 45 Minuten von Dortmund" width="640" height="360" loading="lazy" decoding="async">
+      <img src="/img/hero-ratingen-mobil.webp" alt="E-Karts auf der projizierten Spielstrecke bei BattleKart in Ratingen, rund 47 Minuten von Dortmund" width="640" height="360" loading="lazy" decoding="async">
       <button type="button" class="clip-play" id="clip-play" aria-label="Video abspielen"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
     </div>
   </div>
@@ -173,7 +186,7 @@ main { padding-top: 0; }
 <div class="factbar">
   <div class="wrap">
     <ul class="facts" aria-label="Das Wichtigste auf einen Blick">
-      <li><b>45 Min.</b><span>aus Dortmund mit dem Auto</span></li>
+      <li><b>47 Min.</b><span>aus Dortmund mit dem Auto</span></li>
       <li><b>Bis 12</b><span>Fahrer pro Runde</span></li>
       <li><b>Gratis</b><span>parken an der Halle</span></li>
       <li><b>ab 1,45 m</b><span>kein Mindestalter</span></li>
@@ -219,8 +232,8 @@ main { padding-top: 0; }
 <section class="section section--alt" id="anfahrt" aria-labelledby="anfahrt-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 id="anfahrt-title">Von Dortmund in 45 Minuten. <span class="hl">Gratis parken inklusive.</span></h2>
-      <p class="lead">Von Dortmund fahrt ihr rund 45 Minuten mit dem Auto zu BattleKart in Ratingen. Das Parken an der Halle kostet nichts, also bleibt mehr fürs zweite Spiel.</p>
+      <h2 id="anfahrt-title">Von Dortmund in 47 Minuten. <span class="hl">Gratis parken inklusive.</span></h2>
+      <p class="lead">Von Dortmund fahrt ihr rund 47 Minuten mit dem Auto zu BattleKart in Ratingen. Das Parken an der Halle kostet nichts, also bleibt mehr fürs zweite Spiel.</p>
     </div>
     <div class="anfahrt">
       <!-- Vereinfachte Grafik, keine echte Karte: Lage nach Koordinaten, Rheinverlauf geglättet (Karte von /ga/ratingen/, nur die Städte dieser Seite).
@@ -235,16 +248,16 @@ main { padding-top: 0; }
           <line class="karte__linie" x1="272.3" y1="24.5" x2="64.9" y2="134.6"/>
           <circle class="karte__stadt" cx="272.3" cy="24.5" r="4.5"/>
           <text class="karte__name" x="281.3" y="29.5">Dortmund</text>
-          <text class="karte__zeit" x="281.3" y="42.5">ca. 45 Min.</text>
+          <text class="karte__zeit" x="281.3" y="42.5">ca. 47 Min.</text>
           <circle class="karte__ziel-ring" cx="64.9" cy="134.6" r="15"/>
           <circle class="karte__ziel" cx="64.9" cy="134.6" r="8"/>
           <text class="karte__ziel-name" x="85.9" y="150.6">BattleKart Ratingen</text>
         </svg>
       </figure>
       <div>
-        <!-- Fahrzeiten laut Johannes, mit dem Auto (Stand 11.12.2026) -->
+        <!-- Fahrzeiten: Google Maps, Abfahrt Sa. 10 Uhr, Schätzwert minus 5 %, Abzug aufgerundet (Johannes 22.12.2026) -->
         <ul class="fahrzeiten" aria-label="Fahrzeit mit dem Auto">
-          <li><b>Dortmund</b><span>ca. 45 Min.</span></li>
+          <li><b>Dortmund</b><span>ca. 47 Min.</span></li>
         </ul>
         <p class="fahrzeiten__hinweis">Mit dem Auto, ungefähr und ohne Stau. Stand: Dezember 2026.</p>
         <!-- Linkzeile »speziell für SEO«: nur neue SEO-Seiten und Ratgeber-Knoten (seo-seitenplan.md 6.3) -->
@@ -409,8 +422,12 @@ main { padding-top: 0; }
   </div>
 </section>
 
-<!-- ================= BEWERTUNGEN (Zitate wie /ga/ratingen/: Olivia, Christina, Alexander) ================= -->
+<!-- ================= BEWERTUNGEN (Zitate wie /ga/ratingen/: Olivia, Christina, Alexander) =================
+     Stern vor der Note per Stil (Johannes 22.12.2026). js/google.js setzt Note, Anzahl und die neueste Bewertung
+     von Google ein (wöchentlich neu, /api/google). Ohne Skript oder ohne Google-Schlüssel bleibt der Stand aus stimmen.json. -->
+<div data-google="bewertungen">
 <bk-vertrauen stimmen="freunde"></bk-vertrauen>
+</div>
 
 <!-- ================= FRAGEN (zuerst die Ortsfragen, GEO 7.4, dann die neun Fragen der Vorlage wörtlich) ================= -->
 <section class="section" aria-labelledby="faq-title">
@@ -421,7 +438,7 @@ main { padding-top: 0; }
     <div class="faq">
       <details>
         <summary>Wie lange fahre ich von Dortmund zu BattleKart in Ratingen?</summary>
-        <p>Rund 45 Minuten mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle.</p>
+        <p>Rund 47 Minuten mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle.</p>
       </details>
       <details>
         <summary>Was kann man mit einer Gruppe aus Dortmund in Ratingen unternehmen?</summary>
@@ -429,7 +446,7 @@ main { padding-top: 0; }
       </details>
       <details>
         <summary>Gibt es eine Indoor-Kartbahn, die von Dortmund aus gut erreichbar ist?</summary>
-        <p>Ja. BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts, rund 45 Minuten mit dem Auto von Dortmund. Die Halle ist beheizt und klimatisiert, gefahren wird also bei jedem Wetter.</p>
+        <p>Ja. BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts, rund 47 Minuten mit dem Auto von Dortmund. Die Halle ist beheizt und klimatisiert, gefahren wird also bei jedem Wetter.</p>
       </details>
       <details>
         <summary>Ist das ein eigenes BattleKart-Center?</summary>
@@ -507,11 +524,13 @@ main { padding-top: 0; }
   <div class="wrap">
     <h2 id="final-title">Slot sichern. <span class="hl">Wer zuerst bucht, wählt die Spiele.</span></h2>
     <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
-    <!-- Öffnungszeiten laut Teil E des Prompts (Google-Profil). Einzelne geschlossene Tage bewusst nicht, die veralten. -->
-    <div class="zeiten">
+    <!-- Öffnungszeiten als Text (Google-Profil, für KI-Suchen und ohne Skript). js/google.js holt die aktuellen Zeiten
+         von Google (/api/google) und zeigt die nächsten sieben Tage. In den NRW-Ferien und an NRW-Feiertagen gelten
+         die Ferienzeiten (Johannes 22.12.2026). Einzelne geschlossene Tage stehen nur in der Wochenansicht. -->
+    <div class="zeiten" data-google="zeiten">
       <div class="card">
         <h3>Öffnungszeiten</h3>
-        <ul>
+        <ul data-google="regulaer">
           <li><span>Montag</span><b>geschlossen</b></li>
           <li><span>Dienstag bis Donnerstag</span><b>15–21 Uhr</b></li>
           <li><span>Freitag</span><b>15–22 Uhr</b></li>
@@ -520,16 +539,20 @@ main { padding-top: 0; }
         </ul>
       </div>
       <div class="card">
-        <h3>In den Ferien</h3>
-        <ul>
+        <h3>In den NRW-Ferien und an Feiertagen</h3>
+        <ul data-google="ferien">
           <li><span>Montag bis Donnerstag</span><b>10–21 Uhr</b></li>
           <li><span>Freitag</span><b>10–22 Uhr</b></li>
           <li><span>Samstag</span><b>10–22 Uhr</b></li>
           <li><span>Sonntag</span><b>10–21 Uhr</b></li>
         </ul>
       </div>
+      <div class="card zeiten__woche" data-google="woche" hidden>
+        <h3>Die nächsten sieben Tage</h3>
+        <ul></ul>
+      </div>
     </div>
-    <p class="zeiten__stand">Stand: Dezember 2026.</p>
+    <p class="zeiten__stand" data-google="stand">Stand: Dezember 2026.</p>
     <div class="kontakt-zeile">
       <p>BattleKart Düsseldorf-Ratingen · Halskestraße 18, 40880 Ratingen · <a class="js-track" data-cta="final_phone" href="tel:+492102445500">02102&nbsp;445500</a></p>
       <div class="row">
@@ -549,7 +572,7 @@ main { padding-top: 0; }
    "name": "Wie lange fahre ich von Dortmund zu BattleKart in Ratingen?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Rund 45 Minuten mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle."
+    "text": "Rund 47 Minuten mit dem Auto, ungefähr und ohne Stau. BattleKart Düsseldorf-Ratingen liegt in der Halskestraße 18, 40880 Ratingen, geparkt wird gratis an der Halle."
    }
   },
   {
@@ -565,7 +588,7 @@ main { padding-top: 0; }
    "name": "Gibt es eine Indoor-Kartbahn, die von Dortmund aus gut erreichbar ist?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Ja. BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts, rund 45 Minuten mit dem Auto von Dortmund. Die Halle ist beheizt und klimatisiert, gefahren wird also bei jedem Wetter."
+    "text": "Ja. BattleKart in Ratingen ist eine Indoor-Kartbahn mit E-Karts, rund 47 Minuten mit dem Auto von Dortmund. Die Halle ist beheizt und klimatisiert, gefahren wird also bei jedem Wetter."
    }
   },
   {
@@ -647,11 +670,11 @@ main { padding-top: 0; }
 {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "Kartbahn Dortmund: Indoor-Kart, 45 Min. entfernt | BattleKart",
- "description": "Kartbahn für Dortmund: In rund 45 Minuten seid ihr in der neuen Indoor-Halle in Ratingen. Sieben Spielmodi, Lounge mit Blick auf die Strecke, gratis parken.",
+ "name": "Kartbahn Dortmund: Indoor-Kart, 47 Min. entfernt | BattleKart",
+ "description": "Kartbahn für Dortmund: In rund 47 Minuten seid ihr in der neuen Indoor-Halle in Ratingen. Sieben Spielmodi, Lounge mit Blick auf die Strecke, gratis parken.",
  "url": "https://battlekart-ratingen.de/kartbahn-dortmund/",
  "inLanguage": "de-DE",
- "dateModified": "2026-12-21",
+ "dateModified": "2026-12-22",
  "about": {
   "@type": "EntertainmentBusiness",
   "name": "BattleKart Düsseldorf-Ratingen",
