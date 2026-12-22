@@ -22,6 +22,9 @@
    Place-ID (Stand 22.12.2026). Die Kosten begrenzt ein Tageskontingent in der Google Cloud (Empfehlung: 32 Abrufe
    pro Tag = kostenloses Monatskontingent von 1.000). Ist es erschöpft, antwortet Google mit 429 und die Funktion
    liefert die festen Werte. js/google.js fragt erst, wenn Bewertungen oder Öffnungszeiten in Sicht kommen.
+   GET /api/google?nur=zeiten fragt Google gar nicht, sondern liefert nur die festen Zeiten mit NRW-Ferien, Feiertagen
+   und Schließtagen. Das nutzen die Quick Infos und die Zeile »Heute geöffnet« auf Seiten ohne Bewertungen, damit das
+   Google-Kontingent für Bewertungen und Öffnungszeiten-Abschnitte bleibt.
    Keine Abhängigkeiten, keine Speicherung. Anleitung für die Einrichtung: README, Abschnitt »Live-Daten von Google«. */
 'use strict';
 
@@ -62,6 +65,10 @@ const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'A
 /* ---------- Datum (alles in Berliner Zeit, als JJJJ-MM-TT) ---------- */
 const iso = (j, m, t) => `${j}-${String(m).padStart(2, '0')}-${String(t).padStart(2, '0')}`;
 const heuteBerlin = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+function sekundenBisMitternacht() { // Berliner Zeit, damit ein Zwischenspeicher nie über den Tageswechsel reicht
+  const [h, m, s] = new Date().toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour12: false }).split(':').map(Number);
+  return Math.max(60, 86400 - (h * 3600 + m * 60 + s));
+}
 function plusTage(isoDatum, n) {
   const d = new Date(isoDatum + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + n);
@@ -173,8 +180,9 @@ module.exports = async (req, res) => {
     return res.end(JSON.stringify({ ok: false }));
   }
   const schluessel = process.env.GOOGLE_PLACES_KEY;
+  const nurZeiten = /[?&]nur=zeiten(&|$)/.test(req.url || '');
   let g = null;
-  if (schluessel) {
+  if (schluessel && !nurZeiten) {
     try { g = await holeGoogle(schluessel); } catch (fehler) { console.error('Google-Daten:', fehler.message); }
   }
 
@@ -206,7 +214,8 @@ module.exports = async (req, res) => {
 
   // Google-Daten nie zwischenspeichern (Nutzungsbedingungen). Feste Werte eine Stunde im CDN, das schont auch
   // das Kontingent, wenn Google gerade nicht antwortet.
-  res.setHeader('Cache-Control', g ? 'private, no-store' : 'public, max-age=0, s-maxage=3600');
+  res.setHeader('Cache-Control', g ? 'private, no-store'
+    : `public, max-age=0, s-maxage=${Math.min(3600, sekundenBisMitternacht())}`);
   res.statusCode = 200;
   return res.end(JSON.stringify({
     ok: true,

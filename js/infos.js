@@ -101,12 +101,12 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { schliesse(); schliesseMenue(); } });
   document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target)) schliesse(); });
 
-  /* ---------- Live-Daten von Google (Johannes 22.12.2026) ----------
-     Nur auf Seiten mit data-google-Haken (bisher die Ortsseiten): js/google.js nachladen. Alle anderen Seiten bleiben unverändert. */
-  if (document.querySelector('[data-google]')) {
-    var g = document.createElement('script');
-    g.src = '/js/google.js';
-    g.defer = true;
-    document.head.appendChild(g);
-  }
+  /* ---------- Live-Daten (Johannes 22.12.2026) ----------
+     js/google.js auf allen Seiten nachladen. Es fragt erst, wenn die Quick Infos aufgehen (Öffnungszeiten mit NRW-Ferien,
+     Feiertagen und Schließtagen) oder ein Abschnitt mit data-google-Haken in Sicht kommt (Bewertungen, Öffnungszeiten). */
+  window.BK_INFOS_HEUTE = function () { feld.querySelector('.infos__heute').textContent = heute(); };
+  var g = document.createElement('script');
+  g.src = '/js/google.js';
+  g.defer = true;
+  document.head.appendChild(g);
 })();

@@ -59,6 +59,8 @@
 </script>
 <!-- Google Analytics 4 (gleiche Property wie battlekart.com), nach Einwilligung, siehe /js/ga4.js -->
 <script src="/js/ga4.js"></script>
+<!-- Live-Daten (Johannes 22.12.2026): Öffnungszeiten mit NRW-Ferien und Feiertagen, Bewertungen von Google -->
+<script src="/js/google.js" defer></script>
 <link rel="preload" as="image" href="/img/battlekart-strecke.webp" fetchpriority="high">
 
 <script type="application/ld+json">
@@ -622,6 +624,14 @@ section { position: relative; }
 
 .zeiten .zeiten__zu { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
 .zeiten .zeiten__zu b { color: var(--orange-hi); }
+/* Live-Daten von Google (Johannes 22.12.2026, js/google.js): Woche mit Ferien und Feiertagen, Bewertung der Woche, Quelle */
+.zeiten__stand { margin-top: 12px; color: var(--muted); font-size: .88rem; text-align: center; }
+.zeiten__woche { grid-column: 1 / -1; }
+.zeiten__woche li span em { margin-left: 6px; color: var(--yellow); font-style: normal; font-size: .85rem; font-weight: 700; }
+.zeiten__woche li.ist-heute span, .zeiten__woche li.ist-heute b { color: var(--text); font-weight: 800; }
+.stimme__neu { margin: 0 0 6px; color: var(--yellow); font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.stimme footer a { color: inherit; }
+.google-quelle { margin: 16px 0 0; color: var(--muted); font-size: .85rem; text-align: center; }
 
 /* ---------- Anfrageformular (statt Preisrechner, seit 11.12.2026) ---------- */
 .anfrage { padding: 26px; background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 60%);
@@ -845,28 +855,28 @@ section { position: relative; }
           <!-- Städte -->
           <circle class="karte__stadt" cx="50.2" cy="178.5" r="4.5"/>
           <text class="karte__name" x="59.2" y="191.5">Düsseldorf</text>
-          <text class="karte__zeit" x="59.2" y="204.5">ca. 10 Min.</text>
+          <text class="karte__zeit" x="59.2" y="204.5">ca. 15 Min.</text>
           <circle class="karte__stadt" cx="42.9" cy="66.5" r="4.5"/>
           <text class="karte__name" x="42.9" y="41.5" text-anchor="middle">Duisburg</text>
-          <text class="karte__zeit" x="42.9" y="54.5" text-anchor="middle">ca. 25 Min.</text>
+          <text class="karte__zeit" x="42.9" y="54.5" text-anchor="middle">ca. 22 Min.</text>
           <circle class="karte__stadt" cx="79.5" cy="69.7" r="4.5"/>
           <text class="karte__name" x="87.5" y="85.7">Mülheim</text>
           <text class="karte__zeit" x="87.5" y="98.7">ca. 22 Min.</text>
           <circle class="karte__stadt" cx="122.8" cy="54.9" r="4.5"/>
           <text class="karte__name" x="122.8" y="29.9" text-anchor="middle">Essen</text>
-          <text class="karte__zeit" x="122.8" y="42.9" text-anchor="middle">ca. 24 Min.</text>
+          <text class="karte__zeit" x="122.8" y="42.9" text-anchor="middle">ca. 22 Min.</text>
           <circle class="karte__stadt" cx="190.1" cy="41.2" r="4.5"/>
           <text class="karte__name" x="190.1" y="16.2" text-anchor="middle">Bochum</text>
           <text class="karte__zeit" x="190.1" y="29.2" text-anchor="middle">ca. 33 Min.</text>
           <circle class="karte__stadt" cx="272.3" cy="24.5" r="4.5"/>
           <text class="karte__name" x="281.3" y="29.5">Dortmund</text>
-          <text class="karte__zeit" x="281.3" y="42.5">ca. 45 Min.</text>
+          <text class="karte__zeit" x="281.3" y="42.5">ca. 47 Min.</text>
           <circle class="karte__stadt" cx="99" cy="328.4" r="4.5"/>
           <text class="karte__name" x="90" y="333.4" text-anchor="end">Köln</text>
-          <text class="karte__zeit" x="90" y="346.4" text-anchor="end">ca. 42 Min.</text>
+          <text class="karte__zeit" x="90" y="346.4" text-anchor="end">ca. 47 Min.</text>
           <circle class="karte__stadt" cx="17.2" cy="191.1" r="4.5"/>
           <text class="karte__name" x="8.2" y="217.1">Neuss</text>
-          <text class="karte__zeit" x="8.2" y="230.1">ca. 25 Min.</text>
+          <text class="karte__zeit" x="8.2" y="230.1">ca. 26 Min.</text>
           <!-- Halle -->
           <circle class="karte__ziel-ring" cx="64.9" cy="134.6" r="15"/>
           <circle class="karte__ziel" cx="64.9" cy="134.6" r="8"/>
@@ -874,17 +884,17 @@ section { position: relative; }
         </svg>
       </figure>
       <div>
-        <!-- Fahrzeiten laut Johannes, mit dem Auto (Stand 11.12.2026). Neuss am 11.12.2026 ergänzt,
-             ca. 25 Min. von Johannes bestätigt. Köln, Mülheim, Essen, Duisburg, Bochum am 11.12.2026 korrigiert. -->
+        <!-- Fahrzeiten mit dem Auto (Johannes 22.12.2026): Google Maps, Stadtname bis Halskestraße 18, Abfahrt Samstag
+             10 Uhr, Schätzwert minus 5 %, Abzug aufgerundet. Düsseldorf 15 Min. von Johannes festgelegt. -->
         <ul class="fahrzeiten" aria-label="Fahrzeit mit dem Auto">
-          <li><b>Düsseldorf</b><span>ca. 10 Min.</span></li>
+          <li><b>Düsseldorf</b><span>ca. 15 Min.</span></li>
           <li><b>Mülheim an der Ruhr</b><span>ca. 22 Min.</span></li>
-          <li><b>Essen</b><span>ca. 24 Min.</span></li>
-          <li><b>Duisburg</b><span>ca. 25 Min.</span></li>
-          <li><b>Neuss</b><span>ca. 25 Min.</span></li>
+          <li><b>Essen</b><span>ca. 22 Min.</span></li>
+          <li><b>Duisburg</b><span>ca. 22 Min.</span></li>
+          <li><b>Neuss</b><span>ca. 26 Min.</span></li>
           <li><b>Bochum</b><span>ca. 33 Min.</span></li>
-          <li><b>Köln</b><span>ca. 42 Min.</span></li>
-          <li><b>Dortmund</b><span>ca. 45 Min.</span></li>
+          <li><b>Köln</b><span>ca. 47 Min.</span></li>
+          <li><b>Dortmund</b><span>ca. 47 Min.</span></li>
         </ul>
         <p class="fahrzeiten__hinweis">Mit dem Auto, ungefähr und ohne Stau.</p>
         <div class="card map-card" style="margin-top:14px">
@@ -1142,7 +1152,7 @@ section { position: relative; }
      Zahlen laut Google-Profil am 09.12.2026: 5,0 Sterne, 80 Rezensionen (placeId ChIJm8oliZbJuEcRxrACm8RJ8fE).
      Zitate wörtlich aus _geruest/stimmen.json.
      Hinweis zur Echtheitsprüfung nach § 5b Abs. 3 UWG wie auf /ga/kart/ vorgesehen. -->
-<section class="section section--alt" aria-labelledby="bewertung-title">
+<section class="section section--alt" aria-labelledby="bewertung-title" data-google="bewertungen">
   <div class="wrap">
     <div class="section__head">
       <h2 id="bewertung-title"><svg class="stern" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>5,0 Sterne bei Google.</h2>
@@ -1153,7 +1163,7 @@ section { position: relative; }
       <blockquote class="card stimme"><p>„Endlich gibt's in Ratingen mal was Cooles! Kart fahren aber next Level! Das hat eine riesen Spaß gemacht! Verschiedene Spiele gibt's zur Auswahl und auch für Anfänger geeignet!“</p><footer>Olivia K., Oktober 2026</footer></blockquote>
       <blockquote class="card stimme"><p>„Selten soviel Spaß gehabt und die Leute vor Ort sind total nett und erklären alles super! Unbedingt einen Ausflug wert!“</p><footer>Christina O., Oktober 2026</footer></blockquote>
     </div>
-    <p class="bewertung__fuss"><a class="js-track" data-cta="bewertung_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener">Alle Bewertungen bei Google lesen</a> · Stand: Dezember 2026. Die Bewertungen stammen von Google, wir prüfen sie nicht auf Echtheit.</p>
+    <p class="bewertung__fuss"><a class="js-track" data-cta="bewertung_google" href="https://www.google.com/maps/place/?q=place_id:ChIJm8oliZbJuEcRxrACm8RJ8fE" target="_blank" rel="noopener">Alle Bewertungen bei Google lesen</a> · <span data-google="bewertung-stand">Stand: Dezember 2026.</span> Die Bewertungen stammen von Google, wir prüfen sie nicht auf Echtheit.</p>
   </div>
 </section>
 
@@ -1217,11 +1227,13 @@ section { position: relative; }
     <h2 id="final-title">Slot sichern. <span class="hl">Wer zuerst bucht, wählt die Spiele.</span></h2>
     <a class="btn btn--book js-book js-track" data-cta="final_book" href="https://www.battlekart.com/de/duesseldorf-ratingen/booking?confirmed=1"><svg><use href="#i-cal"/></svg>Jetzt buchen</a>
     <!-- Öffnungszeiten laut Briefing 09.12.2026, geschlossene Tage laut Johannes 11.12.2026.
-         Diese Seite hat keine Live-Zeile »Heute geöffnet«, die geschlossenen Tage stehen deshalb nur hier im Text. -->
-    <div class="zeiten">
+         Diese Seite hat keine Live-Zeile »Heute geöffnet«, die geschlossenen Tage stehen deshalb nur hier im Text.
+         Live-Daten (Johannes 22.12.2026): js/google.js setzt über die data-google-Haken die Zeiten von Google und die
+         nächsten sieben Tage mit NRW-Ferien, Feiertagen und Schließtagen ein. Ohne Antwort bleibt dieser Text. -->
+    <div class="zeiten" data-google="zeiten">
       <div class="card">
         <h3>Öffnungszeiten</h3>
-        <ul>
+        <ul data-google="regulaer">
           <li><span>Montag</span><b>geschlossen</b></li>
           <li><span>Dienstag bis Donnerstag</span><b>15–21 Uhr</b></li>
           <li><span>Freitag</span><b>15–22 Uhr</b></li>
@@ -1230,7 +1242,7 @@ section { position: relative; }
         </ul>
       </div>
       <div class="card">
-        <h3>In den Ferien</h3>
+        <h3>In den NRW-Ferien und an Feiertagen</h3>
         <ul>
           <li><span>Montag bis Donnerstag</span><b>10–21 Uhr</b></li>
           <li><span>Freitag</span><b>10–22 Uhr</b></li>
@@ -1242,7 +1254,12 @@ section { position: relative; }
           <li><span>31. Dezember 2026 und 1. Januar 2027</span><b>geschlossen</b></li>
         </ul>
       </div>
+      <div class="card zeiten__woche" data-google="woche" hidden>
+        <h3>Die nächsten sieben Tage</h3>
+        <ul></ul>
+      </div>
     </div>
+    <p class="zeiten__stand" data-google="stand">Stand: Dezember 2026.</p>
     <div class="kontakt-zeile">
       <p>BattleKart Düsseldorf-Ratingen · Halskestraße 18, 40880 Ratingen · <a class="js-track" data-cta="final_phone" href="tel:+492102445500">02102&nbsp;445500</a></p>
       <div class="row">

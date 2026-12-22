@@ -1,9 +1,12 @@
 /* =========================================================
-   Live-Daten von Google auf den Ortsseiten (Johannes 22.12.2026)
-   Wird von js/infos.js nachgeladen, aber nur, wenn die Seite data-google-Haken hat. Holt /api/google und setzt ein:
+   Live-Daten von Google (Johannes 22.12.2026). Geladen von js/infos.js (alle Seiten mit Gerüst und /gutschein/)
+   und direkt von den Seiten unter /ga/, die Bewertungen oder Öffnungszeiten zeigen. Setzt ein:
    - Bewertungen (data-google="bewertungen"): Note, Anzahl und die »Bewertung der Woche« statt des ersten Zitats
    - Öffnungszeiten (data-google="zeiten"): reguläre Zeiten von Google, die nächsten sieben Tage mit NRW-Ferien,
-     Feiertagen und Schließtagen, dazu die Quick Infos (window.BK_ZEITEN)
+     Feiertagen und Schließtagen
+   - Quick Infos (window.BK_ZEITEN) und die Zeile »Heute geöffnet« (#today-open) mit Ferien, Feiertagen, Schließtagen
+   Abruf erst bei Bedarf. Bewertungen und Öffnungszeiten-Abschnitt: /api/google (fragt Google). Quick Infos und
+   »Heute geöffnet« allein: /api/google?nur=zeiten (fragt Google nicht, schont das Kontingent).
    Ohne Antwort bleibt der feste Text der Seite stehen. Texte von Google nur als Text einsetzen, nie als HTML.
    Google-Vorgaben: Quelle »Google Maps« (nicht übersetzen), Autor mit Link, Link zur Bewertung auf Google Maps,
    Hinweis, wie die Bewertung ausgewählt wird. Abruf erst, wenn Bewertungen oder Öffnungszeiten in Sicht kommen.
@@ -25,6 +28,15 @@
   }
   function spanne(z) { return z ? uhr(z[0]) + '–' + uhr(z[1]) + ' Uhr' : 'geschlossen'; }
   function datumText(iso) { var t = iso.split('-'); return t[2] + '.' + t[1] + '.'; }
+  function jetzt() { return new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' })); }
+  function heuteIso() {
+    var n = jetzt(), m = n.getMonth() + 1, t = n.getDate();
+    return n.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (t < 10 ? '0' : '') + t;
+  }
+  function setzeText(knoten, text) { // Text ersetzen, Bildzeichen (z. B. Stern-SVG) im Knoten behalten
+    Array.prototype.slice.call(knoten.childNodes).forEach(function (c) { if (c.nodeType === 3) knoten.removeChild(c); });
+    knoten.appendChild(document.createTextNode(text));
+  }
   function maps() { var s = el('span', 'Google Maps'); s.setAttribute('translate', 'no'); return s; }
   function satz(teile) { // Text und Knoten zu einem Absatzinhalt
     var f = document.createDocumentFragment();
@@ -36,9 +48,14 @@
   function bewertungen(b) {
     var box = document.querySelector('[data-google="bewertungen"]');
     if (!box || !b) return;
-    var h2 = box.querySelector('#vertrauen-title'), lead = box.querySelector('.section__head .lead');
-    if (h2 && b.sterne) h2.textContent = b.sterne + ' Sterne bei Google.';
-    if (lead && b.anzahl) lead.textContent = b.anzahl + ' Bewertungen, drei davon:';
+    var h2 = box.querySelector('h2'), lead = box.querySelector('.section__head .lead');
+    if (h2 && b.sterne) setzeText(h2, b.sterne + ' Sterne bei Google.');
+    // nur die Zahl am Anfang tauschen, der Rest des Satzes bleibt (z. B. auf /ga/ratingen/)
+    if (lead && b.anzahl && /^\s*[\d.]+/.test(lead.textContent)) {
+      lead.textContent = lead.textContent.replace(/^\s*[\d.]+/, b.anzahl.toLocaleString('de-DE'));
+    }
+    var stand = box.querySelector('[data-google="bewertung-stand"]');
+    if (stand) stand.textContent = 'Stand: ' + datumText(heuteIso()) + heuteIso().slice(0, 4) + '.';
     var w = b.woche, karte = box.querySelector('.stimmen .stimme'), raster = box.querySelector('.stimmen');
     if (raster && !box.querySelector('.google-quelle')) {
       var q = el('p', null, 'google-quelle');
@@ -105,10 +122,11 @@
   }
 
   function quickInfos(tage) { // Quick Infos (js/infos.js) auf die tatsächlichen Zeiten der nächsten sieben Tage setzen
-    var z = window.BK_ZEITEN;
+    var z = window.BK_ZEITEN, proTag = {};
     if (!z || !tage) return;
     tage.forEach(function (d) {
       var wt = new Date(d.datum + 'T12:00:00Z').getUTCDay();
+      proTag[wt] = d;
       if (!d.zeit) z[wt] = null;
       else if (d.zeit[0] % 60 === 0 && d.zeit[1] % 60 === 0) z[wt] = [d.zeit[0] / 60, d.zeit[1] / 60];
     });
@@ -116,16 +134,31 @@
     if (!dl) return;
     dl.querySelectorAll('div').forEach(function (zeile) {
       var dt = zeile.querySelector('dt'), dd = zeile.querySelector('dd'), t = dt ? TAGE.indexOf(dt.textContent) : -1;
-      if (t >= 0 && dd) dd.textContent = z[t] ? z[t][0] + '–' + z[t][1] + ' Uhr' : 'geschlossen';
+      if (t < 0 || !dd) return;
+      var d = proTag[t]; // abweichender Tag (Ferien, Feiertag, Schließtag): Datum dazu, damit klar ist, dass es nur diese Woche gilt
+      dd.textContent = (z[t] ? z[t][0] + '–' + z[t][1] + ' Uhr' : 'geschlossen') + (d && d.art !== 'normal' ? ' (' + datumText(d.datum) + ')' : '');
     });
+    if (window.BK_INFOS_HEUTE) window.BK_INFOS_HEUTE(); // Satz »Heute geöffnet …« neu berechnen
+  }
+
+  function heuteZeile(tage) { // Zeile »Heute geöffnet bis …« auf /ga/kart/ und /ga/gutscheine/ (gleiches Format wie dort)
+    var b = document.getElementById('today-open'), d = tage && tage[0];
+    if (!b || !d || d.datum !== heuteIso()) return;
+    var n = jetzt(), min = n.getHours() * 60 + n.getMinutes(), z = d.zeit, txt = '';
+    if (z && min >= z[0] && min < z[1]) txt = 'Heute geöffnet bis ' + uhr(z[1]) + ' Uhr · ';
+    else if (z && min < z[0]) txt = 'Heute ab ' + uhr(z[0]) + ' Uhr geöffnet · ';
+    b.textContent = txt;
+    b.style.fontWeight = txt ? '800' : '';
   }
 
   function zeiten(z, quelle, stand) {
+    if (!z) return;
+    quickInfos(z.tage);
+    heuteZeile(z.tage);
     var box = document.querySelector('[data-google="zeiten"]');
-    if (!box || !z) return;
+    if (!box) return;
     if (quelle === 'google') regulaer(box.querySelector('[data-google="regulaer"]'), z.regulaer);
     woche(box.querySelector('[data-google="woche"]'), z.tage);
-    quickInfos(z.tage);
     var hinweis = document.querySelector('[data-google="stand"]');
     if (hinweis && stand) {
       var tag = datumText(stand) + stand.slice(0, 4), rest = '. In den NRW-Ferien und an Feiertagen gelten die Ferienzeiten.';
@@ -134,26 +167,40 @@
     }
   }
 
-  function lade() {
-    fetch('/api/google', { headers: { Accept: 'application/json' } })
+  var gefragt = {}, stufe = 0; // stufe: 1 = feste Zeiten, 2 = Google. Eine spätere schwächere Antwort überschreibt nichts.
+  function lade(nurZeiten) {
+    var art = nurZeiten ? 'zeiten' : 'voll';
+    if (gefragt[art] || (nurZeiten && gefragt.voll)) return;
+    gefragt[art] = true;
+    fetch('/api/google' + (nurZeiten ? '?nur=zeiten' : ''), { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.ok) return;
-        bewertungen(d.bewertungen);
+        if (!nurZeiten) bewertungen(d.bewertungen);
+        var s = d.quelle === 'google' ? 2 : 1;
+        if (s < stufe) return;
+        stufe = s;
         zeiten(d.zeiten, d.quelle, d.stand);
       })
       .catch(function () { /* fester Text bleibt */ });
   }
 
-  // Erst abrufen, wenn Bewertungen oder Öffnungszeiten in Sicht kommen: spart Abrufe bei Google (Kontingent, Kosten)
+  // Erst abrufen, wenn der Abschnitt in Sicht kommt oder die Quick Infos aufgehen: spart Abrufe (Kontingent, Kosten)
   if (!window.fetch) return;
-  var ziele = document.querySelectorAll('[data-google="bewertungen"], [data-google="zeiten"]');
-  if (!ziele.length) return;
-  if (!('IntersectionObserver' in window)) { lade(); return; }
-  var beobachter = new IntersectionObserver(function (eintraege) {
-    if (!eintraege.some(function (e) { return e.isIntersecting; })) return;
-    beobachter.disconnect();
-    lade();
-  }, { rootMargin: '400px 0px' });
-  ziele.forEach(function (z) { beobachter.observe(z); });
+  function beobachte(auswahl, nurZeiten) {
+    var ziele = document.querySelectorAll(auswahl);
+    if (!ziele.length) return;
+    if (!('IntersectionObserver' in window)) { lade(nurZeiten); return; }
+    var b = new IntersectionObserver(function (eintraege) {
+      if (!eintraege.some(function (e) { return e.isIntersecting; })) return;
+      b.disconnect();
+      lade(nurZeiten);
+    }, { rootMargin: '400px 0px' });
+    Array.prototype.forEach.call(ziele, function (z) { b.observe(z); });
+  }
+  beobachte('[data-google="bewertungen"], [data-google="zeiten"]', false);
+  beobachte('#today-open', true);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[aria-controls="infos-feld"]')) lade(true);
+  }, true);
 })();
