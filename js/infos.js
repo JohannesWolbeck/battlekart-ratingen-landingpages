@@ -68,7 +68,7 @@
         '<li>Bis 12 Fahrer pro Rennen</li>' +
       '</ul>' +
       '<p class="infos__abschnitt">Anfahrt</p>' +
-      '<p class="infos__text">Halskestraße 18, 40880 Ratingen<br>Kostenlose Parkplätze vor der Halle</p>' +
+      '<p class="infos__text">Halskestraße 18, 40880 Ratingen<br>Gratis parken an der Halle</p>' +
       '<p class="infos__links"><a class="js-track" data-cta="infos_route" href="' + ROUTE + '" target="_blank" rel="noopener">Route planen</a>' +
         '<a class="js-track" data-cta="infos_phone" href="tel:+492102445500">02102 445500</a>' +
         '<a class="js-track" data-cta="infos_preise" href="' + PREISE + '">Preise ansehen</a></p>' +
